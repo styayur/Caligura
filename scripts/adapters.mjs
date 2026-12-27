@@ -1,7 +1,7 @@
 import {spawnSync} from 'node:child_process'
 import {mkdtempSync,readFileSync,rmSync,statSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
-import {extname,join} from 'node:path'
+import {join} from 'node:path'
 import {fileURLToPath,pathToFileURL} from 'node:url'
 import m from 'mupdf'
 import {check,openPDF,bounds} from '../src/safety.mjs'
@@ -71,24 +71,4 @@ export function fixed(bytes,format,{family,font,office}){
   const targetFound=fonts.some(name=>normalized(name).includes(normalized(family)))
   return {bytes:pdf,extension:'pdf',report:{...file.report,preservation:'office-rendered',pages:pages.length,fonts,
     targetFound,review:!targetFound}}
-}
-
-export function adapterCli([command,input,output,family,fontPath,...extra],read){
-  check(input && output && family && !extra.length,'Expected native|print input output family [font-file]')
-  const format=extname(input).slice(1).toLowerCase()
-  check(Object.hasOwn(capabilities,format),'Unsupported document extension')
-  const isOffice=capabilities[format]==='office'
-  const source=read(input,48)
-  let file
-  if(command==='native'){
-    check(!fontPath,'Native output accepts a font family, not a file')
-    file=native(source,format,family)
-  }else{
-    if(!isOffice)check(fontPath,'Flow PDF needs an embeddable font file')
-    else check(!fontPath,'Office uses installed family names')
-    file=fixed(source,format,{family,font:fontPath?read(fontPath,24):null,office:process.env.CALIGURA_OFFICE})
-  }
-  check(extname(output).toLowerCase()==='.'+file.extension,'Expected new .'+file.extension+' output')
-  writeFileSync(output,file.bytes,{flag:'wx'})
-  return file.report
 }

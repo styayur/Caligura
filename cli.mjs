@@ -1,69 +1,117 @@
 #!/usr/bin/env node
-import {readFileSync, statSync, writeFileSync} from 'node:fs'
-import {Worker, isMainThread, workerData, parentPort} from 'node:worker_threads'
+import {extname} from 'node:path'
+import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads'
+import {run,version,batch,readInput,publish,capabilities} from './sdk.mjs'
+import {check} from './src/safety.mjs'
 
-if (isMainThread) {
-  const args = process.argv.slice(2)
-  if (!args.length || args.includes('--help')) {
-    console.log('caligura INPUT.pdf OUTPUT.pdf [FONT.ttf|FONT.otf] [--mode strict|adaptive|recompose] [--pack data.json --rights-confirmed]')
-    console.log('caligura ocr INPUT DRAFT.json [language]\ncaligura redraw INPUT REVIEW.json NEW.pdf [FONT]')
-    console.log('caligura native INPUT OUTPUT FAMILY\ncaligura print INPUT OUTPUT.pdf FAMILY [FONT]')
-    console.log('PDF options: --optical --template mixed|headings --rules file.json')
-  } else {
-    const worker = new Worker(new URL(import.meta.url), {workerData:args, resourceLimits:{maxOldGenerationSizeMb:512}})
-    const timeout = setTimeout(() => {
-      worker.terminate()
-      console.error('Conversion timed out')
-      process.exitCode = 1
-    }, 90000)
-    worker.on('message', report => console.log(JSON.stringify(report)))
-    worker.on('error', error => {console.error(error.message); process.exitCode = 1})
-    worker.on('exit', code => {clearTimeout(timeout); if(code) process.exitCode = 1})
+const usage=`Caligura ${version}
+caligura [convert] INPUT.pdf NEW.pdf [FONT.ttf|FONT.otf]
+caligura inspect INPUT.pdf
+caligura batch INPUT_DIR OUTPUT_DIR
+caligura native INPUT OUTPUT FAMILY
+caligura print INPUT NEW.pdf FAMILY [FONT]
+caligura ocr SCAN DRAFT.json [language]
+caligura redraw SCAN REVIEW.json NEW.pdf [FONT]
+caligura serve [PORT]
+caligura-mcp WORKSPACE
+PDF options: --mode strict|adaptive|recompose --template mixed|headings --optical
+Single PDF: --rules RULES.json --pack PACK.json --rights-confirmed
+Output: --report NEW.json (all operations also print JSON)`
+
+function read(path,mb){
+  const bytes=readInput(path)
+  check(bytes.length<=mb*1024**2,'File too large')
+  return bytes
+}
+function take(args,key,flag=false){
+  const n=args.indexOf(key)
+  if(n<0)return undefined
+  const values=args.splice(n,flag?1:2)
+  if(flag)return true
+  check(values[1]&&!values[1].startsWith('--'),'Missing value for '+key)
+  return values[1]
+}
+
+async function execute(args){
+  const commands=['inspect','serve','batch','convert','native','print','ocr','redraw']
+  const action=commands.includes(args[0])?args.shift():'convert'
+  if(action==='serve'){
+    const {serve}=await import('./scripts/companion.mjs')
+    const app=await serve(Number(args[0]??4173))
+    return {version,local:'http://127.0.0.1:'+app.address().port+'/'}
   }
-} else {
-  function read(file,mb) {
-    if (statSync(file).size > mb*1024**2) throw Error('Input too large')
-    return readFileSync(file)
+  if(action==='ocr'){
+    const w=new Worker(new URL(import.meta.url),{workerData:[action,...args]})
+    return new Promise((accept,reject)=>{
+      const timer=setTimeout(()=>{w.terminate();reject(Error('OCR timeout'))},90000)
+      w.once('error',reject)
+      w.once('message',accept)
+      w.once('exit',()=>{clearTimeout(timer);reject(Error('OCR process ended'))})
+    })
   }
-  if(['native','print'].includes(workerData[0])){
-    const {adapterCli}=await import('./scripts/adapters.mjs')
-    parentPort.postMessage(adapterCli(workerData,read))
-  }else if(['ocr','redraw'].includes(workerData[0])){
-    const {scanCli}=await import('./scripts/scan-cli.mjs')
-    parentPort.postMessage(await scanCli(workerData,read))
-  }else{
-  const index=workerData.indexOf('--mode')
-  const mode=index<0?'strict':workerData.splice(index,2)[1]
-  if(!mode)throw Error('Missing mode')
-  const {convert,loadPack,preflight,inspect,templates}=await import('./src/core.mjs')
-  const optical=workerData.includes('--optical')
-  if(optical)workerData.splice(workerData.indexOf('--optical'),1)
-  const style={}
-  if(workerData.includes('--template')||workerData.includes('--rules')){
-    if(workerData.includes('--template')){
-      const name=workerData.splice(workerData.indexOf('--template'),2)[1]
-      if(!Object.hasOwn(templates,name))throw Error('Unknown template')
-      style.rules=templates[name]
-    }else{
-      style.rules=JSON.parse(read(workerData.splice(workerData.indexOf('--rules'),2)[1],1))
+  const options={}
+  if(['convert','batch'].includes(action)){
+    options.mode=take(args,'--mode')??'strict'
+    options.template=take(args,'--template')
+    options.optical=take(args,'--optical',true)??false
+  }
+  if(action==='batch'){
+    check(args.length===2,'Expected two directories')
+    return batch(args[0],args[1],options)
+  }
+  if(action==='convert'){
+    const pack=take(args,'--pack'),rules=take(args,'--rules')
+    if(pack){
+      options.confirmed=take(args,'--rights-confirmed',true)
+      options.pack=JSON.parse(read(pack,32))
     }
-    const asset=name=>read(new URL('./assets/'+name,import.meta.url),24)
-    style.fonts={japanese:asset('KleeOne-Regular.ttf'),korean:asset('NanumPenScript-Regular.ttf'),serif:asset('SourceSerif4-Regular.otf')}
+    if(rules){
+      check(!options.template,'Choose a template or a rules file')
+      options.rules=JSON.parse(read(rules,1))
+    }
   }
-  let pack
-  if(workerData.includes('--pack')){
-    const file=workerData.splice(workerData.indexOf('--pack'),2)[1]
-    if(!file || !workerData.includes('--rights-confirmed'))throw Error('Check the pack rights and readings before using --rights-confirmed')
-    workerData.splice(workerData.indexOf('--rights-confirmed'),1)
-    pack=await loadPack(JSON.parse(read(file,32)),{confirmed:true})
+  const input=args.shift()
+  check(input,'Missing input')
+  const format=extname(input).slice(1).toLowerCase()
+  if(action==='redraw')options.review=JSON.parse(read(args.shift(),8))
+  const output=action==='inspect'?null:args.shift()
+  if(action==='native'||action==='print'){
+    options.family=args.shift()
+    check(options.family && Object.hasOwn(capabilities,format),'Unknown format or missing family')
+    if(action==='print'){
+      if(capabilities[format]==='office')options.office=process.env.CALIGURA_OFFICE
+      else check(args.length===1,'Flow PDF requires a font file')
+    }
   }
-  const [input, output, font = new URL('./assets/MaShanZheng-Regular.ttf',import.meta.url)] = workerData
-  if (!output || !/\.pdf$/i.test(output) || workerData.length>3) throw Error('Expected input.pdf output.pdf [font.ttf|otf]')
-  const bytes=read(input,48)
-  const coverage=pack?preflight(inspect(bytes),pack):undefined
-  const {pdf,report} = convert(bytes,{font:read(font,24),mode,pack,optical,...style})
-  if(coverage)report.coverage=coverage
-  writeFileSync(output,pdf,{flag:'wx'})
-  parentPort.postMessage(report)
+  if(args.length && (action==='convert'||action==='redraw'||action==='print'&&capabilities[format]!=='office')){
+    options.font=read(args.shift(),24)
+  }
+  check(!args.length && (output||action==='inspect'),'Unexpected arguments or missing output')
+  const job=await run({bytes:readInput(input),action,format,options})
+  if(output){
+    check(extname(output).toLowerCase()==='.'+job.extension,'Output extension must be .'+job.extension)
+    publish(output,job.bytes)
+  }
+  return job.report
+}
+
+if(!isMainThread){
+  const {scanCli}=await import('./scripts/scan-cli.mjs')
+  parentPort.postMessage(await scanCli(workerData,read))
+}else{
+  const args=process.argv.slice(2)
+  if(!args.length||args.includes('--help'))console.log(usage)
+  else if(args[0]==='--version')console.log(version)
+  else try{
+    const report=take(args,'--report')
+    if(report)check(/\.json$/i.test(report),'Expected a new JSON report')
+    const result=await execute(args)
+    const json=JSON.stringify(result)
+    console.log(json)
+    if(result.failed)process.exitCode=1
+    if(report)publish(report,json+'\n')
+  }catch(error){
+    console.error(JSON.stringify({error:error.message}))
+    process.exitCode=1
   }
 }

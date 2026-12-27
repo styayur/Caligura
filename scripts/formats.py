@@ -14,6 +14,10 @@ OFFICE={'docx':'word/document.xml','pptx':'ppt/presentation.xml','xlsx':'xl/work
 OD={'odt':'text','odp':'presentation','ods':'spreadsheet'}
 MAX=48*1024**2
 SAFE_MARKUP={'html','svg','epub'}
+STATIC_HTML=set('html head title meta body header footer nav main article section aside div span p br hr '
+                'h1 h2 h3 h4 h5 h6 ol ul li dl dt dd a b i u s strong em small mark sup sub time '
+                'code pre kbd samp var blockquote cite q ruby rt rp bdi bdo wbr figure figcaption '
+                'table caption colgroup col thead tbody tfoot tr th td'.split())
 FRAGMENTS={'xml','rels','opf','ncx','xhtml','html','svg','rdf'}
 BIN={'png','jpg','jpeg','gif','webp'}
 DANGER={'script','object','embed','iframe','applet','meta-refresh','foreignobject','frame','link','form',
@@ -34,6 +38,7 @@ def clean_xml(data,fmt):
     text=data.decode('utf-8-sig')
     if fmt=='html':
         text=re.sub(r'^\s*<!doctype\s+html\s*>','',text,flags=re.I)
+        require('<!--' not in text and '<![CDATA[' not in text,'Expected static HTML text nodes')
     require(not re.search(r'<!\s*(?:ENTITY|DOCTYPE)|<\?(?!xml\s)|\x00',text,re.I),'DTD, entities or instructions')
     declaration=re.match(r'<\?xml [^?]*encoding=[\x27"]([^\x27"]+)',text,re.I)
     require(not declaration or declaration[1].lower() in ('utf8','utf-8'),'Expected UTF-8 XML')
@@ -45,6 +50,10 @@ def clean_xml(data,fmt):
         count+=1
         require(depth<=100 and count<=150000,'XML complexity limit')
         tag=local(element)
+        if fmt=='html':
+            require(element.nodeName.lower() in STATIC_HTML and not element.prefix,'Unsupported HTML element')
+            if tag=='meta':
+                require(element.getAttribute('charset').lower() in ('utf-8','utf8'),'Only UTF-8 charset metadata supported')
         require(tag not in DANGER or (tag in ('style','frame','link') and fmt not in SAFE_MARKUP),'Active or unsupported element '+tag)
         if tag in ('f','instrtext','fldsimple') or element.hasAttribute('table:formula'):
             expr=element.toxml()
@@ -53,6 +62,10 @@ def clean_xml(data,fmt):
             if attr.name.startswith('xmlns'):
                 continue
             key=local(attr)
+            if fmt=='html':
+                require(not attr.prefix and key in ('charset','class','id','dir','lang','title','style','href',
+                    'role','colspan','rowspan','scope','span','start','value','type','width','height','align'),
+                    'Unsupported HTML attribute')
             val=attr.value.strip()
             low=re.sub(r'[\x00-\x20]+','',val).lower()
             require(not key.startswith('on') and key not in ('http-equiv','srcdoc'),'Embedded action')
@@ -191,7 +204,9 @@ def transform(raw,fmt,family):
     if fmt in ('txt','md'):
         text=raw.decode('utf-8-sig')
         require('\x00' not in text,'Invalid text')
-        return ('<!doctype html><html><head><meta charset="utf-8"/></head><body><pre style="white-space:pre-wrap;font-family:'+family+'">'+escape(text)+'</pre></body></html>').encode(),1
+        html=('<!doctype html><html><head><meta charset="utf-8"/></head><body><pre style="white-space:pre-wrap;font-family:'+family+'">'+escape(text)+'</pre></body></html>').encode()
+        require(len(html)<=MAX,'Oversize HTML output')
+        return html,1
     raise ValueError('Unsupported format '+fmt)
 
 if __name__=='__main__':

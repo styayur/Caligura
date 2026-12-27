@@ -7,7 +7,7 @@ el('pack').onchange=e=>{
   const file=e.target.files[0]
   e.target.value=''
   if(!file || file.size>32*1024**2)return message('字形集上限 32 MiB')
-  if(!confirm('请先查阅字形集的来源、识读与许可。已确认有权使用、改编和再分发，并会保留署名与相同方式共享要求？'))return
+  if(!confirm('请先查阅字形集的来源、识读与许可。已确认有权使用、改编和再分发，并会保留署名与相同方式共享要求？'))return run()
   packFile=file
   el('face').querySelector('[value=pack]')?.remove()
   el('face').add(new Option(file.name,'pack',true,true),1)
@@ -37,7 +37,7 @@ function cancel() {
     URL.revokeObjectURL(img.src)
     img.hidden=true
   }
-  for(const id of ['save','details','prev','next','diff']) el(id).disabled=true
+  for(const id of ['save','details','prev','next','diff','json']) el(id).disabled=true
   el('diff').setAttribute('aria-pressed','false')
   el('label').textContent='转换后'
   el('report').textContent=''
@@ -72,7 +72,7 @@ async function run(page=0,existing=null) {
       el('pages').textContent=(index+1)+' / '+report.pages
       el('prev').disabled=!index
       el('next').disabled=index+1>=report.pages
-      el('save').disabled=el('details').disabled=el('diff').disabled=false
+      el('save').disabled=el('details').disabled=el('diff').disabled=el('json').disabled=false
       el('report').textContent=JSON.stringify(report,null,2)
       const flags=report.fidelity.reduce((n,p)=>n+p.overflow+p.collisions,0)
       message('转换 '+report.changed+' · 保留 '+report.kept+' · 缺字 '+report.missing.length+
@@ -97,6 +97,28 @@ el('save').onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(link.href),60000)
 }
 el('info').onclick=el('details').onclick=()=>el('panel').showModal()
+el('json').onclick=()=>{
+  if(!result)return
+  const link=document.createElement('a')
+  link.href=url(JSON.stringify(result.report,null,2),'application/json')
+  link.download='caligura-report.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+}
+el('offline').onclick=async()=>{
+  el('offline').disabled=true
+  const status=el('offlineStatus')
+  status.textContent='正在缓存应用、字体和示例，不包含个人文档…'
+  try{
+    const registration=await navigator.serviceWorker.register('./sw.js',{scope:'./'})
+    await registration.update()
+    await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(reject,60000))])
+    status.textContent='离线资源已就绪。'
+  }catch{
+    status.textContent='离线准备失败，请检查网络、浏览器权限与可用空间。'
+    el('offline').disabled=false
+  }
+}
 el('file').onchange=e=>{load(e.target.files);e.target.value=''}
 el('open').onclick=()=>el('file').click()
 el('custom').onchange=e=>{

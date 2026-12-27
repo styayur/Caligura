@@ -1,0 +1,209 @@
+[
+  {
+    "accepted": true,
+    "elapsedMs": 230.3274,
+    "report": {
+      "version": "0.7.0",
+      "pages": 2,
+      "changed": 584,
+      "kept": 92,
+      "protected": 92,
+      "missing": [],
+      "mode": "strict",
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 0.005340576171875,
+          "meanShift": 0.00005792767814036166,
+          "overflow": 0,
+          "collisions": 0,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "nonTextSamples": 1398300,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 1,
+          "formulas": 2,
+          "links": 0,
+          "annotations": 0
+        },
+        {
+          "page": 2,
+          "maxShift": 0.0033416748046875,
+          "meanShift": 0.00005290508270263672,
+          "overflow": 0,
+          "collisions": 0,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "nonTextSamples": 1398300,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 1,
+          "formulas": 2,
+          "links": 0,
+          "annotations": 0
+        }
+      ],
+      "typography": {
+        "assigned": {
+          "default": 584
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "review": false,
+      "apiVersion": 1,
+      "action": "convert",
+      "format": "pdf",
+      "inputSha256": "c952fad37c0289435f570fa76e340416d0145b4d41eaf886c9f87da43c39894c",
+      "outputSha256": "83f9e2e8206f66aa1af0fdd6075fac7951c3d28ecb0bec5cf2bc71256198db38",
+      "fontSha256": "edf160d0d584deee8a3bb2c3371b2a7624ca63580fbe02c57c1f4c91e84d8787",
+      "settings": {
+        "mode": "strict",
+        "optical": true
+      }
+    }
+  },
+  {
+    "accepted": true,
+    "elapsedMs": 177.56719999999996,
+    "report": {
+      "version": "0.7.0",
+      "pages": 2,
+      "changed": 584,
+      "kept": 92,
+      "protected": 92,
+      "missing": [],
+      "mode": "adaptive",
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 1.0800018310546875,
+          "meanShift": 0.20213089632184317,
+          "overflow": 0,
+          "collisions": 0,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "nonTextSamples": 1398300,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 1,
+          "formulas": 2,
+          "links": 0,
+          "annotations": 0
+        },
+        {
+          "page": 2,
+          "maxShift": 1.3468017578125,
+          "meanShift": 0.2147497057914734,
+          "overflow": 0,
+          "collisions": 0,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "nonTextSamples": 1398300,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 1,
+          "formulas": 2,
+          "links": 0,
+          "annotations": 0
+        }
+      ],
+      "typography": {
+        "assigned": {
+          "default": 584
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "review": false,
+      "apiVersion": 1,
+      "action": "convert",
+      "format": "pdf",
+      "inputSha256": "c952fad37c0289435f570fa76e340416d0145b4d41eaf886c9f87da43c39894c",
+      "outputSha256": "4da1ea25c73fefada4b566397ccd410a9fdd1bc97d94bb64065f3de56cc38e59",
+      "fontSha256": "edf160d0d584deee8a3bb2c3371b2a7624ca63580fbe02c57c1f4c91e84d8787",
+      "settings": {
+        "mode": "adaptive",
+        "optical": true
+      }
+    }
+  },
+  {
+    "accepted": true,
+    "elapsedMs": 162.93530000000004,
+    "report": {
+      "version": "0.7.0",
+      "pages": 2,
+      "changed": 584,
+      "kept": 92,
+      "protected": 92,
+      "missing": [],
+      "mode": "recompose",
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 3.2946929931640625,
+          "meanShift": 0.5100324609306421,
+          "overflow": 0,
+          "collisions": 0,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "nonTextSamples": 1398300,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 1,
+          "formulas": 2,
+          "links": 0,
+          "annotations": 0
+        },
+        {
+          "page": 2,
+          "maxShift": 3.3670196533203125,
+          "meanShift": 0.5422067403793335,
+          "overflow": 0,
+          "collisions": 0,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "nonTextSamples": 1398300,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 1,
+          "formulas": 2,
+          "links": 0,
+          "annotations": 0
+        }
+      ],
+      "typography": {
+        "assigned": {
+          "default": 584
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "review": false,
+      "apiVersion": 1,
+      "action": "convert",
+      "format": "pdf",
+      "inputSha256": "c952fad37c0289435f570fa76e340416d0145b4d41eaf886c9f87da43c39894c",
+      "outputSha256": "7938d33eeb5308bc7eafc36cdaa124ce90793e438027412a313840f324a0b3cf",
+      "fontSha256": "edf160d0d584deee8a3bb2c3371b2a7624ca63580fbe02c57c1f4c91e84d8787",
+      "settings": {
+        "mode": "recompose",
+        "optical": true
+      }
+    }
+  }
+]

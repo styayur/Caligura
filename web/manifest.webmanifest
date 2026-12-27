@@ -1,0 +1,11 @@
+{
+  "name":"Caligura",
+  "short_name":"Caligura",
+  "description":"Same document. Another script.",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#f3f5f1",
+  "theme_color":"#275541",
+  "icons":[{"src":"mark.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}

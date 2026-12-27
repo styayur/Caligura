@@ -11,7 +11,7 @@ export {calligraV1,loadPack,preflight} from './bridge.mjs'
 export {recognize,redraw} from './scan.mjs'
 export {heatmap} from './graphics.mjs'
 
-export const version = '0.6.0'
+export const version = '0.7.0'
 const forwarded = ['fillPath','strokePath','clipPath','clipStrokePath','fillImage','fillImageMask','clipImageMask','popClip']
 const unsupported = ['beginMask','beginTile','beginLayer','fillShade','clipText','clipStrokeText','strokeText']
 

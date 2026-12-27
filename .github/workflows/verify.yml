@@ -47,9 +47,12 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
+      - run: npm run build
       - run: npm test
       - run: node scripts/cdb.mjs
-      - run: npm run build
+      - run: node scripts/cdb-lesson.mjs
+      - run: node scripts/cdb-performance.mjs
+      - run: node scripts/cdb-scans.mjs
       - if: runner.os == 'Linux'
         run: npx playwright install --with-deps chromium
       - if: runner.os == 'Linux'

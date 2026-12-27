@@ -3,7 +3,7 @@ import {mkdtempSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {extname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {recognize,redraw} from '../src/scan.mjs'
+import {recognize} from '../src/scan.mjs'
 
 export function localOcr(png,lang='en-US') {
   if(!/^[a-z]{2,3}(-[a-zA-Z]{2,4}){0,2}$/.test(lang))throw Error('Invalid language')
@@ -27,10 +27,4 @@ export async function scanCli([command,input,sidecar,output,font,...extra],read)
     writeFileSync(sidecar,JSON.stringify(review,null,2),{flag:'wx'})
     return {pages:review.pages.length,reviewRequired:true}
   }
-  if(!/\.pdf$/i.test(output))throw Error('Expected redraw INPUT REVIEW.json NEW.pdf [FONT]')
-  const reviewed=JSON.parse(read(sidecar,8))
-  if(reviewed.type!==type)throw Error('Review format mismatch')
-  const job=await redraw(bytes,reviewed,read(font||new URL('../assets/MaShanZheng-Regular.ttf',import.meta.url),24))
-  writeFileSync(output,job.pdf,{flag:'wx'})
-  return job.report
 }

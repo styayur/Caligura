@@ -1,0 +1,454 @@
+{
+  "version": "0.7.0",
+  "chromium": "161.0.8219.4",
+  "cases": [
+    {
+      "name": "manual",
+      "status": "pass",
+      "report": {
+        "version": "0.7.0",
+        "pages": 1,
+        "changed": 2302,
+        "kept": 80,
+        "protected": 80,
+        "missing": [],
+        "mode": "strict",
+        "fidelity": [
+          {
+            "page": 1,
+            "maxShift": 0.0054173971412766146,
+            "meanShift": 0.00013968557868662327,
+            "overflow": 0,
+            "collisions": 0,
+            "original": {
+              "overflow": 0,
+              "collisions": 0
+            },
+            "nonTextSamples": 1507284,
+            "nonTextChanged": 0,
+            "images": 0,
+            "tables": 0,
+            "formulas": 1,
+            "links": 0,
+            "annotations": 0
+          }
+        ],
+        "typography": {
+          "assigned": {
+            "default": 2302
+          },
+          "ruleMatches": {},
+          "verticalScale": {
+            "AAAAAA+KleeOne-Regular": 1
+          }
+        },
+        "review": false,
+        "apiVersion": 1,
+        "action": "convert",
+        "format": "pdf",
+        "inputSha256": "e7201dfc22015e28854f277deb23cada1f0ac9e8c320b697176c308658ef0839",
+        "outputSha256": "1a753a5445dd566161350e702a982e536befb77271246526f5fd3272af968e2d",
+        "fontSha256": "edf160d0d584deee8a3bb2c3371b2a7624ca63580fbe02c57c1f4c91e84d8787",
+        "settings": {
+          "mode": "strict",
+          "optical": true
+        }
+      },
+      "pdfium": {
+        "exact": true,
+        "nonWhitespace": true,
+        "before": 2419,
+        "after": 2419
+      },
+      "pypdf": {
+        "exact": true,
+        "nonWhitespace": true,
+        "before": 2415,
+        "after": 2415
+      }
+    },
+    {
+      "name": "cff-print",
+      "reason": "pdf device does not support type 3 fonts",
+      "status": "unsupported"
+    },
+    {
+      "name": "docx",
+      "status": "pass",
+      "report": {
+        "version": "0.7.0",
+        "pages": 1,
+        "changed": 51,
+        "kept": 0,
+        "protected": 0,
+        "missing": [],
+        "mode": "strict",
+        "fidelity": [
+          {
+            "page": 1,
+            "maxShift": 0.00921630859375,
+            "meanShift": 0.00024847890816482844,
+            "overflow": 0,
+            "collisions": 0,
+            "original": {
+              "overflow": 0,
+              "collisions": 0
+            },
+            "nonTextSamples": 1454112,
+            "nonTextChanged": 0,
+            "images": 0,
+            "tables": 0,
+            "formulas": 0,
+            "links": 0,
+            "annotations": 0
+          }
+        ],
+        "typography": {
+          "assigned": {
+            "default": 51
+          },
+          "ruleMatches": {},
+          "verticalScale": {}
+        },
+        "review": false,
+        "apiVersion": 1,
+        "action": "convert",
+        "format": "pdf",
+        "inputSha256": "ecc13d92e1569fca36b125a5574881e1cccc6e67698f59b5b88ee67dcda88fd0",
+        "outputSha256": "c5cf5d33e1ac1b26f11233050e12d1a50a16f2555becac84894ab8e72a032fb7",
+        "fontSha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+        "settings": {
+          "mode": "strict",
+          "optical": true
+        }
+      },
+      "pdfium": {
+        "exact": true,
+        "nonWhitespace": true,
+        "before": 59,
+        "after": 59
+      },
+      "pypdf": {
+        "exact": true,
+        "nonWhitespace": true,
+        "before": 56,
+        "after": 56
+      }
+    },
+    {
+      "name": "odt",
+      "status": "pass",
+      "report": {
+        "version": "0.7.0",
+        "pages": 1,
+        "changed": 51,
+        "kept": 0,
+        "protected": 0,
+        "missing": [],
+        "mode": "strict",
+        "fidelity": [
+          {
+            "page": 1,
+            "maxShift": 0.00921630859375,
+            "meanShift": 0.00024847890816482844,
+            "overflow": 0,
+            "collisions": 0,
+            "original": {
+              "overflow": 0,
+              "collisions": 0
+            },
+            "nonTextSamples": 1454112,
+            "nonTextChanged": 0,
+            "images": 0,
+            "tables": 0,
+            "formulas": 0,
+            "links": 0,
+            "annotations": 0
+          }
+        ],
+        "typography": {
+          "assigned": {
+            "default": 51
+          },
+          "ruleMatches": {},
+          "verticalScale": {}
+        },
+        "review": false,
+        "apiVersion": 1,
+        "action": "convert",
+        "format": "pdf",
+        "inputSha256": "ee48fdb8da62d6bab7746a7d22b00b9d6743e6e64d3975ebe3ebcee7a7d8a821",
+        "outputSha256": "a4fbb315f3f3c7da69f6480f3ddb041d71c33f37d321651e613e6f503d423c57",
+        "fontSha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+        "settings": {
+          "mode": "strict",
+          "optical": true
+        }
+      },
+      "pdfium": {
+        "exact": true,
+        "nonWhitespace": true,
+        "before": 59,
+        "after": 59
+      },
+      "pypdf": {
+        "exact": true,
+        "nonWhitespace": true,
+        "before": 56,
+        "after": 56
+      }
+    },
+    {
+      "name": "pptx",
+      "status": "pass",
+      "report": {
+        "version": "0.7.0",
+        "pages": 1,
+        "changed": 37,
+        "kept": 0,
+        "protected": 0,
+        "missing": [],
+        "mode": "strict",
+        "fidelity": [
+          {
+            "page": 1,
+            "maxShift": 0.00732421875,
+            "meanShift": 0.0004198228990709459,
+            "overflow": 0,
+            "collisions": 0,
+            "original": {
+              "overflow": 0,
+              "collisions": 0
+            },
+            "nonTextSamples": 1166400,
+            "nonTextChanged": 0,
+            "images": 0,
+            "tables": 0,
+            "formulas": 0,
+            "links": 0,
+            "annotations": 0
+          }
+        ],
+        "typography": {
+          "assigned": {
+            "default": 37
+          },
+          "ruleMatches": {},
+          "verticalScale": {}
+        },
+        "review": false,
+        "apiVersion": 1,
+        "action": "convert",
+        "format": "pdf",
+        "inputSha256": "282406e4ddc0d1138e4baf8b321ebfc9d53566b95433f64742c9037ba4afe81e",
+        "outputSha256": "033ed06c8643c0af538c0f2938c7dea15a6a5f44acb600e2b79226951bd8016c",
+        "fontSha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+        "settings": {
+          "mode": "strict",
+          "optical": true
+        }
+      },
+      "pdfium": {
+        "exact": true,
+        "nonWhitespace": true,
+        "before": 39,
+        "after": 39
+      },
+      "pypdf": {
+        "exact": true,
+        "nonWhitespace": true,
+        "before": 38,
+        "after": 38
+      }
+    },
+    {
+      "name": "odp",
+      "status": "pass",
+      "report": {
+        "version": "0.7.0",
+        "pages": 1,
+        "changed": 37,
+        "kept": 0,
+        "protected": 0,
+        "missing": [],
+        "mode": "strict",
+        "fidelity": [
+          {
+            "page": 1,
+            "maxShift": 0.00732421875,
+            "meanShift": 0.0004198228990709459,
+            "overflow": 0,
+            "collisions": 0,
+            "original": {
+              "overflow": 0,
+              "collisions": 0
+            },
+            "nonTextSamples": 1166400,
+            "nonTextChanged": 0,
+            "images": 0,
+            "tables": 0,
+            "formulas": 0,
+            "links": 0,
+            "annotations": 0
+          }
+        ],
+        "typography": {
+          "assigned": {
+            "default": 37
+          },
+          "ruleMatches": {},
+          "verticalScale": {}
+        },
+        "review": false,
+        "apiVersion": 1,
+        "action": "convert",
+        "format": "pdf",
+        "inputSha256": "04e8fa637fa696c14cdac400606fe91294f7b1b5ed5755c90f068c47a34819af",
+        "outputSha256": "8c5a2534883b7d1c39ffb5d349e5a27f032d0866469207cfc57bf9c26a0eaabe",
+        "fontSha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+        "settings": {
+          "mode": "strict",
+          "optical": true
+        }
+      },
+      "pdfium": {
+        "exact": true,
+        "nonWhitespace": true,
+        "before": 39,
+        "after": 39
+      },
+      "pypdf": {
+        "exact": true,
+        "nonWhitespace": true,
+        "before": 38,
+        "after": 38
+      }
+    },
+    {
+      "name": "xlsx",
+      "status": "review",
+      "report": {
+        "version": "0.7.0",
+        "pages": 1,
+        "changed": 37,
+        "kept": 0,
+        "protected": 0,
+        "missing": [],
+        "mode": "strict",
+        "fidelity": [
+          {
+            "page": 1,
+            "maxShift": 0,
+            "meanShift": 0,
+            "overflow": 0,
+            "collisions": 1,
+            "original": {
+              "overflow": 0,
+              "collisions": 0
+            },
+            "nonTextSamples": 1505496,
+            "nonTextChanged": 0,
+            "images": 0,
+            "tables": 0,
+            "formulas": 0,
+            "links": 0,
+            "annotations": 0
+          }
+        ],
+        "typography": {
+          "assigned": {
+            "default": 37
+          },
+          "ruleMatches": {},
+          "verticalScale": {}
+        },
+        "review": true,
+        "apiVersion": 1,
+        "action": "convert",
+        "format": "pdf",
+        "inputSha256": "0e61787321b67e09d80ab9f7eb39f475479ca013ca044c2b2eb600f410011e4a",
+        "outputSha256": "c01e5c87aa449bcb9157d024a2a545bc556c31c626a0769a32f846c6f7594669",
+        "fontSha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+        "settings": {
+          "mode": "strict",
+          "optical": true
+        }
+      },
+      "pdfium": {
+        "exact": false,
+        "nonWhitespace": true,
+        "before": 45,
+        "after": 41
+      },
+      "pypdf": {
+        "exact": true,
+        "nonWhitespace": true,
+        "before": 44,
+        "after": 44
+      }
+    },
+    {
+      "name": "ods",
+      "status": "review",
+      "report": {
+        "version": "0.7.0",
+        "pages": 1,
+        "changed": 37,
+        "kept": 0,
+        "protected": 0,
+        "missing": [],
+        "mode": "strict",
+        "fidelity": [
+          {
+            "page": 1,
+            "maxShift": 0,
+            "meanShift": 0,
+            "overflow": 0,
+            "collisions": 1,
+            "original": {
+              "overflow": 0,
+              "collisions": 0
+            },
+            "nonTextSamples": 1505496,
+            "nonTextChanged": 0,
+            "images": 0,
+            "tables": 0,
+            "formulas": 0,
+            "links": 0,
+            "annotations": 0
+          }
+        ],
+        "typography": {
+          "assigned": {
+            "default": 37
+          },
+          "ruleMatches": {},
+          "verticalScale": {}
+        },
+        "review": true,
+        "apiVersion": 1,
+        "action": "convert",
+        "format": "pdf",
+        "inputSha256": "cbbc197e793def1f29bb784eada40a5b2d8c3872f18cc11298f4620a4fec30da",
+        "outputSha256": "b0dd3e45b13d01176ef2370391ceb32d47e9f719251446fae719fa648cd9ba71",
+        "fontSha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+        "settings": {
+          "mode": "strict",
+          "optical": true
+        }
+      },
+      "pdfium": {
+        "exact": false,
+        "nonWhitespace": true,
+        "before": 45,
+        "after": 41
+      },
+      "pypdf": {
+        "exact": true,
+        "nonWhitespace": true,
+        "before": 44,
+        "after": 44
+      }
+    }
+  ]
+}

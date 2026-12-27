@@ -24,4 +24,4 @@ node cli.mjs native draft.md draft.html "Source Serif 4"
 node cli.mjs print book.epub proof.pdf "Source Serif 4" assets/SourceSerif4-Regular.otf
 ```
 
-To regenerate full evidence install the optional fixture tools python-docx 1.2.0, python-pptx 1.0.2 and openpyxl 3.1.5 in a separate environment. Run scripts/office-fixtures.py, then export paper.docx as paper.odt, deck.pptx as deck.odp and data.xlsx as data.ods with LibreOffice in .work/office. Set CALIGURA_OFFICE and run node scripts/cdb-formats.mjs. The expected text includes Spring census and spreadsheet results include 92. The fixture scripts ship without third-party templates or Office binaries.
+To regenerate full evidence install the optional fixture tools python-docx 1.2.0, python-pptx 1.0.2 and openpyxl 3.1.5 in a separate environment. Set CALIGURA_OFFICE first. Run python scripts/office-fixtures.py in that environment to produce DOCX, PPTX and XLSX and use LibreOffice to export ODT, ODP and ODS in .work/office. Then run node scripts/cdb-formats.mjs. The expected text includes Spring census and spreadsheet results include 92. The fixture scripts ship without third-party templates or Office binaries.

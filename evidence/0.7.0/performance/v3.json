@@ -1,0 +1,148 @@
+{
+  "version": "0.7.0",
+  "host": "win32",
+  "node": "v24.24.0",
+  "runs": [
+    {
+      "name": "mixed-horizontal",
+      "expected": "convert",
+      "accepted": true,
+      "pages": 1,
+      "maxShift": 0,
+      "changed": 17,
+      "missing": [],
+      "protected": 0,
+      "overlaps": 0,
+      "typography": {
+        "assigned": {
+          "default": 9,
+          "japanese": 3,
+          "korean": 5,
+          "serif": 0
+        },
+        "ruleMatches": {
+          "0": 3,
+          "1": 5
+        },
+        "verticalScale": {}
+      },
+      "elapsedMs": 967.4010999999999,
+      "peakRssKiB": 181516,
+      "pagesPerSecond": 1.0336973981112902
+    },
+    {
+      "name": "mixed-vertical",
+      "expected": "convert",
+      "accepted": true,
+      "pages": 1,
+      "maxShift": 0,
+      "changed": 14,
+      "missing": [],
+      "protected": 3,
+      "overlaps": 0,
+      "typography": {
+        "assigned": {
+          "default": 6,
+          "japanese": 3,
+          "korean": 5,
+          "serif": 0
+        },
+        "ruleMatches": {
+          "0": 3,
+          "1": 5
+        },
+        "verticalScale": {
+          "Song": 0.9399994877406528,
+          "Mincho": 0.94,
+          "Batang": 0.9399994877406528
+        }
+      },
+      "elapsedMs": 954.2736000000002,
+      "peakRssKiB": 240000,
+      "pagesPerSecond": 1.047917494521487
+    },
+    {
+      "name": "baseline",
+      "expected": "convert",
+      "accepted": true,
+      "pages": 1,
+      "maxShift": 0.0011444091796875,
+      "changed": 289,
+      "missing": [],
+      "protected": 0,
+      "overlaps": 5,
+      "typography": {
+        "assigned": {
+          "default": 289
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "elapsedMs": 452.62969999999996,
+      "peakRssKiB": 245940,
+      "pagesPerSecond": 2.2093114967930743
+    },
+    {
+      "name": "optical",
+      "expected": "convert",
+      "accepted": true,
+      "pages": 1,
+      "maxShift": 0.012420654296875,
+      "changed": 289,
+      "missing": [],
+      "protected": 0,
+      "overlaps": 4,
+      "typography": {
+        "assigned": {
+          "default": 289
+        },
+        "ruleMatches": {},
+        "verticalScale": {
+          "Times-Roman": 1
+        }
+      },
+      "elapsedMs": 476.7136999999998,
+      "peakRssKiB": 255972,
+      "pagesPerSecond": 2.0976951155379013
+    },
+    {
+      "name": "over-limit",
+      "expected": "reject",
+      "accepted": true,
+      "reason": "Page limit (1–500)",
+      "elapsedMs": 2.046900000000278,
+      "peakRssKiB": 255972,
+      "pagesPerSecond": 0
+    },
+    {
+      "name": "truncated",
+      "expected": "reject",
+      "accepted": true,
+      "reason": "truncated object",
+      "elapsedMs": 4.8419999999996435,
+      "peakRssKiB": 260908,
+      "pagesPerSecond": 0
+    },
+    {
+      "name": "page-limit",
+      "expected": "convert",
+      "accepted": true,
+      "pages": 500,
+      "maxShift": 0,
+      "changed": 8390,
+      "missing": [],
+      "protected": 0,
+      "overlaps": 0,
+      "typography": {
+        "assigned": {
+          "default": 8390
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "elapsedMs": 2030.3610000000003,
+      "peakRssKiB": 287396,
+      "pagesPerSecond": 246.26162539568082
+    }
+  ]
+}

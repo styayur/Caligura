@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Caligura · Same document. Another script.</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="mark.svg">
+<meta name="theme-color" content="#275541">
 <link rel="stylesheet" href="work.css">
 <script type="module" src="work.mjs"></script>
 </head>
@@ -40,6 +43,9 @@
 <p>只使用有权嵌入的字体。请在导出前检查版式、缺字和阅读顺序。此版本处理原生数字 PDF，无法验证的内容会被拒绝。</p>
 <p><a href="example.pdf" download>下载原始示例</a> · <a href="https://github.com/styayur/Caligura/tree/v@VERSION@">项目源码 GPLv3+</a> · <a href="NOTICE.md">许可与来源</a> · <a href="https://github.com/ArtifexSoftware/mupdf/tree/da5f5eb890d7b3fb76903160b5f7f48ba1301492">MuPDF 源码 AGPLv3+</a></p>
 <p>严格模式逐字校验原点。微调模式在行内有限移动，行内重排则按目标字宽重新分配空间。差异图中红色越深，像素变化越大。墨迹框重叠提示可能的碰撞，请放大复核。</p>
+<button id="offline">准备离线使用</button>
+<button id="json" disabled>导出检查记录</button>
+<p id="offlineStatus" role="status"></p>
 <pre id="report"></pre>
 </dialog></body></html>
 

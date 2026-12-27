@@ -8,6 +8,10 @@ Same document. Another script.
 
 ## 操作
 
+**[Autonomia 用户与开发指南](docs/Autonomia.zh-CN.md)** · [中文验收报告](docs/FINAL.zh-CN.md) · [SDK v1](sdk.mjs)
+
+Windows x64 用户可解压完整便携包，运行 Workbench.cmd 后访问窗口给出的本地地址。工作台信息面板中的「准备离线使用」只缓存应用、字体和公开示例。可对照查看 Chromium 排印的[技术说明原稿](evidence/0.7.0/print/manual.pdf)和[实际输出](evidence/0.7.0/print/converted.pdf)。
+
 中日韩混排可选择「中日韩 · 混排」，标题与正文可分配不同字体。命令行可用 `--optical --template mixed`。区域规则与性能基准见[排版说明](docs/typography.md)。
 
 本地多格式转换使用 `node cli.mjs native 原件.docx 新文件.docx "Liberation Serif"`。原生输出检查结构。Office 和 SVG 导出 PDF 需指定本机 LibreOffice 路径，重新分页可能与原件不同。Markdown 与 TXT 以原文形式输出带字体的 HTML。参阅[能力矩阵](docs/formats.md)。
@@ -18,7 +22,7 @@ Same document. Another script.
 
 工作台会实际转换中英示例《竹林小记》。可拖入多份 PDF，选择文档和书体，或导入有嵌入授权的静态 TTF、OTF。两侧同步缩放和滚动，逐份导出。查看记录可检查保留数与缺字码位（十进制）。请复核标点、图表、公式和阅读顺序。
 
-本地需要 Node.js 22.14 或更新版本。运行以下命令后，可用浏览器打开 http://127.0.0.1:8080/ 。
+从源码运行推荐 Node.js 24 和 npm。运行以下命令后，可用浏览器打开 http://127.0.0.1:4173/ 。
 
 ```sh
 npm ci --ignore-scripts
@@ -28,11 +32,11 @@ node cli.mjs dist/example.pdf serif.pdf assets/SourceSerif4-Regular.otf
 node cli.mjs dist/example.pdf local.pdf --mode adaptive
 node scripts/cdb.mjs
 npm test
-python -m http.server 8080 --bind 127.0.0.1 --directory dist
+node cli.mjs serve
 ```
 
 ## 边界
 
-初版主要支持横排。遇到字形缺失会尝试保留原字，遇到语义冲突、渲染警告或无法可靠处理的图形会拒绝导出。部分 CID 与 CFF 字体不兼容。不要用此版本处理签名文档、表单、扫描件或需要保留完整无障碍标签的文件。文档和输出各限 48 MiB，字体 24 MiB，每份至多 500 页、30 万个字形，单图 1600 万像素。工作台与命令行每次转换限时 90 秒。
+数字 PDF 支持横排与逐字定位的直立竖排，竖排标点沿用原形。缺字时尽量保留原字，语义冲突、渲染警告或无法可靠处理的图形会导致拒绝导出。部分 CID、CFF 和 Type 3 字体不兼容。签名文档、表单和必须完整保留无障碍标签的文件不适用。扫描件走独立校对流程。文档和输出各限 48 MiB，字体 24 MiB，每份至多 500 页、30 万个字形，单图 1600 万像素。工作台与命令行单次转换限时 90 秒。
 
-项目代码采用 GPL-3.0-or-later。组合应用包含 AGPLv3+ 的 MuPDF 和两款 OFL 数字字体。[许可与源码](NOTICE.md) · [设计调研](docs/research.md) · [变更记录](CHANGELOG.md)
+项目代码采用 GPL-3.0-or-later。组合应用包含 AGPLv3+ 的 MuPDF 和四款 OFL 数字字体。[许可与源码](NOTICE.md) · [设计调研](docs/research.md) · [变更记录](CHANGELOG.md)

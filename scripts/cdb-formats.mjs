@@ -25,6 +25,11 @@ for(const [format,value] of Object.entries(inputs)){
     const file=native(bytes,format,family)
     Object.assign(row,{native:file.extension,changes:file.report.mappingCount})
     const printed=fixed(bytes,format,{family,office:process.env.CALIGURA_OFFICE,font:readFileSync('assets/SourceSerif4-Regular.otf')})
+    if(office&&format!=='svg'){
+      const dir='.work/printfiles/'+format
+      mkdirSync(dir,{recursive:true})
+      writeFileSync(dir+'/'+value+'.pdf',printed.bytes)
+    }
     const result=inspect(printed.bytes)
     const text=result.pages.map(p=>p.value).join(' ')
     Object.assign(row,{pages:result.pages.length,extracted:text,

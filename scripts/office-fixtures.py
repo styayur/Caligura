@@ -1,9 +1,12 @@
 from pathlib import Path
+import os
+import tempfile
+import subprocess
 from docx import Document
 from pptx import Presentation
 from openpyxl import Workbook
 base=Path('.work/office')
-base.mkdir(exist_ok=True)
+base.mkdir(parents=True,exist_ok=True)
 doc=Document()
 doc.add_heading('Spring census',0)
 doc.add_paragraph('West bank and east bank')
@@ -22,3 +25,9 @@ w.active.append(['Spring census', 'West', 'East','Total'])
 w.active.append(['Pairs',68,24,'=SUM(B2:C2)'])
 w.active.column_dimensions['A'].width=24
 w.save(base/'data.xlsx')
+if os.environ.get('CALIGURA_OFFICE'):
+    with tempfile.TemporaryDirectory() as profile:
+        for path,fmt in [('paper.docx','odt'),('data.xlsx','ods'),('deck.pptx','odp')]:
+            subprocess.run([os.environ['CALIGURA_OFFICE'],'-env:UserInstallation='+Path(profile).as_uri(),
+                            '--headless','--convert-to',fmt,'--outdir',base,base/path],timeout=90,check=True)
+            assert (base/path).with_suffix('.'+fmt).is_file()

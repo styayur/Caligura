@@ -1,6 +1,6 @@
 {
   "name": "caligura",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Same document. Another script.",
   "type": "module",
   "license": "GPL-3.0-or-later",
@@ -8,9 +8,10 @@
     "node": ">=22.14"
   },
   "bin": {
-    "caligura": "./cli.mjs"
+    "caligura": "./cli.mjs",
+    "caligura-mcp": "./mcp.mjs"
   },
-  "exports": "./src/core.mjs",
+  "exports": {".":"./sdk.mjs","./v1":"./sdk.mjs"},
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "build": "node scripts/build.mjs",

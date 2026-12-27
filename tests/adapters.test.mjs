@@ -27,6 +27,10 @@ test('static SVG maps text and preserves paths',()=>{
 })
 
 test('refuse active XML, external links, entities and invalid archives',()=>{
+  for(const data of ['<body><p><![CDATA[Text]]></p></body>', '<body><p><img src="icon.png"/></p></body>',
+    '<body><p><a ping="https://example.org">X</a></p></body>']){
+    assert.throws(()=>native(asBytes(data),'html',family))
+  }
   for(const data of ['<!DOCTYPE a [<!ENTITY x "a">]><svg><text>&x;</text></svg>',
      '<svg><image href="https://example.org/image"/><text>X</text></svg>',
      '<svg onload="a"><text>X</text></svg>','<svg><script>x</script><text>X</text></svg>']){

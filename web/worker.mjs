@@ -2,7 +2,7 @@
 self.onmessage = async ({data:{bytes,font,mode,index,existing,chunk,style}}) => {
   try {
     const {convert,preview,heatmap,loadPack,preflight,inspect,templates} = await import('./src/core.mjs')
-    const typography={}
+    const typography={optical:style==='serif'}
     if(!existing && Object.hasOwn(templates,style)){
       const load=async name=>new Uint8Array(await (await fetch('./assets/'+name)).arrayBuffer())
       typography.fonts={serif:await load('SourceSerif4-Regular.otf')}

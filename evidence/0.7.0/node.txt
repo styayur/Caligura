@@ -1,0 +1,38 @@
+✔ flow and native text html (708.603ms)
+✔ flow and native text md (504.4913ms)
+✔ flow and native text txt (480.5982ms)
+✔ static SVG maps text and preserves paths (183.8686ms)
+✔ refuse active XML, external links, entities and invalid archives (2826.1331ms)
+✔ CODH crop only, exact text, traceable rights and selection (267.1284ms)
+✔ user-provided images stay custom and a digital fallback is distinguished (662.1853ms)
+✔ invalid permissions, checksum, pending reading, false sourcing and mismatched identity fail (6.5356ms)
+✔ two-page bilingual text, font, origins and page size survive PDF round trip (898.47ms)
+✔ OTF retains missing characters, including exact spaces (105.9282ms)
+✔ damaged, active and over-limit inputs fail closed (53.0318ms)
+✔ CLI creates a distinct file and refuses any overwrite (1801.3099ms)
+✔ columns, footnotes, formula, rules, image and annotations at 0 degrees (760.8539ms)
+✔ columns, footnotes, formula, rules, image and annotations at 90 degrees (571.1314ms)
+✔ columns, footnotes, formula, rules, image and annotations at 180 degrees (548.2367ms)
+✔ columns, footnotes, formula, rules, image and annotations at 270 degrees (551.8476ms)
+✔ three distinct layouts and a localized difference image (2380.7533ms)
+✔ overflow and overlapping ink boxes are reported separately (0.5177ms)
+✔ standalone SDK worker, digest and timeout (909.0793ms)
+✔ CLI batch resumes successful jobs, isolates failures and never overwrites (1649.005ms)
+✔ MCP stdio initialize, list, inspect, convert and path confinement (1052.5209ms)
+✔ companion binds loopback and refuses POST and cross-origin requests (65.0957ms)
+✔ reviewed scan retains image and exposes searchable words: png (210.6816ms)
+✔ reviewed scan retains image and exposes searchable words: jpeg (107.6675ms)
+✔ reviewed scan retains image and exposes searchable words: pdf (106.1935ms)
+✔ reviewed scan retains image and exposes searchable words: tiff (101.7333ms)
+✔ region hints distinguish a ruled area from a dense figure (13.7805ms)
+✔ CJK mixed directions, Unicode and font selection true (1560.0331ms)
+✔ CJK mixed directions, Unicode and font selection false (1345.1037ms)
+✔ region and source selectors are ordered, bounded and deterministic (1484.339ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5023.5704
