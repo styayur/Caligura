@@ -1,6 +1,40 @@
 import m from 'mupdf'
 import {check,openPDF} from './safety.mjs'
 
+// Some explicitly labelled ink masks retain a translucent paper floor.
+// Restrict re-leveling to masks with a distinct low-opacity background mode.
+// Decode a copy so the reviewed asset and its digest remain unchanged.
+function placedImage(entry,report){
+  const source=new m.Image(entry.bytes)
+  if(entry.record.processing!=='ink-mask')return source
+  const pix=source.toPixmap()
+  try{
+    if(!pix.getAlpha())return source
+    const data=pix.getPixels(),n=pix.getNumberOfComponents(),hist=new Uint32Array(256)
+    for(let i=n-1;i<data.length;i+=n)hist[data[i]]++
+    const quantile=q=>{
+      let sum=0
+      for(let k=0;k<256;k++)if((sum+=hist[k])>=q*data.length/n)return k
+      return 255
+    }
+    const low=quantile(.1),mid=quantile(.5),high=quantile(.98)
+    if(low<16||mid>132||high-mid<72||mid-low>30)return source
+    const floor=mid+Math.min(20,mid-low)
+    for(let i=n-1;i<data.length;i+=n){
+      const a=data[i],alpha=Math.max(0,Math.min(255,Math.round(255*(a-floor)/(high-floor))))
+      for(let c=1;c<n;c++)data[i-c]=a?Math.round(data[i-c]*alpha/a):0
+      data[i]=alpha
+    }
+    const image=new m.Image(pix)
+    source.destroy()
+    for(const record of report.sources)if(record.assetSha256===entry.record.assetSha256){
+      record.alphaRange=[floor,high]
+      record.changes+=' with ink mask alpha levels adjusted from '+floor+'–'+high+' to 0–255'
+    }
+    return image
+  }finally{pix.destroy()}
+}
+
 // Only reviewed crops become page images. Text remains in the original order at zero opacity.
 export function placeCrops(bytes,pages,report) {
   const doc=openPDF(bytes)
@@ -15,7 +49,7 @@ export function placeCrops(bytes,pages,report) {
       for(const {entry,matrix} of crops){
         const key=entry.record.assetSha256
         if(!resources.has(key)){
-          const image=new m.Image(entry.bytes)
+          const image=placedImage(entry,report)
           resources.set(key,doc.addImage(image))
           image.destroy()
         }

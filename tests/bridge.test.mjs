@@ -17,6 +17,9 @@ test('CODH crop only, exact text, traceable rights and selection',async()=>{
   const page=inspect(pdf).pages[0]
   assert.equal(report.crops,2)
   assert.equal(report.sources[0].id,id)
+  assert.ok(report.sources[0].alphaRange[0]>0)
+  assert.match(report.sources[0].changes,/alpha levels/)
+  assert.equal(report.sources[0].assetSha256,file.glyphs.find(g=>g.variant.id===id).asset.checksum)
   assert.equal(report.sources[0].confidence,null)
   assert.equal(report.sources[0].type,'historical-source')
   assert.equal(page.value,before.pages[0].value)
