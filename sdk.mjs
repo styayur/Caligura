@@ -3,7 +3,7 @@ import {readFileSync,lstatSync,realpathSync,mkdirSync,linkSync,unlinkSync,writeF
   readdirSync,existsSync} from 'node:fs'
 import {basename,dirname,join,extname,resolve} from 'node:path'
 import {createHash,randomUUID} from 'node:crypto'
-import {version,inspect,convert,redraw,loadPack,templates,preflight} from './src/core.mjs'
+import {version,inspect,scene,convert,redraw,loadPack,templates,preflight} from './src/core.mjs'
 import {check,bounds} from './src/safety.mjs'
 import {native,fixed,capabilities} from './scripts/adapters.mjs'
 
@@ -18,6 +18,7 @@ async function perform({bytes,action='convert',format='pdf',options={}}) {
   const {mode='strict',template,optical=false,pack,confirmed,policy,review,family,office}=options
   check(modes.includes(mode),'Unknown mode')
   const inputSha256=hash(bytes)
+  if(action==='scene')return {report:{version,apiVersion,inputSha256,scene:scene(bytes)}}
   if(action==='inspect') {
     const ir=inspect(bytes)
     return {report:{version,apiVersion,inputSha256,pages:ir.pages.length,characters:ir.pages.reduce((s,p)=>s+p.glyphs.length,0)}}

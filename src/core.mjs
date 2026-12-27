@@ -1,4 +1,6 @@
 import m from 'mupdf'
+import {describePage,validateScene} from './scene.mjs'
+export {graphemes,validateScene} from './scene.mjs'
 import { bounds, check, openPDF, readFont } from './safety.mjs'
 import { solve } from './layout.mjs'
 import {structure,risks} from './fidelity.mjs'
@@ -11,7 +13,7 @@ export {calligraV1,loadPack,preflight} from './bridge.mjs'
 export {recognize,redraw} from './scan.mjs'
 export {heatmap} from './graphics.mjs'
 
-export const version = '0.7.0'
+export const version = '0.15.0-dev'
 const forwarded = ['fillPath','strokePath','clipPath','clipStrokePath','fillImage','fillImageMask','clipImageMask','popClip']
 const unsupported = ['beginMask','beginTile','beginLayer','fillShade','clipText','clipStrokeText','strokeText']
 
@@ -50,6 +52,19 @@ export function inspect(bytes) {
     }
     return {schema:1, pages}
   } finally { doc.destroy() }
+}
+
+export function scene(bytes){
+  const {pages}=inspect(bytes)
+  return validateScene({schema:2,units:'pt',origin:'top-left',pages:pages.map((p,i)=>describePage(p,i+1))})
+}
+export function scenePage(bytes,index=0){
+  const doc=openPDF(bytes)
+  try{
+    check(Number.isInteger(index)&&index>=0&&index<doc.countPages(),'Invalid page index')
+    const page=doc.loadPage(index)
+    try{return describePage(scan(page),index+1)}finally{page.destroy()}
+  }finally{doc.destroy()}
 }
 
 // Render only page contents. Links, annotations and page dictionaries stay in the source document.
@@ -198,7 +213,7 @@ export function convert(bytes, options) {
       page.destroy()
     }
     before.destroy()
-    report.review=report.missing.length>0||report.fidelity.some(p=>p.overflow||p.collisions)
+    report.review=!!report.contextual||report.missing.length>0||report.fidelity.some(p=>p.overflow||p.collisions)
     after.destroy()
     check(!warnings.length,'PDF renderer warning: '+warnings[0])
     return {pdf:report.crops?placeCrops(pdf,overlays,report):pdf,report}

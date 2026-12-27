@@ -7,6 +7,7 @@ import {check} from './src/safety.mjs'
 const usage=`Caligura ${version}
 caligura [convert] INPUT.pdf NEW.pdf [FONT.ttf|FONT.otf]
 caligura inspect INPUT.pdf
+caligura scene INPUT.pdf --report NEW.json
 caligura batch INPUT_DIR OUTPUT_DIR
 caligura native INPUT OUTPUT FAMILY
 caligura print INPUT NEW.pdf FAMILY [FONT]
@@ -33,7 +34,7 @@ function take(args,key,flag=false){
 }
 
 async function execute(args){
-  const commands=['inspect','serve','batch','convert','native','print','ocr','redraw']
+  const commands=['scene','inspect','serve','batch','convert','native','print','ocr','redraw']
   const action=commands.includes(args[0])?args.shift():'convert'
   if(action==='serve'){
     const {serve}=await import('./scripts/companion.mjs')
@@ -74,7 +75,7 @@ async function execute(args){
   check(input,'Missing input')
   const format=extname(input).slice(1).toLowerCase()
   if(action==='redraw')options.review=JSON.parse(read(args.shift(),8))
-  const output=action==='inspect'?null:args.shift()
+  const output=['scene','inspect'].includes(action)?null:args.shift()
   if(action==='native'||action==='print'){
     options.family=args.shift()
     check(options.family && Object.hasOwn(capabilities,format),'Unknown format or missing family')
@@ -86,7 +87,7 @@ async function execute(args){
   if(args.length && (action==='convert'||action==='redraw'||action==='print'&&capabilities[format]!=='office')){
     options.font=read(args.shift(),24)
   }
-  check(!args.length && (output||action==='inspect'),'Unexpected arguments or missing output')
+  check(!args.length && (output||['scene','inspect'].includes(action)),'Unexpected arguments or missing output')
   const job=await run({bytes:readInput(input),action,format,options})
   if(output){
     check(extname(output).toLowerCase()==='.'+job.extension,'Output extension must be .'+job.extension)
