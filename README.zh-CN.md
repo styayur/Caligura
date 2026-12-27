@@ -4,11 +4,11 @@ Same document. Another script.
 
 [English](README.md) · [打开工作台](https://styayur.github.io/Caligura/) · [发行记录](https://github.com/styayur/Caligura/releases)
 
-在设备上转换带有 Unicode 文本的数字 PDF。Strict 检查字形原点、文本和图形层，Adaptive 允许有限位移，Recompose 在原行内按目标字宽重新分配空间。可放大查看差异热力图。请复核提示的碰撞和越界候选。详见 [CDB 验收范围](docs/CDB.md)。
+在设备上转换带有 Unicode 文本的数字 PDF。Strict 检查字形原点、文本和图形层，Adaptive 允许有限位移，Recompose 可在明确选中的段落内跨行排版。点「结构」查看推断顺序与备选段落。可放大查看差异热力图。请复核提示的碰撞和越界候选。详见 [CDB 验收范围](docs/CDB.md)。
 
 ## 操作
 
-**[Autonomia 用户与开发指南](docs/Autonomia.zh-CN.md)** · [中文验收报告](docs/FINAL.zh-CN.md) · [SDK v1](sdk.mjs)
+**[Metamorphosis 用户与开发指南](docs/Metamorphosis.zh-CN.md)** · [基准与已知限制](docs/CDB4.md) · [SDK v1](sdk.mjs)
 
 Windows x64 用户可解压完整便携包，运行 Workbench.cmd 后访问窗口给出的本地地址。工作台信息面板中的「准备离线使用」只缓存应用、字体和公开示例。可对照查看 Chromium 排印的[技术说明原稿](evidence/0.7.0/print/manual.pdf)和[实际输出](evidence/0.7.0/print/converted.pdf)。
 

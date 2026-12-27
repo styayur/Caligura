@@ -1,4 +1,29 @@
-# Palimpsest · Scanned pages
+# Scanned pages
+
+Metamorphosis adds optional geometry correction, Tesseract and two reviewed
+rendering modes. Keep the source. Point CALIGURA_PYTHON at a dedicated Python
+3.12 interpreter. Install numpy and opencv-python-headless for rectify.
+Use tesserocr and CALIGURA_TESSDATA pointing to trusted language files for
+tess:eng+chi_sim. Windows OCR remains the default. The CLI never downloads models.
+
+    node cli.mjs rectify scan.png upright.png --report geometry.json
+    node cli.mjs rectify scan.png flat.png --corners corners.json
+    node cli.mjs ocr upright.png draft.json tess:eng+chi_sim
+    node cli.mjs redraw upright.png reviewed.json result.pdf
+
+Rectify emits one new PNG. Use --page 2 for the second input page. Optional corners
+are four clockwise pixel coordinates from top left. The report records the forward
+and inverse matrix. Review the resulting copy before OCR. For camera perspective,
+the specified quadrilateral is mapped to the full canvas. No curved-page recovery.
+Add a top-level render field to the review. searchable makes an invisible layer
+and checks all original pixels. texture interpolates dark ink from nearby paper
+within approved boxes. The default redraw uses the median border colour.
+Dense ink, shadows and photos require care. Keep skip on any uncertain box and
+mark every word reviewed only after inspection.
+
+自动纠偏和手选四角均生成新 PNG。请在副本上重新 OCR 和校对。顶层 render 可设为 searchable 以保持画面不变，或用 texture 试验局部纸纹修复。请逐框复核，保留原稿。
+
+## Windows OCR
 
 Use Node 24. The optional recognizer requires Windows, an already installed Windows OCR language and a local Python 3.12 environment. Install the pinned WinRT bindings from scripts/windows-ocr.txt into that environment. Set CALIGURA_PYTHON to its python.exe. No model or language is downloaded. All platforms can use externally reviewed word boxes through the SDK.
 

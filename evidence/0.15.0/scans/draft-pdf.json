@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "3706493188246c4ad27dcfcf2ed8dcf9e2ffd2f064b8a52abcafd1d88cd92ddc",
+  "type": "pdf",
+  "pages": [
+    {
+      "width": 640,
+      "height": 200,
+      "words": [
+        {
+          "text": "Spring",
+          "box": [
+            56,
+            78,
+            101,
+            35
+          ],
+          "line": 0,
+          "confidence": null,
+          "reviewed": false,
+          "suggestions": [
+            "verify-reading"
+          ],
+          "order": 0,
+          "lowConfidence": true
+        },
+        {
+          "text": "rain",
+          "box": [
+            171,
+            78,
+            56,
+            28
+          ],
+          "line": 0,
+          "confidence": null,
+          "reviewed": false,
+          "suggestions": [
+            "verify-reading"
+          ],
+          "order": 1,
+          "lowConfidence": true
+        }
+      ],
+      "regions": [
+        {
+          "kind": "possible-table",
+          "box": [
+            264,
+            30,
+            120,
+            138
+          ]
+        },
+        {
+          "kind": "possible-illustration",
+          "box": [
+            420,
+            36,
+            102,
+            114
+          ]
+        }
+      ]
+    }
+  ]
+}

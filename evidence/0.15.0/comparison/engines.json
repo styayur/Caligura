@@ -1,0 +1,86 @@
+{
+  "version": "0.15.0",
+  "rows": [
+    {
+      "name": "bilingual",
+      "engine": "object",
+      "medianMs": 63.99720000000002,
+      "bytes": 33225,
+      "retainedStreamBytes": 786,
+      "shift": 0.00000762939453125,
+      "collisions": 5,
+      "nonTextChanges": 0
+    },
+    {
+      "name": "bilingual",
+      "engine": "replay",
+      "medianMs": 455.8538000000001,
+      "bytes": 32510,
+      "retainedStreamBytes": null,
+      "shift": 0.0011444091796875,
+      "collisions": 5,
+      "nonTextChanges": 0
+    },
+    {
+      "name": "paper",
+      "engine": "object",
+      "medianMs": 47.17599999999993,
+      "bytes": 14581,
+      "retainedStreamBytes": 554,
+      "shift": 0,
+      "collisions": 5,
+      "nonTextChanges": 0
+    },
+    {
+      "name": "paper",
+      "engine": "replay",
+      "medianMs": 729.5250999999998,
+      "bytes": 23347,
+      "retainedStreamBytes": null,
+      "shift": 0.0046844482421875,
+      "collisions": 5,
+      "nonTextChanges": 0
+    },
+    {
+      "name": "rotated",
+      "engine": "object",
+      "medianMs": 74.72440000000006,
+      "bytes": 14839,
+      "retainedStreamBytes": 554,
+      "shift": 0,
+      "collisions": 5,
+      "nonTextChanges": 0
+    },
+    {
+      "name": "rotated",
+      "engine": "replay",
+      "medianMs": 733.4076999999997,
+      "bytes": 23346,
+      "retainedStreamBytes": null,
+      "shift": 0.0046844482421875,
+      "collisions": 5,
+      "nonTextChanges": 0
+    },
+    {
+      "name": "booklet",
+      "engine": "object",
+      "medianMs": 354.8574000000008,
+      "bytes": 64334,
+      "retainedStreamBytes": 7860,
+      "shift": 0.00000762939453125,
+      "collisions": 50,
+      "nonTextChanges": 0
+    },
+    {
+      "name": "booklet",
+      "engine": "replay",
+      "medianMs": 1208.3117000000002,
+      "bytes": 62320,
+      "retainedStreamBytes": null,
+      "shift": 0.0011444091796875,
+      "collisions": 50,
+      "nonTextChanges": 0
+    }
+  ],
+  "node": "v24.24.0"
+}

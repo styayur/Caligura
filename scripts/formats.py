@@ -135,22 +135,53 @@ def apply_font(doc,fmt,family,name):
                     set_attr(node,key,family)
     return changed
 
-def xml_part(raw,fmt,family,name):
+def semantic_part(doc,name):
+    nodes=[]
+    kinds={'p':'paragraph','h':'heading','text':'text','tspan':'text','t':'text','f':'formula',
+           'math':'formula','table':'table','tbl':'table','tr':'row','tc':'cell','td':'cell',
+           'table-row':'row','table-cell':'cell','c':'cell','v':'value','a':'link','image':'image',
+           'blip':'image','path':'vector','pre':'code','code':'code','br':'break'}
+    def collect(node,parent):
+        tag=local(node)
+        kind=kinds.get(tag,'heading' if re.fullmatch(r'h[1-6]',tag) else None)
+        formula=node.getAttribute('table:formula')
+        if kind or formula:
+            item=dict(kind=kind or 'cell',parent=parent)
+            if formula:
+                item['formula']=formula
+            parent=len(nodes)
+            nodes.append(item)
+        for child in node.childNodes:
+            if child.nodeType==child.ELEMENT_NODE:
+                collect(child,parent)
+            elif child.nodeType in (child.TEXT_NODE,child.CDATA_SECTION_NODE) and child.data:
+                if child.data.strip() or parent is not None:
+                    nodes.append(dict(kind='characters',parent=parent,value=child.data))
+    collect(doc.documentElement,None)
+    return dict(source=name,nodes=nodes)
+
+def xml_part(raw,fmt,family,name,parts=None):
     doc=clean_xml(raw,fmt)
+    if parts is not None:
+        parts.append(semantic_part(doc,name))
+        doc.unlink()
+        return raw,0
     def strings(d):
         return [c.data for n in d.getElementsByTagName('*') for c in n.childNodes
                 if c.nodeType in (c.TEXT_NODE,c.CDATA_SECTION_NODE) and c.data.strip()]
     before=strings(doc)
+    structure=semantic_part(doc,name)
     changes=apply_font(doc,fmt,family,name)
     data=doc.toxml(encoding='utf-8') if changes else raw
     if changes:
         parsed=clean_xml(data,fmt)
         require(before==strings(parsed),'Text or formula changed in '+name)
+        require(structure==semantic_part(parsed,name),'Structure or formula changed in '+name)
         parsed.unlink()
     doc.unlink()
     return data,changes
 
-def archive(data,fmt,family):
+def archive(data,fmt,family,parts_out=None):
     out=io.BytesIO()
     count=0
     with zipfile.ZipFile(io.BytesIO(data)) as z, zipfile.ZipFile(out,'w') as writer:
@@ -179,18 +210,40 @@ def archive(data,fmt,family):
             require(len(raw)==item.file_size,'Truncated ZIP part')
             if ext in FRAGMENTS:
                 require(not re.search(b'macroEnabled|vbaProject|oleObject|externalLinkPath',raw,re.I),'Active Office content')
-                raw,changed=xml_part(raw,fmt,family,low)
+                raw,changed=xml_part(raw,fmt,family,low,parts_out)
                 count+=changed
             elif ext=='css' and fmt=='epub':
                 require(not re.search(r'url\s*\(|@|\\|/\*|expression\s*\(',raw.decode('utf-8'),re.I),'Unsafe EPUB CSS')
             else:
                 require(item.is_dir() or ext in BIN or low=='mimetype' or re.fullmatch(r'ppt/printersettings/printersettings\d+.bin',low),'Unsupported package member '+name)
+            if parts_out is not None:
+                continue
             writer.writestr(zipfile.ZipInfo(name),raw,compress_type=0 if low=='mimetype' else 8)
+    if parts_out is not None:
+        return
     require(count>0,'No supported font declarations')
     require(len(out.getvalue())<=MAX,'Oversize output archive')
     with zipfile.ZipFile(out) as z:
         require(z.testzip() is None,'Output verification failed')
     return out.getvalue(),count
+
+def semantic_scene(raw,fmt):
+    require(0<len(raw)<=MAX,'Input size limit')
+    parts=[]
+    if fmt in OFFICE:
+        archive(raw,fmt,None,parts)
+    elif fmt in ('html','svg'):
+        xml_part(raw,fmt,None,'file.'+fmt,parts)
+    elif fmt in ('txt','md'):
+        text=raw.decode('utf-8-sig')
+        require('\x00' not in text,'Invalid text')
+        parts=[dict(source='file.'+fmt,nodes=[dict(kind='characters',parent=None,value=text)])]
+    else:
+        raise ValueError('Unsupported format')
+    scene=dict(schema=2,profile='semantic',format=fmt,geometry=None,orderEvidence='unknown',parts=parts)
+    output=json.dumps(scene,ensure_ascii=False).encode()
+    require(len(output)<=MAX,'Semantic scene budget')
+    return output,0
 
 def transform(raw,fmt,family):
     require(FAMILY.fullmatch(family) and family.strip(),'Invalid font family')
@@ -211,7 +264,11 @@ def transform(raw,fmt,family):
 
 if __name__=='__main__':
     try:
-        output,n=transform(sys.stdin.buffer.read(MAX+1),sys.argv[1],sys.argv[2])
+        data=sys.stdin.buffer.read(MAX+1)
+        if len(sys.argv)==4 and sys.argv[3]=='scene':
+            output,n=semantic_scene(data,sys.argv[1])
+        else:
+            output,n=transform(data,sys.argv[1],sys.argv[2])
         sys.stdout.buffer.write(output)
         print(json.dumps({'format':sys.argv[1],'mappingCount':n,'family':sys.argv[2]}),file=sys.stderr)
     except Exception as error:

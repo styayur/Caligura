@@ -1,4 +1,5 @@
 import m from 'mupdf'
+import {repairPatch} from './repair.mjs'
 import {openPDF,readFont,check,bounds} from './safety.mjs'
 import {digest} from './bridge.mjs'
 
@@ -95,6 +96,14 @@ export async function recognize(input,type,recognizer) {
       const words=await recognizer(pix.asPNG().slice(),i)
       check(Array.isArray(words)&&words.length<=5000,'OCR word limit')
       for (const [order,w] of words.entries()) {
+        check(typeof w.text==='string'&&w.text.length<=256&&Array.isArray(w.box)&&w.box.length===4&&
+          w.box.every(Number.isFinite)&&w.box[0]>=0&&w.box[1]>=0&&w.box[2]>0&&w.box[3]>0&&
+          w.box[0]+w.box[2]<=pix.getWidth()+1&&w.box[1]+w.box[3]<=pix.getHeight()+1&&
+          (w.confidence==null||Number.isFinite(w.confidence)&&w.confidence>=0&&w.confidence<=1),'Invalid OCR result')
+        w.suggestions=[]
+        if(w.confidence==null||w.confidence<.9)w.suggestions.push('verify-reading')
+        if(/[\uFFFD\p{Cf}]/u.test(w.text))w.suggestions.push('check-unicode')
+        if(/[0O1Il]/.test(w.text)&&/\d/.test(w.text)&&/[a-z]/i.test(w.text))w.suggestions.push('check-digit-letter')
         w.order=order
         w.reviewed=false
         w.lowConfidence=w.confidence==null || w.confidence<0.9
@@ -123,7 +132,9 @@ function repair(pix,box){
 export async function redraw(input,review,fontBytes) {
   check(review.schema===1 && review.source===await digest(input),'Review belongs to a different source')
   const doc=scanDocument(input,review.type), font=readFont(fontBytes), fontRef=doc.addFont(font)
-  const report={pages:doc.countPages(),words:0,changed:0,lowConfidence:0,mode:'reviewed-scan'}
+  const searchable=review.render==='searchable'
+  check(review.render==null||['searchable','redraw','texture'].includes(review.render),'Unknown scan rendering mode')
+  const report={repairedInkPixels:0,searchableOnly:searchable,pages:doc.countPages(),words:0,changed:0,lowConfidence:0,mode:'reviewed-scan'}
   check(review.pages.length===report.pages,'Review page mismatch')
   const expected=[]
   for(let i=0;i<report.pages;i++){
@@ -131,6 +142,8 @@ export async function redraw(input,review,fontBytes) {
     const W=pix.getWidth(),H=pix.getHeight(),height=p.getBounds()[3]
     check(W===part.width && H===part.height && part.words.length<=5000,'Review geometry mismatch')
     const overlays=[],text=[],boxes=[]
+    const obj=p.getObject(), res=obj.getInheritable('Resources')
+    if(review.render==='texture'&&!res.get('XObject').isDictionary())res.put('XObject',doc.newDictionary())
     let value=''
     for(const word of part.words){
       check(word.reviewed===true,'Review every recognition result before export')
@@ -146,8 +159,18 @@ export async function redraw(input,review,fontBytes) {
       const advance=codes.reduce((n,id)=>n+font.advanceGlyph(id),0)
       check(advance>0,'Empty glyph sequence')
       const bottom=height-y-h
-      overlays.push(repair(pix,box)+' rg '+[x,bottom,w,h].join(' ')+' re f')
-      text.push('q '+x+' '+bottom+' '+w+' '+h+' re W n 0 g BT /CaliguraOCR 1 Tf '+
+      if(review.render==='texture'){
+        const name='CGPatch'+i+'_'+boxes.length
+        check(res.get('XObject',name).isNull(),'Conflicting scan image resource')
+        const {result,filled}=repairPatch(pix,box,repair(pix,box))
+        const patch=new m.Image(result)
+        res.get('XObject').put(name,doc.addImage(patch))
+        patch.destroy()
+        result.destroy()
+        report.repairedInkPixels+=filled
+        overlays.push('q '+[w,0,0,h,x,bottom].join(' ')+' cm /'+name+' Do Q')
+      }else if(!searchable)overlays.push(repair(pix,box)+' rg '+[x,bottom,w,h].join(' ')+' re f')
+      text.push('q '+x+' '+bottom+' '+w+' '+h+' re W n 0 g BT '+(searchable?'3 Tr ':'')+'/CaliguraOCR 1 Tf '+
         [(w/advance).toFixed(5),0,0,(h*0.87).toFixed(5),x,(bottom+h*.2).toFixed(5)].join(' ')+
         ' Tm <'+codes.map(id=>id.toString(16).padStart(4,'0')).join('')+'> Tj ET Q')
       value+=label
@@ -155,7 +178,6 @@ export async function redraw(input,review,fontBytes) {
       report.changed+=codes.length
       if(word.confidence==null || word.confidence<.9) report.lowConfidence++
     }
-    const obj=p.getObject(), res=obj.getInheritable('Resources')
     if(!res.get('Font').isDictionary())res.put('Font',doc.newDictionary())
     res.get('Font').put('CaliguraOCR',fontRef)
     const streams=new m.Buffer('q\n'), contents=obj.get('Contents')
@@ -195,7 +217,7 @@ export async function redraw(input,review,fontBytes) {
     check(W===b.getWidth()&&H===b.getHeight(),'Image dimensions changed')
     const mask=new Uint8Array(W*H)
     for(const word of review.pages[i].words){
-      if(word.skip)continue
+      if(word.skip||searchable)continue
       const [x,y,w,h]=word.box
       for(let row=y;row<y+h;row++)mask.fill(1,row*W+x,row*W+x+w)
     }

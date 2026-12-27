@@ -1,0 +1,865 @@
+{
+  "platform": "win32",
+  "node": "v24.24.0",
+  "version": "0.15.0",
+  "results": [
+    {
+      "name": "bilingual",
+      "mode": "strict",
+      "source": "45b3ea81ec216e54b24fffa864b5342071f8856fe4871f4378eb9ab0683182e8",
+      "font": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+      "output": "dda9bd72a5c828417449c83d145c07880c2ebd6edcde5543aa2541c683087150",
+      "outcome": "converted",
+      "semanticMatch": true,
+      "pageRatio": 1,
+      "coverage": 1,
+      "version": "0.15.0",
+      "pages": 1,
+      "changed": 289,
+      "kept": 0,
+      "protected": 0,
+      "missing": [],
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 0.00000762939453125,
+          "meanShift": 2.639928903546713e-8,
+          "overflow": 0,
+          "collisions": 5,
+          "original": {
+            "overflow": 0,
+            "collisions": 1
+          },
+          "layerMatch": true,
+          "nonTextSamples": 921600,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 0,
+          "formulas": 0,
+          "links": 0,
+          "annotations": 0
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 12,
+        "untouchedBytes": 786
+      },
+      "typography": {
+        "assigned": {
+          "default": 289
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "review": true,
+      "accepted": true,
+      "elapsedMs": 148.57,
+      "peakRssKiB": 109372,
+      "pagesPerSecond": 6.73
+    },
+    {
+      "name": "bilingual",
+      "mode": "adaptive",
+      "source": "45b3ea81ec216e54b24fffa864b5342071f8856fe4871f4378eb9ab0683182e8",
+      "font": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+      "output": "99fa860152e807ffc662198bfcafd7ada1b3f78775d1ff668ffb99f8a075c8d7",
+      "outcome": "converted",
+      "semanticMatch": true,
+      "pageRatio": 1,
+      "coverage": 1,
+      "version": "0.15.0",
+      "pages": 1,
+      "changed": 289,
+      "kept": 0,
+      "protected": 0,
+      "missing": [],
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 1.920013427734375,
+          "meanShift": 0.7258740725401776,
+          "overflow": 0,
+          "collisions": 4,
+          "original": {
+            "overflow": 0,
+            "collisions": 1
+          },
+          "layerMatch": true,
+          "nonTextSamples": 921600,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 0,
+          "formulas": 0,
+          "links": 0,
+          "annotations": 0
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 12,
+        "untouchedBytes": 786
+      },
+      "typography": {
+        "assigned": {
+          "default": 289
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "review": true,
+      "accepted": true,
+      "elapsedMs": 100.63,
+      "peakRssKiB": 109372,
+      "pagesPerSecond": 9.94
+    },
+    {
+      "name": "bilingual",
+      "mode": "recompose",
+      "source": "45b3ea81ec216e54b24fffa864b5342071f8856fe4871f4378eb9ab0683182e8",
+      "font": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+      "output": "f278ff06e0ec303b516aee1449f16ee35f3cf25aa7d8f2e0fa2d3ffda38449f8",
+      "outcome": "converted",
+      "semanticMatch": true,
+      "pageRatio": 1,
+      "coverage": 1,
+      "version": "0.15.0",
+      "pages": 1,
+      "changed": 289,
+      "kept": 0,
+      "protected": 0,
+      "missing": [],
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 9.665542602539062,
+          "meanShift": 2.2152394753426417,
+          "overflow": 0,
+          "collisions": 4,
+          "original": {
+            "overflow": 0,
+            "collisions": 1
+          },
+          "layerMatch": true,
+          "nonTextSamples": 921600,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 0,
+          "formulas": 0,
+          "links": 0,
+          "annotations": 0
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 12,
+        "untouchedBytes": 786
+      },
+      "typography": {
+        "assigned": {
+          "default": 289
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "review": true,
+      "accepted": true,
+      "elapsedMs": 66.37,
+      "peakRssKiB": 115568,
+      "pagesPerSecond": 15.07
+    },
+    {
+      "name": "paper",
+      "mode": "strict",
+      "source": "06db02a0ee881de0c3406a13ccf2d384d50ed8225aae9c974b464e67692f1c77",
+      "font": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+      "output": "6f20810bc54e578b6b301bf36068b76d30836bd51450ad92c0ec98a7f09bc564",
+      "outcome": "converted",
+      "semanticMatch": true,
+      "pageRatio": 1,
+      "coverage": 1,
+      "version": "0.15.0",
+      "pages": 1,
+      "changed": 260,
+      "kept": 7,
+      "protected": 7,
+      "missing": [],
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 0,
+          "meanShift": 0,
+          "overflow": 0,
+          "collisions": 5,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "layerMatch": true,
+          "nonTextSamples": 1440000,
+          "nonTextChanged": 0,
+          "images": 1,
+          "tables": 1,
+          "formulas": 1,
+          "links": 1,
+          "annotations": 1
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 15,
+        "untouchedBytes": 554
+      },
+      "typography": {
+        "assigned": {
+          "default": 260
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "readerReview": [
+        1
+      ],
+      "review": true,
+      "accepted": true,
+      "elapsedMs": 65.98,
+      "peakRssKiB": 125412,
+      "pagesPerSecond": 15.16
+    },
+    {
+      "name": "paper",
+      "mode": "adaptive",
+      "source": "06db02a0ee881de0c3406a13ccf2d384d50ed8225aae9c974b464e67692f1c77",
+      "font": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+      "output": "b2dde4cbcfe77768acc3520784a9985c153dca631826e8633d656e9fb4dbfbb3",
+      "outcome": "converted",
+      "semanticMatch": true,
+      "pageRatio": 1,
+      "coverage": 1,
+      "version": "0.15.0",
+      "pages": 1,
+      "changed": 260,
+      "kept": 7,
+      "protected": 7,
+      "missing": [],
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 1.9200057983398438,
+          "meanShift": 0.5047483979985955,
+          "overflow": 0,
+          "collisions": 5,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "layerMatch": true,
+          "nonTextSamples": 1440000,
+          "nonTextChanged": 0,
+          "images": 1,
+          "tables": 1,
+          "formulas": 1,
+          "links": 1,
+          "annotations": 1
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 15,
+        "untouchedBytes": 554
+      },
+      "typography": {
+        "assigned": {
+          "default": 260
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "readerReview": [
+        1
+      ],
+      "review": true,
+      "accepted": true,
+      "elapsedMs": 58.66,
+      "peakRssKiB": 132524,
+      "pagesPerSecond": 17.05
+    },
+    {
+      "name": "paper",
+      "mode": "recompose",
+      "source": "06db02a0ee881de0c3406a13ccf2d384d50ed8225aae9c974b464e67692f1c77",
+      "font": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+      "output": "7cd9efad72f5c671aec132605e1163b19bbb3a710bbf51551801b553a4e4f614",
+      "outcome": "converted",
+      "semanticMatch": true,
+      "pageRatio": 1,
+      "coverage": 1,
+      "version": "0.15.0",
+      "pages": 1,
+      "changed": 260,
+      "kept": 7,
+      "protected": 7,
+      "missing": [],
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 5.774665832519531,
+          "meanShift": 1.2777242624804321,
+          "overflow": 0,
+          "collisions": 5,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "layerMatch": true,
+          "nonTextSamples": 1440000,
+          "nonTextChanged": 0,
+          "images": 1,
+          "tables": 1,
+          "formulas": 1,
+          "links": 1,
+          "annotations": 1
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 15,
+        "untouchedBytes": 554
+      },
+      "typography": {
+        "assigned": {
+          "default": 260
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "readerReview": [
+        1
+      ],
+      "review": true,
+      "accepted": true,
+      "elapsedMs": 54.89,
+      "peakRssKiB": 161736,
+      "pagesPerSecond": 18.22
+    },
+    {
+      "name": "rotated",
+      "mode": "strict",
+      "source": "c29f8ddfa33ccdf156cd72aca3e96d5da4fb941e6ac518df0fbed17867d54862",
+      "font": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+      "output": "307c44ba326cc606209b1e52a72c9535730de5dc7b72befdff3af25db31e62bd",
+      "outcome": "converted",
+      "semanticMatch": true,
+      "pageRatio": 1,
+      "coverage": 1,
+      "version": "0.15.0",
+      "pages": 1,
+      "changed": 260,
+      "kept": 7,
+      "protected": 7,
+      "missing": [],
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 0,
+          "meanShift": 0,
+          "overflow": 0,
+          "collisions": 5,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "layerMatch": true,
+          "nonTextSamples": 1440000,
+          "nonTextChanged": 0,
+          "images": 1,
+          "tables": 1,
+          "formulas": 1,
+          "links": 1,
+          "annotations": 1
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 15,
+        "untouchedBytes": 554
+      },
+      "typography": {
+        "assigned": {
+          "default": 260
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "readerReview": [
+        1
+      ],
+      "review": true,
+      "accepted": true,
+      "elapsedMs": 55.78,
+      "peakRssKiB": 171104,
+      "pagesPerSecond": 17.93
+    },
+    {
+      "name": "rotated",
+      "mode": "adaptive",
+      "source": "c29f8ddfa33ccdf156cd72aca3e96d5da4fb941e6ac518df0fbed17867d54862",
+      "font": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+      "output": "bdca4e5818e0364d5566b9d00af4783600a4825fa9bee9abe241bf576b2baa0e",
+      "outcome": "converted",
+      "semanticMatch": true,
+      "pageRatio": 1,
+      "coverage": 1,
+      "version": "0.15.0",
+      "pages": 1,
+      "changed": 260,
+      "kept": 7,
+      "protected": 7,
+      "missing": [],
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 1.9200057983398438,
+          "meanShift": 0.5047483979985955,
+          "overflow": 0,
+          "collisions": 5,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "layerMatch": true,
+          "nonTextSamples": 1440000,
+          "nonTextChanged": 0,
+          "images": 1,
+          "tables": 1,
+          "formulas": 1,
+          "links": 1,
+          "annotations": 1
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 15,
+        "untouchedBytes": 554
+      },
+      "typography": {
+        "assigned": {
+          "default": 260
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "readerReview": [
+        1
+      ],
+      "review": true,
+      "accepted": true,
+      "elapsedMs": 55.55,
+      "peakRssKiB": 179524,
+      "pagesPerSecond": 18
+    },
+    {
+      "name": "rotated",
+      "mode": "recompose",
+      "source": "c29f8ddfa33ccdf156cd72aca3e96d5da4fb941e6ac518df0fbed17867d54862",
+      "font": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+      "output": "499fe6b57a46957512f3b9eb1f6810aadbc1a46b5f49797693b2c310a9d2a7fd",
+      "outcome": "converted",
+      "semanticMatch": true,
+      "pageRatio": 1,
+      "coverage": 1,
+      "version": "0.15.0",
+      "pages": 1,
+      "changed": 260,
+      "kept": 7,
+      "protected": 7,
+      "missing": [],
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 5.774665832519531,
+          "meanShift": 1.2777242624804321,
+          "overflow": 0,
+          "collisions": 5,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "layerMatch": true,
+          "nonTextSamples": 1440000,
+          "nonTextChanged": 0,
+          "images": 1,
+          "tables": 1,
+          "formulas": 1,
+          "links": 1,
+          "annotations": 1
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 15,
+        "untouchedBytes": 554
+      },
+      "typography": {
+        "assigned": {
+          "default": 260
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "readerReview": [
+        1
+      ],
+      "review": true,
+      "accepted": true,
+      "elapsedMs": 52.62,
+      "peakRssKiB": 189180,
+      "pagesPerSecond": 19
+    },
+    {
+      "name": "incomplete",
+      "mode": "strict",
+      "source": "45b3ea81ec216e54b24fffa864b5342071f8856fe4871f4378eb9ab0683182e8",
+      "font": "edf160d0d584deee8a3bb2c3371b2a7624ca63580fbe02c57c1f4c91e84d8787",
+      "output": "323cd275387a53265e98a5b0758455d003fcbd8b2484bfec9e8cd4078415813c",
+      "outcome": "converted",
+      "semanticMatch": true,
+      "pageRatio": 1,
+      "coverage": 0.8062283737024222,
+      "version": "0.15.0",
+      "pages": 1,
+      "changed": 233,
+      "kept": 56,
+      "protected": 0,
+      "missing": [
+        31481,
+        26519,
+        23567,
+        35760,
+        38632,
+        21518,
+        27839,
+        28330,
+        20837,
+        23665,
+        65292,
+        21494,
+        19978,
+        30340,
+        27700,
+        29664,
+        36824,
+        27809,
+        26377,
+        33853,
+        23613,
+        12290,
+        39118,
+        20174,
+        38388,
+        31359,
+        36807,
+        28385,
+        22320,
+        32454,
+        30862,
+        20809,
+        24433,
+        38543,
+        20043,
+        25671,
+        21160,
+        20572,
+        19979,
+        33050,
+        27493,
+        25165,
+        21548,
+        35265,
+        36828,
+        22788,
+        22768
+      ],
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 0,
+          "meanShift": 0,
+          "overflow": 0,
+          "collisions": 1,
+          "original": {
+            "overflow": 0,
+            "collisions": 1
+          },
+          "layerMatch": true,
+          "nonTextSamples": 921600,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 0,
+          "formulas": 0,
+          "links": 0,
+          "annotations": 0
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 8,
+        "untouchedBytes": 1030
+      },
+      "typography": {
+        "assigned": {
+          "default": 233
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "review": true,
+      "accepted": true,
+      "elapsedMs": 37.06,
+      "peakRssKiB": 189180,
+      "pagesPerSecond": 26.98
+    },
+    {
+      "name": "incomplete",
+      "mode": "adaptive",
+      "source": "45b3ea81ec216e54b24fffa864b5342071f8856fe4871f4378eb9ab0683182e8",
+      "font": "edf160d0d584deee8a3bb2c3371b2a7624ca63580fbe02c57c1f4c91e84d8787",
+      "output": "11d4b905af39d5c4824d695a8153d5df20a028e6c9b58a952df2b9f5a09e1c75",
+      "outcome": "converted",
+      "semanticMatch": true,
+      "pageRatio": 1,
+      "coverage": 0.8062283737024222,
+      "version": "0.15.0",
+      "pages": 1,
+      "changed": 233,
+      "kept": 56,
+      "protected": 0,
+      "missing": [
+        31481,
+        26519,
+        23567,
+        35760,
+        38632,
+        21518,
+        27839,
+        28330,
+        20837,
+        23665,
+        65292,
+        21494,
+        19978,
+        30340,
+        27700,
+        29664,
+        36824,
+        27809,
+        26377,
+        33853,
+        23613,
+        12290,
+        39118,
+        20174,
+        38388,
+        31359,
+        36807,
+        28385,
+        22320,
+        32454,
+        30862,
+        20809,
+        24433,
+        38543,
+        20043,
+        25671,
+        21160,
+        20572,
+        19979,
+        33050,
+        27493,
+        25165,
+        21548,
+        35265,
+        36828,
+        22788,
+        22768
+      ],
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 0.997528076171875,
+          "meanShift": 0.2745801932259002,
+          "overflow": 0,
+          "collisions": 1,
+          "original": {
+            "overflow": 0,
+            "collisions": 1
+          },
+          "layerMatch": true,
+          "nonTextSamples": 921600,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 0,
+          "formulas": 0,
+          "links": 0,
+          "annotations": 0
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 8,
+        "untouchedBytes": 1030
+      },
+      "typography": {
+        "assigned": {
+          "default": 233
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "review": true,
+      "accepted": true,
+      "elapsedMs": 56.35,
+      "peakRssKiB": 189180,
+      "pagesPerSecond": 17.75
+    },
+    {
+      "name": "incomplete",
+      "mode": "recompose",
+      "source": "45b3ea81ec216e54b24fffa864b5342071f8856fe4871f4378eb9ab0683182e8",
+      "font": "edf160d0d584deee8a3bb2c3371b2a7624ca63580fbe02c57c1f4c91e84d8787",
+      "output": "d38f7eae435a870fb92aa3641cd1fed64a0e4f68fec67d55c4b3cccc76514921",
+      "outcome": "converted",
+      "semanticMatch": true,
+      "pageRatio": 1,
+      "coverage": 0.8062283737024222,
+      "version": "0.15.0",
+      "pages": 1,
+      "changed": 233,
+      "kept": 56,
+      "protected": 0,
+      "missing": [
+        31481,
+        26519,
+        23567,
+        35760,
+        38632,
+        21518,
+        27839,
+        28330,
+        20837,
+        23665,
+        65292,
+        21494,
+        19978,
+        30340,
+        27700,
+        29664,
+        36824,
+        27809,
+        26377,
+        33853,
+        23613,
+        12290,
+        39118,
+        20174,
+        38388,
+        31359,
+        36807,
+        28385,
+        22320,
+        32454,
+        30862,
+        20809,
+        24433,
+        38543,
+        20043,
+        25671,
+        21160,
+        20572,
+        19979,
+        33050,
+        27493,
+        25165,
+        21548,
+        35265,
+        36828,
+        22788,
+        22768
+      ],
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 2.4938201904296875,
+          "meanShift": 0.6864496382875014,
+          "overflow": 0,
+          "collisions": 1,
+          "original": {
+            "overflow": 0,
+            "collisions": 1
+          },
+          "layerMatch": true,
+          "nonTextSamples": 921600,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 0,
+          "formulas": 0,
+          "links": 0,
+          "annotations": 0
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 8,
+        "untouchedBytes": 1030
+      },
+      "typography": {
+        "assigned": {
+          "default": 233
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "review": true,
+      "accepted": true,
+      "elapsedMs": 39.69,
+      "peakRssKiB": 189180,
+      "pagesPerSecond": 25.2
+    },
+    {
+      "name": "damaged",
+      "mode": "strict",
+      "source": "38523c087796e5d5dd1cf9bad1fb026781a838dd9dd2cf8af58b9f6502a46778",
+      "font": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+      "outcome": "rejected",
+      "reason": "no objects found",
+      "accepted": true,
+      "elapsedMs": 5.4,
+      "peakRssKiB": 189180,
+      "pagesPerSecond": 0
+    },
+    {
+      "name": "damaged",
+      "mode": "adaptive",
+      "source": "38523c087796e5d5dd1cf9bad1fb026781a838dd9dd2cf8af58b9f6502a46778",
+      "font": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+      "outcome": "rejected",
+      "reason": "no objects found",
+      "accepted": true,
+      "elapsedMs": 5.02,
+      "peakRssKiB": 189180,
+      "pagesPerSecond": 0
+    },
+    {
+      "name": "damaged",
+      "mode": "recompose",
+      "source": "38523c087796e5d5dd1cf9bad1fb026781a838dd9dd2cf8af58b9f6502a46778",
+      "font": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+      "outcome": "rejected",
+      "reason": "no objects found",
+      "accepted": true,
+      "elapsedMs": 5.33,
+      "peakRssKiB": 193904,
+      "pagesPerSecond": 0
+    }
+  ]
+}

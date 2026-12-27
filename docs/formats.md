@@ -1,11 +1,18 @@
 # Local format adapters
 
+Use `node cli.mjs capabilities` to probe this installation. The browser opens digital PDFs.
+A local printed copy of another format can be imported for visual comparison.
+Spatial scene data is available for PDF. Native adapters emit a semantic tree
+with unknown geometry and reading order. A page is verified only by PDF
+conversion. A native pass compares XML nodes, table structure and formula text.
+TXT and Markdown produce literal styled HTML and retain no font metadata in the source.
+
 Run with Node 24 and Python 3.12+ on PATH. Optionally point CALIGURA_PYTHON to an absolute interpreter. Native XML editing uses only the Python standard library. It writes a new file, verifies changed XML text nodes and the archive CRC, and never extracts an input archive into the filesystem. It rejects active content, external relationships, encrypted parts, signed packages and unsupported binary members. The Office and SVG print adapters use the locally installed LibreOffice executable specified by CALIGURA_OFFICE, with a temporary user profile. Use print on trusted source material. Native family references do not install or embed fonts. Check the PDF report for font substitution.
 
 | Input | Native target | PDF route | Explicit limits |
 |---|---|---|---|
-| Digital PDF | PDF | MuPDF replay | Origin and graphics gates, no full tag preservation |
-| PDF scan, PNG, JPG, TIFF | Original retained | Reviewed boxes | Upright image pages, simple background |
+| Digital PDF | PDF | Local text shows or MuPDF replay | Origin and graphics gates. Tags may be lost on replay. Check rotated reading order |
+| PDF scan, PNG, JPG, TIFF | Original retained | Reviewed boxes | Correct geometry on a copy first. Simple backgrounds, reviewed boxes |
 | DOCX | DOCX | LibreOffice | Standard w:r runs and rFonts, no macros |
 | PPTX | PPTX | LibreOffice | Standard DrawingML runs, no animations guarantee |
 | XLSX | XLSX | LibreOffice | Font records and rich text. Preserve formula nodes, no external data |

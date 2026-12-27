@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source": "a8017e42fec40960e476a618fa0b174f45ae222d6e7b1dd8a4651eff83c7dc5d",
+  "type": "tiff",
+  "pages": [
+    {
+      "width": 720,
+      "height": 225,
+      "words": [
+        {
+          "text": "Spring",
+          "box": [
+            63,
+            88,
+            114,
+            39
+          ],
+          "line": 0,
+          "confidence": null,
+          "reviewed": false,
+          "suggestions": [
+            "verify-reading"
+          ],
+          "order": 0,
+          "lowConfidence": true
+        },
+        {
+          "text": "rain",
+          "box": [
+            192,
+            88,
+            64,
+            32
+          ],
+          "line": 0,
+          "confidence": null,
+          "reviewed": false,
+          "suggestions": [
+            "verify-reading"
+          ],
+          "order": 1,
+          "lowConfidence": true
+        }
+      ],
+      "regions": [
+        {
+          "kind": "possible-table",
+          "box": [
+            294,
+            36,
+            138,
+            156
+          ]
+        },
+        {
+          "kind": "possible-illustration",
+          "box": [
+            468,
+            42,
+            120,
+            132
+          ]
+        }
+      ]
+    }
+  ]
+}

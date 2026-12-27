@@ -2,6 +2,7 @@ import m from 'mupdf'
 import {check} from './safety.mjs'
 
 const valid = new WeakMap()
+const indexes=new WeakMap()
 const hash = /^[a-f0-9]{64}$/
 const urlOK = s => {
   const url=new URL(s)
@@ -47,6 +48,7 @@ export async function loadPack(pack,{confirmed=false}={}) {
       'Missing source page coordinates')
     check(!/pending|unreviewed|provisional|reject/i.test(JSON.stringify([meta.glyph_review,meta.review_status])),'Pending transcription')
     check(a.type==='raster' && hash.test(a.checksum),'Missing image receipt')
+    check(p.confidence==null||Number.isFinite(p.confidence)&&p.confidence>=0&&p.confidence<=1,'Invalid confidence')
     const bytes=decode(a.url)
     total+=bytes.length
     check(total<=24*1024**2 && bytes.length<=16*1024**2 && await digest(bytes)===a.checksum,'Asset digest or size mismatch')
@@ -58,6 +60,8 @@ export async function loadPack(pack,{confirmed=false}={}) {
     image.destroy()
     entries.push({bytes,aspect:a.width/a.height,record:structuredClone({
       character:c,id:v.id,source:s,assetSha256:a.checksum,page:meta.page,box:meta.source_bbox,
+      transcription:meta.mapping_policy??null,upstreamUnicode:meta.upstream_unicode??null,
+      derivativeLicense:meta.derivative_license??s.license,
       type:custom?'custom':'historical-source',confidence:p.confidence??null,
       reading:meta.review_status??'unverified',historyUnverified:meta.history_unverified??true,
       changes:'Scaled image placed at original text position',processing:a.processing??null
@@ -71,10 +75,15 @@ export async function loadPack(pack,{confirmed=false}={}) {
 export function candidates(pack,policy={}) {
   const entries=valid.get(pack)
   check(entries,'Import a validated glyph pack first')
+  check(policy&&typeof policy==='object'&&Object.keys(policy).every(k=>['period','region','style','tradition','locale','commercial','manual'].includes(k)),'Unknown glyph policy')
+  const key=JSON.stringify(policy)
+  const index=indexes.get(pack)??new Map()
+  if(index.has(key))return index.get(key)
   const selected=new Map()
   for(const item of entries) {
     const {character:c,id,source:s}=item.record
-    if(policy.tradition && s.writing_tradition!==policy.tradition ||
+    if(policy.period&&s.period!==policy.period||policy.region&&s.region!==policy.region||
+       policy.tradition && s.writing_tradition!==policy.tradition ||
        policy.locale && s.locale!==policy.locale || policy.style && s.style!==policy.style ||
        policy.commercial && s.rights.commercial_use!==true ||
        policy.manual?.[c] && policy.manual[c]!==id) continue
@@ -84,6 +93,10 @@ export function candidates(pack,policy={}) {
   }
   for(const [c,id] of Object.entries(policy.manual??{}))
     check(selected.get(c.codePointAt(0))?.some(g=>g.record.id===id && g.record.character===c),'Manual occurrence does not match')
+  if(index.size<16&&key.length<8192){
+    index.set(key,selected)
+    indexes.set(pack,index)
+  }
   return selected
 }
 
@@ -97,7 +110,9 @@ export function preflight(ir,pack,policy) {
     if(choices.has(code))covered++
     else missing.add(c)
   }
-  return {covered,total,missing:[...missing],coverage:covered/Math.max(1,total)}
+  const available=new Set(valid.get(pack).map(item=>item.record.character))
+  const excluded=[...missing].filter(c=>available.has(c))
+  return {covered,total,excluded,absent:[...missing].filter(c=>!available.has(c)),missing:[...missing],coverage:covered/Math.max(1,total)}
 }
 
 // Explicit, read-only loopback calls. Only the character selected for lookup is sent.

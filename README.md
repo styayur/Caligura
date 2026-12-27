@@ -4,11 +4,11 @@ Same document. Another script.
 
 [中文](README.zh-CN.md) · [Workbench](https://styayur.github.io/Caligura/) · [Releases](https://github.com/styayur/Caligura/releases) · [Design record](docs/research.md)
 
-Local digital PDF conversion for Unicode-mapped text. Strict checks glyph origins and graphic layers. Adaptive bounds local shifts. Recompose optimizes natural spacing within lines. Pages remain vector PDF with searchable text. Check the difference heatmap, warnings and [CDB scope](docs/CDB.md).
+Local digital PDF conversion for Unicode-mapped text. Strict checks glyph origins and graphic layers. Adaptive bounds local shifts. Recompose can move complete graphemes between selected baselines. Open 结构 for the reading order and paragraph selector. Pages remain vector PDF with searchable text. Check the difference heatmap, warnings and [CDB scope](docs/CDB.md).
 
 ## Run
 
-**[Autonomia user guide and v1 API](docs/Autonomia.md)** · [Chinese acceptance report](docs/FINAL.zh-CN.md) · [Versioned SDK](sdk.mjs)
+**[Metamorphosis user and developer guide](docs/Metamorphosis.md)** · [Benchmarks and limitations](docs/CDB4.md) · [Versioned SDK](sdk.mjs)
 
 On Windows x64 extract the entire portable ZIP and run Workbench.cmd. The CLI, SDK, MCP server and PDF workbench include their runtime. Choose the information button in the browser to enable offline use. This caches application files, fonts and a public example. Local inputs stay in memory during conversion.
 

@@ -57,13 +57,16 @@ test('MCP stdio initialize, list, inspect, convert and path confinement',t=>{
   const invoke=(id,name,args)=>request(id,'tools/call',{name,arguments:args})
   const messages=[request(1,'initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'tests',version:'1'}}),
     request(undefined,'notifications/initialized'),request(2,'tools/list'),invoke(3,'inspect_pdf',{input:'a.pdf'}),
-    invoke(4,'convert_pdf',{input:'a.pdf',output:'b.pdf'}),invoke(5,'convert_pdf',{input:'a.pdf',output:'../outside.pdf'})]
+    invoke(4,'convert_pdf',{input:'a.pdf',output:'b.pdf'}),invoke(5,'convert_pdf',{input:'a.pdf',output:'../outside.pdf'}),
+    invoke(6,'capabilities',{}),invoke(7,'scene_pdf',{input:'a.pdf'})]
   const r=spawnSync(process.execPath,['mcp.mjs',root],{input:messages.map(v=>JSON.stringify(v)).join('\n')+'\n',encoding:'utf8',timeout:30000})
   assert.equal(r.status,0,r.stderr)
   const replies=r.stdout.trim().split('\n').map(s=>JSON.parse(s).result)
-  assert.equal(replies.length,5)
+  assert.equal(replies.length,7)
   assert.equal(replies[0].serverInfo.version,version)
-  assert.equal(replies[1].tools.length,2)
+  assert.deepEqual(replies[1].tools.map(t=>t.name),['capabilities','scene_pdf','inspect_pdf','convert_pdf'])
+  assert.equal(replies[5].structuredContent.formats.docx.preservation,'structure')
+  assert.equal(replies[6].structuredContent.scene.schema,2)
   assert.equal(replies[2].structuredContent.pages,1)
   assert.equal(replies[3].structuredContent.changed,289)
   assert.ok(existsSync(join(root,'b.pdf')))

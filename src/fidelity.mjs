@@ -33,15 +33,33 @@ export function structure(page, lines, images) {
   const links = page.getLinks().map(link=>({box:link.getBounds(),uri:link.getURI()}))
   const annotations = page.getAnnotations().map(note=>({type:note.getType(),box:note.getBounds(),text:note.getContents()}))
   const formulas=[], paragraphs=[], tables=[]
-  const vectors=[], glyphs=[]
+  const fonts=[]
+  const resources=page.getObject().getInheritable('Resources')
+  if(resources.isDictionary())resources.get('Font').forEach((value,key)=>{
+    const base=value.get('DescendantFonts',0)
+    const desc=(base.isDictionary()?base:value).get('FontDescriptor')
+    fonts.push({resource:key,object:value.isIndirect()?value.asIndirect():null,
+      baseFont:value.get('BaseFont').asName(),subtype:value.get('Subtype').asName(),
+      embedded:desc.isDictionary()&&['FontFile','FontFile2','FontFile3'].some(k=>desc.get(k).isStream()),
+      toUnicode:value.get('ToUnicode').isStream()})
+  })
+  const paintedImages=[],vectors=[], glyphs=[],layers=[],paint=[],stack=[]
+  const record=(type,index)=>{
+    if(paint.length>300000)throw Error('Scene complexity limit')
+    paint.push({type,index,layer:stack.at(-1)??null})
+  }
   const device=new m.Device({
-    fillPath(path,evenOdd,ctm) { vectors.push(path.getBounds(null,ctm)) },
-    strokePath(path,stroke,ctm) { vectors.push(path.getBounds(stroke,ctm)) },
+    beginLayer(name){stack.push(layers.push({name,parent:stack.at(-1)??null})-1)},
+    endLayer(){stack.pop()},
+    fillImage(image,ctm){record('image',paintedImages.push(m.Rect.transform([0,0,1,1],ctm))-1)},
+    fillPath(path,evenOdd,ctm) { record('vector',vectors.push(path.getBounds(null,ctm))-1) },
+    strokePath(path,stroke,ctm) { record('vector',vectors.push(path.getBounds(stroke,ctm))-1) },
     fillText(text,ctm) {
       text.walk({showGlyph(face,trm,gid,code,vertical){
         if(glyphs.length>=300000) throw Error('Glyph budget exceeded')
         const matrix=m.Matrix.concat(trm,ctm)
         const box=ink(cache,face,gid,code,matrix)
+        record('glyph',glyphs.length)
         glyphs.push({matrix,box,gid,code,font:face.getName(),vertical})
       }})
     }
@@ -68,7 +86,7 @@ export function structure(page, lines, images) {
     if(cells.length>=4 && new Set(cells.map(l=>Math.round(l.box[0]))).size>=2 &&
        !tables.some(t=>t.box.every((v,i)=>v===box[i])))tables.push({box,lines:cells.map(c=>c.order)})
   }
-  return {links,annotations,formulas,paragraphs,tables,vectors,glyphs}
+  return {links,annotations,formulas,paragraphs,tables,vectors,glyphs,layers,paint,paintedImages,fonts}
 }
 
 export function risks(glyphs,box) {

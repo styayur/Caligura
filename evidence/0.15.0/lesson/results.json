@@ -1,0 +1,230 @@
+[
+  {
+    "accepted": true,
+    "elapsedMs": 264.9399,
+    "report": {
+      "version": "0.15.0",
+      "pages": 2,
+      "changed": 584,
+      "kept": 92,
+      "protected": 92,
+      "missing": [],
+      "mode": "strict",
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 0.00000762939453125,
+          "meanShift": 2.143088351474719e-8,
+          "overflow": 0,
+          "collisions": 0,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "layerMatch": true,
+          "nonTextSamples": 1398300,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 1,
+          "formulas": 2,
+          "links": 0,
+          "annotations": 0
+        },
+        {
+          "page": 2,
+          "maxShift": 0.000003814697265625,
+          "meanShift": 2.384185791015625e-8,
+          "overflow": 0,
+          "collisions": 0,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "layerMatch": true,
+          "nonTextSamples": 1398300,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 1,
+          "formulas": 2,
+          "links": 0,
+          "annotations": 0
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 58,
+        "untouchedBytes": 2214
+      },
+      "typography": {
+        "assigned": {
+          "default": 584
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "review": false,
+      "apiVersion": 1,
+      "action": "convert",
+      "format": "pdf",
+      "inputSha256": "c952fad37c0289435f570fa76e340416d0145b4d41eaf886c9f87da43c39894c",
+      "outputSha256": "ae8564fb86acaa109e76ad831d7fad079ea39ce692803b8b81569cb60186273f",
+      "fontSha256": "edf160d0d584deee8a3bb2c3371b2a7624ca63580fbe02c57c1f4c91e84d8787",
+      "settings": {
+        "mode": "strict",
+        "optical": true
+      }
+    }
+  },
+  {
+    "accepted": true,
+    "elapsedMs": 221.8284,
+    "report": {
+      "version": "0.15.0",
+      "pages": 2,
+      "changed": 584,
+      "kept": 92,
+      "protected": 92,
+      "missing": [],
+      "mode": "adaptive",
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 1.0800018310546875,
+          "meanShift": 0.2021217667654659,
+          "overflow": 0,
+          "collisions": 0,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "layerMatch": true,
+          "nonTextSamples": 1398300,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 1,
+          "formulas": 2,
+          "links": 0,
+          "annotations": 0
+        },
+        {
+          "page": 2,
+          "maxShift": 1.3468170166015625,
+          "meanShift": 0.21478198766708373,
+          "overflow": 0,
+          "collisions": 0,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "layerMatch": true,
+          "nonTextSamples": 1398300,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 1,
+          "formulas": 2,
+          "links": 0,
+          "annotations": 0
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 58,
+        "untouchedBytes": 2214
+      },
+      "typography": {
+        "assigned": {
+          "default": 584
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "review": false,
+      "apiVersion": 1,
+      "action": "convert",
+      "format": "pdf",
+      "inputSha256": "c952fad37c0289435f570fa76e340416d0145b4d41eaf886c9f87da43c39894c",
+      "outputSha256": "b044ba92dd073ffda966b5b3a9ff9c1cd00a626db207b67574433adce799b5f8",
+      "fontSha256": "edf160d0d584deee8a3bb2c3371b2a7624ca63580fbe02c57c1f4c91e84d8787",
+      "settings": {
+        "mode": "adaptive",
+        "optical": true
+      }
+    }
+  },
+  {
+    "accepted": true,
+    "elapsedMs": 214.59749999999997,
+    "report": {
+      "version": "0.15.0",
+      "pages": 2,
+      "changed": 584,
+      "kept": 92,
+      "protected": 92,
+      "missing": [],
+      "mode": "recompose",
+      "fidelity": [
+        {
+          "page": 1,
+          "maxShift": 3.2946929931640625,
+          "meanShift": 0.5100540096840162,
+          "overflow": 0,
+          "collisions": 0,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "layerMatch": true,
+          "nonTextSamples": 1398300,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 1,
+          "formulas": 2,
+          "links": 0,
+          "annotations": 0
+        },
+        {
+          "page": 2,
+          "maxShift": 3.3670196533203125,
+          "meanShift": 0.5422386884689331,
+          "overflow": 0,
+          "collisions": 0,
+          "original": {
+            "overflow": 0,
+            "collisions": 0
+          },
+          "layerMatch": true,
+          "nonTextSamples": 1398300,
+          "nonTextChanged": 0,
+          "images": 0,
+          "tables": 1,
+          "formulas": 2,
+          "links": 0,
+          "annotations": 0
+        }
+      ],
+      "engine": "object",
+      "objects": {
+        "shows": 58,
+        "untouchedBytes": 2214
+      },
+      "typography": {
+        "assigned": {
+          "default": 584
+        },
+        "ruleMatches": {},
+        "verticalScale": {}
+      },
+      "review": false,
+      "apiVersion": 1,
+      "action": "convert",
+      "format": "pdf",
+      "inputSha256": "c952fad37c0289435f570fa76e340416d0145b4d41eaf886c9f87da43c39894c",
+      "outputSha256": "23545b56b30037fbeecfaadfb3368fe5bde9463ef8831cf053609a17684b69ad",
+      "fontSha256": "edf160d0d584deee8a3bb2c3371b2a7624ca63580fbe02c57c1f4c91e84d8787",
+      "settings": {
+        "mode": "recompose",
+        "optical": true
+      }
+    }
+  }
+]

@@ -1,3 +1,4 @@
+import {contextual,graphemes} from './scene.mjs'
 import {check,bounds} from './safety.mjs'
 
 // Segment by baseline, transform and a discontinuity in advance (e.g. a new column).
@@ -11,7 +12,7 @@ function sameRun(a,b){
 
 function solveRun(run, font, report, context) {
   const value=run.map(g=>String.fromCodePoint(g.code)).join('')
-  const protect=/[=∫∑√±≤≥≈×÷∂∞∇]|\p{Sm}/u.test(value) || /math|symbol|cmsy|cmmi|mono|courier|consolas/i.test(run[0].original.getName())
+  const protect=run.some(g=>g.retain) || /[=∫∑√±≤≥≈×÷∂∞∇]|\p{Sm}/u.test(value) || /math|symbol|cmsy|cmmi|mono|courier|consolas/i.test(run[0].original.getName())
   let natural=0, eligible=true
   for(const item of run){
     const {original,matrix,gid,code,vertical,width}=item
@@ -79,6 +80,18 @@ export function solve(text,font,report,context) {
     check(gid>=0 && code>=0 && code!==0xfffd,'Ambiguous Unicode mapping')
     items.push({original,matrix,gid,code,vertical,width:original.advanceGlyph(gid)})
   }})
+  const string=items.map(g=>String.fromCodePoint(g.code)).join('')
+  if(contextual(string)){
+    let cursor=0
+    for(const cluster of graphemes(string)){
+      const n=Array.from(cluster).length
+      if(n>1||contextual(cluster)){
+        report.contextual=(report.contextual??0)+1
+        for(let i=cursor;i<cursor+n;i++)items[i].retain=true
+      }
+      cursor+=n
+    }
+  }
   for(let i=0,j;i<items.length;i=j){
     j=i+1
     while(j<items.length && sameRun(items[j-1],items[j]))j++
