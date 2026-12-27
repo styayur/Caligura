@@ -1,0 +1,34 @@
+✔ flow and native text html (494.2624ms)
+✔ flow and native text md (368.1632ms)
+✔ flow and native text txt (336.2286ms)
+✔ static SVG maps text and preserves paths (160.0964ms)
+✔ refuse active XML, external links, entities and invalid archives (1619.0157ms)
+✔ CODH crop only, exact text, traceable rights and selection (203.535ms)
+✔ user-provided images stay custom and a digital fallback is distinguished (559.0388ms)
+✔ invalid permissions, checksum, pending reading, false sourcing and mismatched identity fail (4.2353ms)
+✔ two-page bilingual text, font, origins and page size survive PDF round trip (734.2165ms)
+✔ OTF retains missing characters, including exact spaces (73.2116ms)
+✔ damaged, active and over-limit inputs fail closed (49.451ms)
+✔ CLI creates a distinct file and refuses any overwrite (1353.6879ms)
+✔ columns, footnotes, formula, rules, image and annotations at 0 degrees (618.1226ms)
+✔ columns, footnotes, formula, rules, image and annotations at 90 degrees (487.3656ms)
+✔ columns, footnotes, formula, rules, image and annotations at 180 degrees (477.0891ms)
+✔ columns, footnotes, formula, rules, image and annotations at 270 degrees (457.8719ms)
+✔ three distinct layouts and a localized difference image (1843.8434ms)
+✔ overflow and overlapping ink boxes are reported separately (0.3945ms)
+✔ reviewed scan retains image and exposes searchable words: png (171.372ms)
+✔ reviewed scan retains image and exposes searchable words: jpeg (92.3109ms)
+✔ reviewed scan retains image and exposes searchable words: pdf (70.7877ms)
+✔ reviewed scan retains image and exposes searchable words: tiff (84.732ms)
+✔ region hints distinguish a ruled area from a dense figure (10.9291ms)
+✔ CJK mixed directions, Unicode and font selection true (1270.3922ms)
+✔ CJK mixed directions, Unicode and font selection false (1084.7798ms)
+✔ region and source selectors are ordered, bounded and deterministic (1069.6266ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4075.9472

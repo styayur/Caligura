@@ -5,11 +5,13 @@ import {structure,risks} from './fidelity.mjs'
 import {graphics,compare} from './graphics.mjs'
 import {candidates} from './bridge.mjs'
 import {placeCrops} from './crops.mjs'
+import {prepare} from './typography.mjs'
+export {templates} from './typography.mjs'
 export {calligraV1,loadPack,preflight} from './bridge.mjs'
 export {recognize,redraw} from './scan.mjs'
 export {heatmap} from './graphics.mjs'
 
-export const version = '0.5.0'
+export const version = '0.6.0'
 const forwarded = ['fillPath','strokePath','clipPath','clipStrokePath','fillImage','fillImageMask','clipImageMask','popClip']
 const unsupported = ['beginMask','beginTile','beginLayer','fillShade','clipText','clipStrokeText','strokeText']
 
@@ -51,7 +53,7 @@ export function inspect(bytes) {
 }
 
 // Render only page contents. Links, annotations and page dictionaries stay in the source document.
-function rewrite(page, writer, font, report, mapping,context,crops) {
+function rewrite(page, writer, font, report, context,crops) {
   const box = boxOf(page)
   const dest = writer.beginPage(box)
   const callbacks = {}
@@ -63,6 +65,7 @@ function rewrite(page, writer, font, report, mapping,context,crops) {
   callbacks.ignoreText = () => { throw new Error('Hidden text layer needs review') }
   callbacks.fillText = (text, ctm, ...paint) => {
     check(paint[2]>0,'Invisible input text requires review')
+    context.viewport=m.Matrix.concat(m.Matrix.concat(ctm,[1,0,0,-1,0,box[3]]),page.getTransform())
     let result = new m.Text(), active=false
     const flush=()=>{
       if(active)dest.fillText(result,ctm,...paint)
@@ -85,7 +88,8 @@ function rewrite(page, writer, font, report, mapping,context,crops) {
         prev=null
         continue
       }
-      if (face === font) {
+      const mapping=context.mappings.get(face)
+      if (mapping) {
         check(!mapping.has(id) || mapping.get(id)===code,'Ambiguous target character mapping')
         mapping.set(id,code)
       }
@@ -96,7 +100,8 @@ function rewrite(page, writer, font, report, mapping,context,crops) {
         position.splice(0,4,...prev.slice(0,4))
       }
       prev = code!==32 && face===font ? position : null
-      result.showGlyph(face,position,id,code,vertical)
+      // Input matrices already contain vertical-origin offsets and orientation.
+      result.showGlyph(face,position,id,code,0)
       active=true
     }
     flush()
@@ -136,36 +141,41 @@ export function convert(bytes, options) {
   check(['keep','digital','error'].includes(context.fallback),'Unsupported fallback')
   const font = options.pack && context.fallback!=='digital'?null:readFont(options.font)
   const doc = openPDF(bytes)
+  Object.assign(context,prepare(options,font,doc))
   const report = {version, pages:doc.countPages(), changed:0, kept:0, protected:0, missing:[], mode:options.mode??'strict', fidelity:[]}
   const overlays=[]
   if(options.pack)Object.assign(report,{pack:options.pack,crops:0,sources:[],fallback:context.fallback})
   const buffer = new m.Buffer()
   const writer = new m.DocumentWriter(buffer, 'pdf', 'compress')
-  const mapping = new Map(), warnings = []
+  const warnings = []
   m.setLog(message=>{if (warnings.length<10) warnings.push(message)})
   try {
     for (let i=0; i<report.pages; i++) {
       const page = doc.loadPage(i)
       overlays.push([])
-      rewrite(page,writer,font,report,mapping,context,overlays[i])
+      context.page=i+1
+      rewrite(page,writer,font,report,context,overlays[i])
       page.destroy()
     }
     writer.close()
     check(report.changed, 'No eligible text in this document')
     const revised = new m.PDFDocument(buffer), map = doc.newGraftMap()
-    const cmap = doc.addStream(unicodeMap(mapping),{})
+    const cmaps=new Map()
+    for(const [face,map] of context.mappings)if(map.size)cmaps.set(face.getName(),doc.addStream(unicodeMap(map),{}))
+    report.typography={assigned:context.assigned,ruleMatches:Object.fromEntries(context.counts),verticalScale:Object.fromEntries(context.scales)}
     for (let i=0; i<report.pages; i++) {
       const p = doc.loadPage(i), q = revised.loadPage(i)
       for (const key of ['Contents','Resources']) p.getObject().put(key, map.graftObject(q.getObject().get(key)))
       p.getObject().get('Resources','Font').forEach(f=>{
-        if(f.get('BaseFont').asName()==='Caligura')f.put('ToUnicode',cmap)
+        const cmap=cmaps.get(f.get('BaseFont').asName())
+        if(cmap)f.put('ToUnicode',cmap)
       })
       p.destroy()
       q.destroy()
     }
     map.destroy()
     revised.destroy()
-    if (font && options.font[0] !== 0x4f) doc.subsetFonts()
+    if (font && options.font[0] !== 0x4f && !context.hasCff) doc.subsetFonts()
     const saved = doc.saveToBuffer('garbage=1,compress')
     const pdf = saved.asUint8Array().slice()
     saved.destroy()
@@ -197,7 +207,7 @@ export function convert(bytes, options) {
     writer.destroy()
     buffer.destroy()
     doc.destroy()
-    font?.destroy()
+    for(const face of context.faces.values())face.destroy()
   }
 }
 

@@ -8,6 +8,8 @@ Local digital PDF conversion for Unicode-mapped text. Strict checks glyph origin
 
 ## Run
 
+Use [optical and regional typography](docs/typography.md) with --template mixed --optical. The workbench also includes mixed-script and heading templates.
+
 See the [capability matrix and native commands](docs/formats.md) for office, ebook, vector and plain-text inputs. Office font family mapping requires a locally available font for accurate viewing.
 
 [Scans and local OCR](docs/scans.md) are available in the CLI and SDK. An explicit review is required before redrawing text.

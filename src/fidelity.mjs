@@ -2,7 +2,7 @@ import m from 'mupdf'
 
 // Some substitute CJK fonts report the entire font bbox for each character.
 // Measure individual glyph ink on a temporary mask. Never use this as PDF content.
-function ink(cache,face,gid,code,matrix) {
+export function ink(cache,face,gid,code,matrix) {
   const key=face.pointer+':'+gid
   if (!cache.has(key)){
     const pix=new m.Pixmap(m.ColorSpace.DeviceGray,[0,0,128,128],false)

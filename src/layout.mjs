@@ -15,7 +15,8 @@ function solveRun(run, font, report, context) {
   let natural=0, eligible=true
   for(const item of run){
     const {original,matrix,gid,code,vertical,width}=item
-    const crop=context.choices?.get(code)?.[0]
+    const crops=context.choices?.get(code)??[]
+    const crop=crops.reduce((best,c)=>!best||Math.abs(c.aspect-width)<Math.abs(best.aspect-width)?c:best,null)
     if (context.choices && !protect && !vertical && width>0 && (crop || context.fallback!=='digital')) {
       eligible=false
       if(crop) {
@@ -30,11 +31,14 @@ function solveRun(run, font, report, context) {
       Object.assign(item,{face:original,position:matrix,id:gid,crop})
       continue
     }
-    const id=font?.encodeCharacter(code)??0
-    const target=id && font.advanceGlyph(id)
-    if (protect || vertical || !target || width<=0 || code<32){
+    const choice=context.choose(item,context)
+    const face=choice?.face
+    const id=face?.encodeCharacter(code)??0
+    const target=id && face.advanceGlyph(id)
+    const punctuation=vertical && /\p{P}/u.test(String.fromCodePoint(code))
+    if (protect || punctuation || !target || width<=0 || code<32){
       eligible=false
-      if(protect)report.protected++
+      if(protect||punctuation)report.protected++
       else if(!id && !report.missing.includes(code))report.missing.push(code)
       report.kept++
       Object.assign(item,{face:original,position:matrix,id:gid})
@@ -42,9 +46,10 @@ function solveRun(run, font, report, context) {
     }
     report.changed++
     natural+=target
-    const scale=width/target
-    const position=[matrix[0]*scale,matrix[1]*scale,...matrix.slice(2)]
-    Object.assign(item,{face:font,position,id,target})
+    context.assigned[choice.key]++
+    const scale=vertical?Math.min(1,width/target):width/target*choice.fit
+    const position=[matrix[0]*scale,matrix[1]*scale,matrix[2]*choice.height,matrix[3]*choice.height,...matrix.slice(4)]
+    Object.assign(item,{face,position,id,target,fit:choice.fit})
   }
   if (!eligible || report.mode==='strict' || run.length<2) return
   const first=run[0].matrix,last=run.at(-1)
@@ -63,7 +68,7 @@ function solveRun(run, font, report, context) {
   for (const [i,item] of run.entries()) {
     const end=run[i+1]?.position[4]??first[4]+extent
     check(end>item.position[4],'Text has no available advance')
-    item.position[0]=(end-item.position[4])/item.target
+    item.position[0]=(end-item.position[4])/item.target*item.fit
   }
 }
 

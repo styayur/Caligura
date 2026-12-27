@@ -44,7 +44,7 @@ export function openPDF(bytes) {
   return doc
 }
 
-export function readFont(bytes) {
+export function readFont(bytes,name='Caligura') {
   check(bytes instanceof Uint8Array && bytes.length >= 64 && bytes.length <= 24 * 1024 ** 2, 'Expected a TTF/OTF up to 24 MiB')
   const data = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
   check([0x10000, 0x4f54544f].includes(data.getUint32(0)), 'Expected a static TTF/OTF')
@@ -58,5 +58,5 @@ export function readFont(bytes) {
     check(tag !== 0x66766172, 'Variable fonts require a static instance')
   }
   check(rights === 0 || rights === 8, 'Embedding or subsetting rights insufficient or unknown')
-  return new m.Font('Caligura', bytes)
+  return new m.Font(name, bytes)
 }

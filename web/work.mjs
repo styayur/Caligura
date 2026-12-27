@@ -1,6 +1,8 @@
 const el = id => document.getElementById(id)
 let packFile
 el('face').add(new Option('导入字形集…','load-pack'))
+el('face').add(new Option('中日韩 · 混排','mixed'),2)
+el('face').add(new Option('标题与正文','headings'),3)
 el('pack').onchange=e=>{
   const file=e.target.files[0]
   e.target.value=''
@@ -76,7 +78,8 @@ async function run(page=0,existing=null) {
       message('转换 '+report.changed+' · 保留 '+report.kept+' · 缺字 '+report.missing.length+
         (flags?' · 请复核 '+flags+' 处重叠或越界':''))
     }
-    worker.postMessage({bytes,font,mode:el('mode').value,index:page,existing,chunk},[bytes.buffer,font.buffer])
+    const style=el('face').value
+    worker.postMessage({bytes,font,mode:el('mode').value,index:page,existing,chunk,style},[bytes.buffer,font.buffer])
   } catch(error){if(token===generation) message(error.message)}
 }
 function load(list) {

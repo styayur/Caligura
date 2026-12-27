@@ -8,6 +8,8 @@ Same document. Another script.
 
 ## 操作
 
+中日韩混排可选择「中日韩 · 混排」，标题与正文可分配不同字体。命令行可用 `--optical --template mixed`。区域规则与性能基准见[排版说明](docs/typography.md)。
+
 本地多格式转换使用 `node cli.mjs native 原件.docx 新文件.docx "Liberation Serif"`。原生输出检查结构。Office 和 SVG 导出 PDF 需指定本机 LibreOffice 路径，重新分页可能与原件不同。Markdown 与 TXT 以原文形式输出带字体的 HTML。参阅[能力矩阵](docs/formats.md)。
 
 扫描 PDF、PNG、JPEG 和 TIFF 可使用[命令行与本机 OCR](docs/scans.md)。校对后才能重绘。以下工作台说明适用于数字 PDF。

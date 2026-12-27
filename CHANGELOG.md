@@ -1,5 +1,9 @@
 # Changes
 
+## 0.6.0 · Harmonization
+
+Multi-font optical choice, document-wide vertical constraints, ordered region rules, mixed-script and heading templates, upright vertical glyph placement and CDB v3 stress tests.
+
 ## 0.5.0 · Versatility
 
 Added local structure adapters for OOXML, ODF, static EPUB, HTML and SVG, literal Markdown and text export, flow PDF rendering, optional Office printing and an explicit format matrix. Added ZIP budgets, internal path checks and XML restrictions.
