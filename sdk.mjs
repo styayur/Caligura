@@ -1,3 +1,4 @@
+import {spawnSync} from 'node:child_process'
 import {Worker,isMainThread,workerData,parentPort} from 'node:worker_threads'
 import {readFileSync,lstatSync,realpathSync,mkdirSync,linkSync,unlinkSync,writeFileSync,appendFileSync,
   readdirSync,existsSync} from 'node:fs'
@@ -13,6 +14,23 @@ export const apiVersion=1
 const asset=name=>readFileSync(new URL('./assets/'+name,import.meta.url))
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
 const modes=['strict','adaptive','recompose']
+
+export function discover(){
+  const py=spawnSync(process.env.CALIGURA_PYTHON||'python',['-I','-c',
+    'import importlib.util as u,json,sys;print(json.dumps(dict(version=list(sys.version_info[:3]),modules=[x for x in ["cv2","tesserocr","winrt"] if u.find_spec(x)])))'],
+    {timeout:5000,windowsHide:true,encoding:'utf8',maxBuffer:8192})
+  const python=py.status===0?JSON.parse(py.stdout):null
+  const office=!!process.env.CALIGURA_OFFICE&&existsSync(process.env.CALIGURA_OFFICE)
+  const formats={pdf:{actions:['scene','inspect','convert','redraw','rectify'],geometry:'verified on conversion',browser:true}}
+  for(const [fmt,kind] of Object.entries(capabilities)){
+    formats[fmt]={actions:['native','print'],preservation:kind==='literal'?'text':'structure',
+      layout:kind==='office'?'office-rendered':'flow',nativeAvailable:!!python,
+      printAvailable:!!python&&(kind!=='office'||office),browser:false}
+  }
+  for(const fmt of ['png','jpg','jpeg','tif','tiff'])formats[fmt]={actions:['redraw','rectify'],reviewRequired:true,browser:false}
+  return {version,apiVersion,formats,modes,engines:['auto','object','replay'],bounds,
+    dependencies:{python,officePathPresent:office,tessdataConfigured:!!process.env.CALIGURA_TESSDATA}}
+}
 
 async function perform({bytes,action='convert',format='pdf',options={}}) {
   const {mode='strict',template,optical=false,pack,confirmed,policy,review,family,office}=options
@@ -69,20 +87,23 @@ if(!isMainThread && workerData?.caliguraSdk===1){
   }catch(e){parentPort.postMessage({error:e.message||'Conversion failed'})}
 }
 
-export function run(request,{timeoutMs=90000}={}) {
+export function run(request,{timeoutMs=90000,signal}={}) {
+  if(signal?.aborted)return Promise.reject(signal.reason)
   check(request?.bytes instanceof Uint8Array && request.bytes.length<=bounds.bytes,'Document size limit')
   check(Number.isInteger(timeoutMs)&&timeoutMs>=1&&timeoutMs<=90000,'Timeout outside 1–90000 ms')
   return new Promise((accept,reject)=>{
     const w=new Worker(new URL(import.meta.url),{workerData:{caliguraSdk:1,request},
       execArgv:[],resourceLimits:{maxOldGenerationSizeMb:512}})
     const timer=setTimeout(()=>{reject(Error('Conversion timeout'));w.terminate()},timeoutMs)
+    const abort=()=>{reject(signal.reason);w.terminate()}
+    signal?.addEventListener('abort',abort,{once:true})
     w.once('error',reject)
     w.once('message',result=>{
       if(result.error)reject(Error(result.error))
       else accept(result)
       w.terminate()
     })
-    w.once('exit',code=>{clearTimeout(timer);reject(Error('Worker exited '+code))})
+    w.once('exit',code=>{clearTimeout(timer);signal?.removeEventListener('abort',abort);reject(Error('Worker exited '+code))})
   })
 }
 
@@ -97,9 +118,10 @@ export function publish(path,bytes){
   try{linkSync(tmp,path)}finally{unlinkSync(tmp)}
 }
 
-export async function batch(input,output,options={}) {
-  check(Object.keys(options).every(k=>['mode','template','optical'].includes(k)),'Unsupported queue option')
+export async function batch(input,output,options={},{signal}={}) {
+  check(Object.keys(options).every(k=>['mode','template','optical','engine','pack','confirmed','policy'].includes(k)),'Unsupported queue option')
   check(modes.includes(options.mode??'strict') && (!options.template||Object.hasOwn(templates,options.template)),'Invalid job settings')
+  if(options.pack)check(options.confirmed===true,'Review pack rights before batch conversion')
   const source=realpathSync(input)
   mkdirSync(output,{recursive:true})
   const target=realpathSync(output)
@@ -107,7 +129,8 @@ export async function batch(input,output,options={}) {
   const files=readdirSync(source,{withFileTypes:true}).filter(e=>e.isFile()&&/\.pdf$/i.test(e.name)).map(e=>e.name).sort()
   check(files.length>0&&files.length<=1000,'Expected 1–1000 PDF files')
   const journal=join(target,'caligura.jsonl')
-  const config={apiVersion,version,mode:options.mode??'strict',optical:options.optical??false,template:options.template??null}
+  const config={apiVersion,version,mode:options.mode??'strict',optical:options.optical??false,template:options.template??null,
+    engine:options.engine??'auto',pack:options.pack?hash(JSON.stringify(options.pack)):null,policy:options.policy}
   const history=new Map()
   if(lstatSync(journal,{throwIfNoEntry:false})){
     const raw=readInput(journal).toString('utf8')
@@ -122,6 +145,7 @@ export async function batch(input,output,options={}) {
   const log=entry=>appendFileSync(journal,JSON.stringify(entry)+'\n',{mode:0o600})
   const jobs=[]
   for(const name of files){
+      signal?.throwIfAborted()
       const filename=name.slice(0,-4)+'.caligura.pdf'
       const dst=join(target,filename)
       try{
@@ -136,7 +160,8 @@ export async function batch(input,output,options={}) {
           continue
         }
         log({name,id,state:'started',config})
-        const result=await run({bytes,options})
+        const result=await run({bytes,options},{signal})
+        signal?.throwIfAborted()
         const json=JSON.stringify(result.report)+'\n', reportSha256=hash(json)
         const record={id,name,filename,config,outputSha256:result.report.outputSha256,reportSha256,report:reportSha256+'.json'}
         const receipt=join(target,record.report)
@@ -147,6 +172,7 @@ export async function batch(input,output,options={}) {
         log({...record,state:'done'})
         jobs.push({name,id,state:'done'})
       } catch(error){
+        signal?.throwIfAborted()
         const item={name,state:'failed',reason:error.message}
         log(item)
         jobs.push(item)

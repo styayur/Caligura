@@ -91,7 +91,10 @@ function rewrite(page, writer, font, report, context,crops) {
     }
     let prev
     for(const {face,position,id,code,vertical,crop,width} of solve(text,font,report,context)) {
+      context.glyphIndex++
       if(crop){
+        const origin=m.Matrix.concat(position,context.viewport).slice(4)
+        report.placements.push({page:context.page,sourceGlyph:context.glyphIndex,code,origin,id:crop.record.id})
         flush()
         const layer=new m.Text()
         layer.showGlyph(face,position,id,code,vertical)
@@ -168,7 +171,7 @@ export function convert(bytes, options) {
   const layered=!root.get('OCProperties').isNull()
   const canPlan=font&&options.font[0]!==79&&!options.pack&&!options.rules&&!options.fonts
   report.engine='replay'
-  if(options.pack)Object.assign(report,{pack:options.pack,crops:0,sources:[],fallback:context.fallback})
+  if(options.pack)Object.assign(report,{pack:options.pack,crops:0,sources:[],placements:[],fallback:context.fallback})
   const buffer = new m.Buffer()
   const writer = new m.DocumentWriter(buffer, 'pdf', 'compress')
   const warnings = []
@@ -206,6 +209,7 @@ export function convert(bytes, options) {
       const page = doc.loadPage(i)
       overlays.push([])
       context.page=i+1
+      context.glyphIndex=-1
       rewrite(page,writer,font,report,context,overlays[i])
       options.onProgress?.({phase:'convert',page:i+1,total:report.pages})
       page.destroy()
@@ -256,7 +260,7 @@ export function convert(bytes, options) {
       options.onProgress?.({phase:'verify',page:i+1,total:report.pages})
     }
     before.destroy()
-    report.review=!!report.tagWarning||!!report.contextual||report.missing.length>0||report.fidelity.some(p=>p.overflow||p.collisions)
+    report.review=!!report.crops||!!report.tagWarning||!!report.contextual||report.missing.length>0||report.fidelity.some(p=>p.overflow||p.collisions)
     after.destroy()
     check(!warnings.length,'PDF renderer warning: '+warnings[0])
     return {pdf:report.crops?placeCrops(pdf,overlays,report):pdf,report}

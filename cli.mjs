@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 import {extname} from 'node:path'
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads'
-import {run,version,batch,readInput,publish,capabilities} from './sdk.mjs'
+import {discover,run,version,batch,readInput,publish,capabilities} from './sdk.mjs'
 import {check} from './src/safety.mjs'
 
 const usage=`Caligura ${version}
 caligura [convert] INPUT.pdf NEW.pdf [FONT.ttf|FONT.otf]
+caligura capabilities
 caligura inspect INPUT.pdf
 caligura scene INPUT.pdf --report NEW.json
-caligura batch INPUT_DIR OUTPUT_DIR
+caligura batch INPUT_DIR OUTPUT_DIR [--pack FILE --rights-confirmed --policy FILTERS.json]
 caligura native INPUT OUTPUT FAMILY
 caligura print INPUT NEW.pdf FAMILY [FONT]
 caligura rectify SCAN NEW.png [--page 1] [--corners FOUR_POINTS.json]
@@ -35,6 +36,7 @@ function take(args,key,flag=false){
 }
 
 async function execute(args){
+  if(args[0]==='capabilities')return discover()
   const commands=['rectify','scene','inspect','serve','batch','convert','native','print','ocr','redraw']
   const action=commands.includes(args[0])?args.shift():'convert'
   if(action==='serve'){
@@ -57,19 +59,24 @@ async function execute(args){
     options.template=take(args,'--template')
     options.optical=take(args,'--optical',true)??false
   }
-  if(action==='batch'){
-    check(args.length===2,'Expected two directories')
-    return batch(args[0],args[1],options)
-  }
-  if(action==='convert'){
+  if(action==='convert'||action==='batch'){
     options.engine=take(args,'--engine')
-    const regions=take(args,'--reflow')
-    if(regions)options.reflow=JSON.parse(read(regions,1))
-    const pack=take(args,'--pack'),rules=take(args,'--rules')
+    const pack=take(args,'--pack')
     if(pack){
       options.confirmed=take(args,'--rights-confirmed',true)
       options.pack=JSON.parse(read(pack,32))
     }
+    const policy=take(args,'--policy')
+    if(policy){
+      check(pack,'Glyph policy requires a pack')
+      options.policy=JSON.parse(read(policy,1))
+    }
+    if(action==='batch'){
+      check(args.length===2,'Expected two directories')
+      return batch(args[0],args[1],options)
+    }
+    const regions=take(args,'--reflow'),rules=take(args,'--rules')
+    if(regions)options.reflow=JSON.parse(read(regions,1))
     if(rules){
       check(!options.template,'Choose a template or a rules file')
       options.rules=JSON.parse(read(rules,1))
