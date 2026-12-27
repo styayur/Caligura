@@ -1,5 +1,9 @@
 # Changes
 
+## 0.3.0 · Scriptoria
+
+Added schema-1 glyph pack import, local Calligra API v1 interoperability, custom crops, provenance checks, exact variant selection, fallback and coverage preflight. The original digital target remains the default.
+
 ## 0.2.0 · Fidelity
 
 Added strict geometry and non-text replay checks, local spacing adjustments, line-level recomposition, IR inspection, ink bounds, collision and overflow reports, protected content detection, heatmaps and CDB v1. CDB includes negative cases and explicit review flags.

@@ -1,0 +1,417 @@
+{
+  "id": "codh-sample",
+  "name": "CODH Kuzushiji",
+  "version": "v2",
+  "source": "National Institute of Japanese Literature / CODH",
+  "schema_version": 1,
+  "glyphs": [
+    {
+      "id": "codh:v2:200006663_00002_2:C0003:1688:585",
+      "character": "は",
+      "identity": {
+        "text": "は",
+        "codepoints": [
+          "U+306F"
+        ],
+        "script": "Hiragana",
+        "language": null,
+        "locale": null,
+        "canonical": null
+      },
+      "variant": {
+        "type": "historical",
+        "id": "codh:v2:200006663_00002_2:C0003:1688:585"
+      },
+      "source": {
+        "language": null,
+        "locale": null,
+        "script": "Hiragana",
+        "writing_tradition": "Japanese",
+        "orthography": null,
+        "period": null,
+        "region": null,
+        "source_collection": "National Institute of Japanese Literature / CODH",
+        "dataset": "CODH Kuzushiji",
+        "work": "ぢぐち",
+        "calligrapher": null,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights": {
+          "commercial_use": true,
+          "derivatives_allowed": true,
+          "redistribution_allowed": true,
+          "research_use": true,
+          "attribution_required": true,
+          "font_license": false,
+          "share_alike_required": true
+        },
+        "source_uri": "https://codh.rois.ac.jp/char-shape/book/200006663/",
+        "source_checksum": "3e47c4f1f4b12dec83732dad8e398780851751bd225114395d420857d2bb3671",
+        "attribution": "日本古典籍くずし字データセット (国文研所蔵／CODH加工), doi:10.20676/00000340",
+        "dataset_version": "v2",
+        "license_text": "japanese/licenses/CC-BY-SA-4.0.txt"
+      },
+      "asset": {
+        "type": "raster",
+        "url": "data:image/png;base64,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",
+        "width": 102,
+        "height": 58,
+        "bbox": [
+          0,
+          0,
+          102,
+          58
+        ],
+        "checksum": "3db827ec356dc8ffd7529a6fa4d43336230c68852308ea25b5f60e463042b973",
+        "processing": "ink-mask"
+      },
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "scaleX": 0.3,
+        "scaleY": 0.3,
+        "rotation": 0,
+        "skewX": 0,
+        "skewY": 0
+      },
+      "appearance": {
+        "opacity": 1,
+        "blendMode": "multiply"
+      },
+      "provenance": {
+        "type": "original"
+      },
+      "metadata": {
+        "page": "200006663_00002_2",
+        "source_bbox": [
+          1688,
+          585,
+          102,
+          58
+        ],
+        "upstream_unicode": [
+          "U+306F"
+        ],
+        "mapping_policy": "CODH v2 transcription; kyujitai and historical kana may be folded to modern codepoints",
+        "source_collection": "National Institute of Japanese Literature / CODH",
+        "source_uri": "https://codh.rois.ac.jp/char-shape/book/200006663/",
+        "source_checksum": "3e47c4f1f4b12dec83732dad8e398780851751bd225114395d420857d2bb3671",
+        "asset_sha256": "a0eb65e91cae3e578dcc55fb84baf5d23d0948e98ee69068e3dbb9ce4b071256",
+        "dataset_version": "v2",
+        "book_id": "200006663",
+        "attribution": "日本古典籍くずし字データセット (国文研所蔵／CODH加工), doi:10.20676/00000340",
+        "license_text": "japanese/licenses/CC-BY-SA-4.0.txt",
+        "processing": "ink-mask",
+        "derivative_license": "CC-BY-SA-4.0",
+        "changes": "Converted CODH's existing crop to grayscale alpha ink mask; original crop retained in samples.",
+        "original_crop_checksum": "a0eb65e91cae3e578dcc55fb84baf5d23d0948e98ee69068e3dbb9ce4b071256"
+      }
+    },
+    {
+      "id": "codh:v2:200006663_00002_2:C0006:881:474",
+      "character": "水",
+      "identity": {
+        "text": "水",
+        "codepoints": [
+          "U+6C34"
+        ],
+        "script": "Han",
+        "language": null,
+        "locale": null,
+        "canonical": null
+      },
+      "variant": {
+        "type": "historical",
+        "id": "codh:v2:200006663_00002_2:C0006:881:474"
+      },
+      "source": {
+        "language": null,
+        "locale": null,
+        "script": "Han",
+        "writing_tradition": "Japanese",
+        "orthography": null,
+        "period": null,
+        "region": null,
+        "source_collection": "National Institute of Japanese Literature / CODH",
+        "dataset": "CODH Kuzushiji",
+        "work": "ぢぐち",
+        "calligrapher": null,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights": {
+          "commercial_use": true,
+          "derivatives_allowed": true,
+          "redistribution_allowed": true,
+          "research_use": true,
+          "attribution_required": true,
+          "font_license": false,
+          "share_alike_required": true
+        },
+        "source_uri": "https://codh.rois.ac.jp/char-shape/book/200006663/",
+        "source_checksum": "3e47c4f1f4b12dec83732dad8e398780851751bd225114395d420857d2bb3671",
+        "attribution": "日本古典籍くずし字データセット (国文研所蔵／CODH加工), doi:10.20676/00000340",
+        "dataset_version": "v2",
+        "license_text": "japanese/licenses/CC-BY-SA-4.0.txt"
+      },
+      "asset": {
+        "type": "raster",
+        "url": "data:image/png;base64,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",
+        "width": 83,
+        "height": 186,
+        "bbox": [
+          0,
+          0,
+          83,
+          186
+        ],
+        "checksum": "8e51528bf9be217cd7e7a11b1bc270608b5100171674cc04c353a3bf421a5347",
+        "processing": "ink-mask"
+      },
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "scaleX": 0.3,
+        "scaleY": 0.3,
+        "rotation": 0,
+        "skewX": 0,
+        "skewY": 0
+      },
+      "appearance": {
+        "opacity": 1,
+        "blendMode": "multiply"
+      },
+      "provenance": {
+        "type": "original"
+      },
+      "metadata": {
+        "page": "200006663_00002_2",
+        "source_bbox": [
+          881,
+          474,
+          83,
+          186
+        ],
+        "upstream_unicode": [
+          "U+6C34"
+        ],
+        "mapping_policy": "CODH v2 transcription; kyujitai and historical kana may be folded to modern codepoints",
+        "source_collection": "National Institute of Japanese Literature / CODH",
+        "source_uri": "https://codh.rois.ac.jp/char-shape/book/200006663/",
+        "source_checksum": "3e47c4f1f4b12dec83732dad8e398780851751bd225114395d420857d2bb3671",
+        "asset_sha256": "0553196192279827fabd1cbf4c4d9cf37ca81b7f3d7427418013ba6adfea25f1",
+        "dataset_version": "v2",
+        "book_id": "200006663",
+        "attribution": "日本古典籍くずし字データセット (国文研所蔵／CODH加工), doi:10.20676/00000340",
+        "license_text": "japanese/licenses/CC-BY-SA-4.0.txt",
+        "processing": "ink-mask",
+        "derivative_license": "CC-BY-SA-4.0",
+        "changes": "Converted CODH's existing crop to grayscale alpha ink mask; original crop retained in samples.",
+        "original_crop_checksum": "0553196192279827fabd1cbf4c4d9cf37ca81b7f3d7427418013ba6adfea25f1"
+      }
+    },
+    {
+      "id": "codh:v2:200006663_00005_1:C0003:1440:528",
+      "character": "は",
+      "identity": {
+        "text": "は",
+        "codepoints": [
+          "U+306F"
+        ],
+        "script": "Hiragana",
+        "language": null,
+        "locale": null,
+        "canonical": null
+      },
+      "variant": {
+        "type": "historical",
+        "id": "codh:v2:200006663_00005_1:C0003:1440:528"
+      },
+      "source": {
+        "language": null,
+        "locale": null,
+        "script": "Hiragana",
+        "writing_tradition": "Japanese",
+        "orthography": null,
+        "period": null,
+        "region": null,
+        "source_collection": "National Institute of Japanese Literature / CODH",
+        "dataset": "CODH Kuzushiji",
+        "work": "ぢぐち",
+        "calligrapher": null,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights": {
+          "commercial_use": true,
+          "derivatives_allowed": true,
+          "redistribution_allowed": true,
+          "research_use": true,
+          "attribution_required": true,
+          "font_license": false,
+          "share_alike_required": true
+        },
+        "source_uri": "https://codh.rois.ac.jp/char-shape/book/200006663/",
+        "source_checksum": "3e47c4f1f4b12dec83732dad8e398780851751bd225114395d420857d2bb3671",
+        "attribution": "日本古典籍くずし字データセット (国文研所蔵／CODH加工), doi:10.20676/00000340",
+        "dataset_version": "v2",
+        "license_text": "japanese/licenses/CC-BY-SA-4.0.txt"
+      },
+      "asset": {
+        "type": "raster",
+        "url": "data:image/png;base64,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",
+        "width": 60,
+        "height": 103,
+        "bbox": [
+          0,
+          0,
+          60,
+          103
+        ],
+        "checksum": "dd1f41b544581420dcc76e58f10ee91a5002bf3052b58537df80ef7e66a38d06",
+        "processing": "ink-mask"
+      },
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "scaleX": 0.3,
+        "scaleY": 0.3,
+        "rotation": 0,
+        "skewX": 0,
+        "skewY": 0
+      },
+      "appearance": {
+        "opacity": 1,
+        "blendMode": "multiply"
+      },
+      "provenance": {
+        "type": "original"
+      },
+      "metadata": {
+        "page": "200006663_00005_1",
+        "source_bbox": [
+          1440,
+          528,
+          60,
+          103
+        ],
+        "upstream_unicode": [
+          "U+306F"
+        ],
+        "mapping_policy": "CODH v2 transcription; kyujitai and historical kana may be folded to modern codepoints",
+        "source_collection": "National Institute of Japanese Literature / CODH",
+        "source_uri": "https://codh.rois.ac.jp/char-shape/book/200006663/",
+        "source_checksum": "3e47c4f1f4b12dec83732dad8e398780851751bd225114395d420857d2bb3671",
+        "asset_sha256": "ab36c75a948fa0d3655cfad74438727c598e2384ece0de34ebdce00aecdd29e8",
+        "dataset_version": "v2",
+        "book_id": "200006663",
+        "attribution": "日本古典籍くずし字データセット (国文研所蔵／CODH加工), doi:10.20676/00000340",
+        "license_text": "japanese/licenses/CC-BY-SA-4.0.txt",
+        "processing": "ink-mask",
+        "derivative_license": "CC-BY-SA-4.0",
+        "changes": "Converted CODH's existing crop to grayscale alpha ink mask; original crop retained in samples.",
+        "original_crop_checksum": "ab36c75a948fa0d3655cfad74438727c598e2384ece0de34ebdce00aecdd29e8"
+      }
+    },
+    {
+      "id": "codh:v2:200006663_00006_1:C0006:1233:571",
+      "character": "は",
+      "identity": {
+        "text": "は",
+        "codepoints": [
+          "U+306F"
+        ],
+        "script": "Hiragana",
+        "language": null,
+        "locale": null,
+        "canonical": null
+      },
+      "variant": {
+        "type": "historical",
+        "id": "codh:v2:200006663_00006_1:C0006:1233:571"
+      },
+      "source": {
+        "language": null,
+        "locale": null,
+        "script": "Hiragana",
+        "writing_tradition": "Japanese",
+        "orthography": null,
+        "period": null,
+        "region": null,
+        "source_collection": "National Institute of Japanese Literature / CODH",
+        "dataset": "CODH Kuzushiji",
+        "work": "ぢぐち",
+        "calligrapher": null,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights": {
+          "commercial_use": true,
+          "derivatives_allowed": true,
+          "redistribution_allowed": true,
+          "research_use": true,
+          "attribution_required": true,
+          "font_license": false,
+          "share_alike_required": true
+        },
+        "source_uri": "https://codh.rois.ac.jp/char-shape/book/200006663/",
+        "source_checksum": "3e47c4f1f4b12dec83732dad8e398780851751bd225114395d420857d2bb3671",
+        "attribution": "日本古典籍くずし字データセット (国文研所蔵／CODH加工), doi:10.20676/00000340",
+        "dataset_version": "v2",
+        "license_text": "japanese/licenses/CC-BY-SA-4.0.txt"
+      },
+      "asset": {
+        "type": "raster",
+        "url": "data:image/png;base64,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",
+        "width": 54,
+        "height": 93,
+        "bbox": [
+          0,
+          0,
+          54,
+          93
+        ],
+        "checksum": "d5341decd3d334692570943bf19d01af8bf4cae1b169f8e4ee0221b49c094462",
+        "processing": "ink-mask"
+      },
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "scaleX": 0.3,
+        "scaleY": 0.3,
+        "rotation": 0,
+        "skewX": 0,
+        "skewY": 0
+      },
+      "appearance": {
+        "opacity": 1,
+        "blendMode": "multiply"
+      },
+      "provenance": {
+        "type": "original"
+      },
+      "metadata": {
+        "page": "200006663_00006_1",
+        "source_bbox": [
+          1233,
+          571,
+          54,
+          93
+        ],
+        "upstream_unicode": [
+          "U+306F"
+        ],
+        "mapping_policy": "CODH v2 transcription; kyujitai and historical kana may be folded to modern codepoints",
+        "source_collection": "National Institute of Japanese Literature / CODH",
+        "source_uri": "https://codh.rois.ac.jp/char-shape/book/200006663/",
+        "source_checksum": "3e47c4f1f4b12dec83732dad8e398780851751bd225114395d420857d2bb3671",
+        "asset_sha256": "68120c3f5024087789dcffb7026d6f32da4097dd98c44ccfea9afc7605da6456",
+        "dataset_version": "v2",
+        "book_id": "200006663",
+        "attribution": "日本古典籍くずし字データセット (国文研所蔵／CODH加工), doi:10.20676/00000340",
+        "license_text": "japanese/licenses/CC-BY-SA-4.0.txt",
+        "processing": "ink-mask",
+        "derivative_license": "CC-BY-SA-4.0",
+        "changes": "Converted CODH's existing crop to grayscale alpha ink mask; original crop retained in samples.",
+        "original_crop_checksum": "68120c3f5024087789dcffb7026d6f32da4097dd98c44ccfea9afc7605da6456"
+      }
+    }
+  ]
+}

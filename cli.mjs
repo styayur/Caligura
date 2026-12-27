@@ -5,7 +5,7 @@ import {Worker, isMainThread, workerData, parentPort} from 'node:worker_threads'
 if (isMainThread) {
   const args = process.argv.slice(2)
   if (!args.length || args.includes('--help')) {
-    console.log('caligura INPUT.pdf OUTPUT.pdf [FONT.ttf|FONT.otf] [--mode strict|adaptive|recompose]')
+    console.log('caligura INPUT.pdf OUTPUT.pdf [FONT.ttf|FONT.otf] [--mode strict|adaptive|recompose] [--pack data.json --rights-confirmed]')
   } else {
     const worker = new Worker(new URL(import.meta.url), {workerData:args, resourceLimits:{maxOldGenerationSizeMb:512}})
     const timeout = setTimeout(() => {
@@ -21,14 +21,24 @@ if (isMainThread) {
   const index=workerData.indexOf('--mode')
   const mode=index<0?'strict':workerData.splice(index,2)[1]
   if(!mode)throw Error('Missing mode')
+  const {convert,loadPack,preflight,inspect}=await import('./src/core.mjs')
+  let pack
+  if(workerData.includes('--pack')){
+    const file=workerData.splice(workerData.indexOf('--pack'),2)[1]
+    if(!file || !workerData.includes('--rights-confirmed'))throw Error('Check the pack rights and readings before using --rights-confirmed')
+    workerData.splice(workerData.indexOf('--rights-confirmed'),1)
+    pack=await loadPack(JSON.parse(read(file,32)),{confirmed:true})
+  }
   const [input, output, font = new URL('./assets/MaShanZheng-Regular.ttf',import.meta.url)] = workerData
   if (!output || !/\.pdf$/i.test(output) || workerData.length>3) throw Error('Expected input.pdf output.pdf [font.ttf|otf]')
   function read(file,mb) {
     if (statSync(file).size > mb*1024**2) throw Error('Input too large')
     return readFileSync(file)
   }
-  const {convert} = await import('./src/core.mjs')
-  const {pdf,report} = convert(read(input,48),{font:read(font,24),mode})
+  const bytes=read(input,48)
+  const coverage=pack?preflight(inspect(bytes),pack):undefined
+  const {pdf,report} = convert(bytes,{font:read(font,24),mode,pack})
+  if(coverage)report.coverage=coverage
   writeFileSync(output,pdf,{flag:'wx'})
   parentPort.postMessage(report)
 }

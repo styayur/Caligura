@@ -3,9 +3,12 @@ import { bounds, check, openPDF, readFont } from './safety.mjs'
 import { solve } from './layout.mjs'
 import {structure,risks} from './fidelity.mjs'
 import {graphics,compare} from './graphics.mjs'
+import {candidates} from './bridge.mjs'
+import {placeCrops} from './crops.mjs'
+export {calligraV1,loadPack,preflight} from './bridge.mjs'
 export {heatmap} from './graphics.mjs'
 
-export const version = '0.2.0'
+export const version = '0.3.0'
 const forwarded = ['fillPath','strokePath','clipPath','clipStrokePath','fillImage','fillImageMask','clipImageMask','popClip']
 const unsupported = ['beginMask','beginTile','beginLayer','fillShade','clipText','clipStrokeText','strokeText']
 
@@ -47,7 +50,7 @@ export function inspect(bytes) {
 }
 
 // Render only page contents. Links, annotations and page dictionaries stay in the source document.
-function rewrite(page, writer, font, report, mapping) {
+function rewrite(page, writer, font, report, mapping,context,crops) {
   const box = boxOf(page)
   const dest = writer.beginPage(box)
   const callbacks = {}
@@ -58,9 +61,29 @@ function rewrite(page, writer, font, report, mapping) {
   }
   callbacks.ignoreText = () => { throw new Error('Hidden text layer needs review') }
   callbacks.fillText = (text, ctm, ...paint) => {
-    const result = new m.Text()
+    check(paint[2]>0,'Invisible input text requires review')
+    let result = new m.Text(), active=false
+    const flush=()=>{
+      if(active)dest.fillText(result,ctm,...paint)
+      result.destroy()
+      active=false
+    }
     let prev
-    for(const {face,position,id,code,vertical} of solve(text,font,report)) {
+    for(const {face,position,id,code,vertical,crop,width} of solve(text,font,report,context)) {
+      if(crop){
+        flush()
+        const layer=new m.Text()
+        layer.showGlyph(face,position,id,code,vertical)
+        dest.fillText(layer,ctm,paint[0],paint[1],0)
+        layer.destroy()
+        const h=Math.min(1,width/crop.aspect),w=h*crop.aspect
+        const trm=m.Matrix.concat(position,ctm)
+        const pdf=m.Matrix.concat(trm,[1,0,0,-1,0,box[3]])
+        crops.push({entry:crop,matrix:m.Matrix.concat([w,0,0,h,(width-w)/2,0.35-h/2],pdf)})
+        result=new m.Text()
+        prev=null
+        continue
+      }
       if (face === font) {
         check(!mapping.has(id) || mapping.get(id)===code,'Ambiguous target character mapping')
         mapping.set(id,code)
@@ -73,9 +96,9 @@ function rewrite(page, writer, font, report, mapping) {
       }
       prev = code!==32 && face===font ? position : null
       result.showGlyph(face,position,id,code,vertical)
+      active=true
     }
-    dest.fillText(result, ctm, ...paint)
-    result.destroy()
+    flush()
   }
   const device = new m.Device(callbacks)
   try {
@@ -108,9 +131,13 @@ function unicodeMap(mapping) {
 
 export function convert(bytes, options) {
   check(['strict','adaptive','recompose'].includes(options.mode??'strict'), 'Unsupported conversion mode')
-  const font = readFont(options.font)
+  const context={choices:options.pack?candidates(options.pack,options.policy):null,fallback:options.fallback??'keep'}
+  check(['keep','digital','error'].includes(context.fallback),'Unsupported fallback')
+  const font = options.pack && context.fallback!=='digital'?null:readFont(options.font)
   const doc = openPDF(bytes)
   const report = {version, pages:doc.countPages(), changed:0, kept:0, protected:0, missing:[], mode:options.mode??'strict', fidelity:[]}
+  const overlays=[]
+  if(options.pack)Object.assign(report,{pack:options.pack,crops:0,sources:[],fallback:context.fallback})
   const buffer = new m.Buffer()
   const writer = new m.DocumentWriter(buffer, 'pdf', 'compress')
   const mapping = new Map(), warnings = []
@@ -118,7 +145,8 @@ export function convert(bytes, options) {
   try {
     for (let i=0; i<report.pages; i++) {
       const page = doc.loadPage(i)
-      rewrite(page,writer,font,report,mapping)
+      overlays.push([])
+      rewrite(page,writer,font,report,mapping,context,overlays[i])
       page.destroy()
     }
     writer.close()
@@ -136,7 +164,7 @@ export function convert(bytes, options) {
     }
     map.destroy()
     revised.destroy()
-    if (options.font[0] !== 0x4f) doc.subsetFonts()
+    if (font && options.font[0] !== 0x4f) doc.subsetFonts()
     const saved = doc.saveToBuffer('garbage=4,compress')
     const pdf = saved.asUint8Array().slice()
     saved.destroy()
@@ -162,13 +190,13 @@ export function convert(bytes, options) {
     report.review=report.missing.length>0||report.fidelity.some(p=>p.overflow||p.collisions)
     after.destroy()
     check(!warnings.length,'PDF renderer warning: '+warnings[0])
-    return {pdf,report}
+    return {pdf:report.crops?placeCrops(pdf,overlays,report):pdf,report}
   } finally {
     m.setLog(null)
     writer.destroy()
     buffer.destroy()
     doc.destroy()
-    font.destroy()
+    font?.destroy()
   }
 }
 

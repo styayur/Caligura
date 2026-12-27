@@ -9,13 +9,28 @@ function sameRun(a,b){
     Math.abs(y[5]-x[5])<0.001 && y[4]>x[4] && Math.abs(y[4]-x[4]-width)<x[0]*0.18
 }
 
-function solveRun(run, font, report) {
+function solveRun(run, font, report, context) {
   const value=run.map(g=>String.fromCodePoint(g.code)).join('')
   const protect=/[=∫∑√±≤≥≈×÷∂∞∇]|\p{Sm}/u.test(value) || /math|symbol|cmsy|cmmi|mono|courier|consolas/i.test(run[0].original.getName())
   let natural=0, eligible=true
   for(const item of run){
     const {original,matrix,gid,code,vertical,width}=item
-    const id=font.encodeCharacter(code)
+    const crop=context.choices?.get(code)?.[0]
+    if (context.choices && !protect && !vertical && width>0 && (crop || context.fallback!=='digital')) {
+      eligible=false
+      if(crop) {
+        report.changed++
+        report.crops++
+        if(!report.sources.some(s=>s.id===crop.record.id))report.sources.push(structuredClone(crop.record))
+      }else{
+        check(context.fallback!=='error'||!String.fromCodePoint(code).trim(),'Incomplete glyph pack coverage')
+        if(String.fromCodePoint(code).trim() && !report.missing.includes(code))report.missing.push(code)
+        report.kept++
+      }
+      Object.assign(item,{face:original,position:matrix,id:gid,crop})
+      continue
+    }
+    const id=font?.encodeCharacter(code)??0
     const target=id && font.advanceGlyph(id)
     if (protect || vertical || !target || width<=0 || code<32){
       eligible=false
@@ -52,7 +67,7 @@ function solveRun(run, font, report) {
   }
 }
 
-export function solve(text,font,report) {
+export function solve(text,font,report,context) {
   const items=[]
   text.walk({showGlyph(original,matrix,gid,code,vertical){
     check(report.changed+report.kept+items.length<bounds.glyphs,'Glyph limit exceeded')
@@ -62,7 +77,7 @@ export function solve(text,font,report) {
   for(let i=0,j;i<items.length;i=j){
     j=i+1
     while(j<items.length && sameRun(items[j-1],items[j]))j++
-    solveRun(items.slice(i,j),font,report)
+    solveRun(items.slice(i,j),font,report,context)
   }
   return items
 }

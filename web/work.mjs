@@ -1,4 +1,16 @@
 const el = id => document.getElementById(id)
+let packFile
+el('face').add(new Option('导入字形集…','load-pack'))
+el('pack').onchange=e=>{
+  const file=e.target.files[0]
+  e.target.value=''
+  if(!file || file.size>32*1024**2)return message('字形集上限 32 MiB')
+  if(!confirm('请先查阅字形集的来源、识读与许可。已确认有权使用、改编和再分发，并会保留署名与相同方式共享要求？'))return
+  packFile=file
+  el('face').querySelector('[value=pack]')?.remove()
+  el('face').add(new Option(file.name,'pack',true,true),1)
+  run()
+}
 let files = [], custom, active, timer, result, index=0, zoom=100, generation=0
 const panes = [...document.querySelectorAll('article div')]
 const defaultFont = fetch('assets/MaShanZheng-Regular.ttf').then(response => response.arrayBuffer())
@@ -38,6 +50,7 @@ async function run(page=0,existing=null) {
     if (!file || file.size>48*1024**2) throw Error('文件大小上限 48 MiB')
     const bytes=new Uint8Array(await file.arrayBuffer())
     const font=new Uint8Array(el('face').value==='custom'?await custom.arrayBuffer():el('face').value==='serif'?await (await fetch('assets/SourceSerif4-Regular.otf')).arrayBuffer():await defaultFont).slice()
+    const chunk=el('face').value==='pack'?await packFile.text():null
     if(token!==generation) return
     const worker=active=new Worker('./worker.mjs',{type:'module'})
     timer=setTimeout(()=>{cancel();message('任务已超时')},90000)
@@ -63,7 +76,7 @@ async function run(page=0,existing=null) {
       message('转换 '+report.changed+' · 保留 '+report.kept+' · 缺字 '+report.missing.length+
         (flags?' · 请复核 '+flags+' 处重叠或越界':''))
     }
-    worker.postMessage({bytes,font,mode:el('mode').value,index:page,existing},[bytes.buffer,font.buffer])
+    worker.postMessage({bytes,font,mode:el('mode').value,index:page,existing,chunk},[bytes.buffer,font.buffer])
   } catch(error){if(token===generation) message(error.message)}
 }
 function load(list) {
@@ -94,6 +107,13 @@ el('custom').onchange=e=>{
   run()
 }
 el('face').onchange=e=>{
+  if(e.target.value==='load-pack'){
+    e.target.value='ma'
+    cancel()
+    message('请选择 Calligra v1 或自定义字形集')
+    el('pack').click()
+    return
+  }
   if(e.target.value==='import'){
     e.target.value=custom?'custom':'ma'
     cancel()
@@ -102,6 +122,7 @@ el('face').onchange=e=>{
   }else run()
 }
 el('custom').oncancel=()=>run()
+el('pack').oncancel=()=>run()
 el('queue').onchange=el('mode').onchange=()=>run()
 el('prev').onclick=()=>run(index-1,{pdf:result.pdf,report:result.report})
 el('next').onclick=()=>run(index+1,{pdf:result.pdf,report:result.report})
