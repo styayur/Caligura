@@ -26,6 +26,15 @@ for(const type of ['png','jpeg','pdf','tiff']){
     await assert.rejects(redraw(bytes.slice(0,-1),draft,font),/different source/)
   })
 }
+test('searchable-only review keeps every source pixel',async()=>{
+  const source=scanFixture()
+  const draft=await recognize(source,'png',words)
+  draft.render='searchable'
+  draft.pages[0].words.forEach(w=>w.reviewed=true)
+  const {report}=await redraw(source,draft,font)
+  assert.equal(report.outsidePixels,640*200)
+  assert.equal(report.outsideChanged,0)
+})
 test('region hints distinguish a ruled area from a dense figure',async()=>{
   const doc=await recognize(scanFixture(),'png',words)
   const kinds=doc.pages[0].regions.map(r=>r.kind)

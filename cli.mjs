@@ -11,7 +11,8 @@ caligura scene INPUT.pdf --report NEW.json
 caligura batch INPUT_DIR OUTPUT_DIR
 caligura native INPUT OUTPUT FAMILY
 caligura print INPUT NEW.pdf FAMILY [FONT]
-caligura ocr SCAN DRAFT.json [language]
+caligura rectify SCAN NEW.png [--page 1] [--corners FOUR_POINTS.json]
+caligura ocr SCAN DRAFT.json [language|tess:eng+chi_sim]
 caligura redraw SCAN REVIEW.json NEW.pdf [FONT]
 caligura serve [PORT]
 caligura-mcp WORKSPACE
@@ -34,7 +35,7 @@ function take(args,key,flag=false){
 }
 
 async function execute(args){
-  const commands=['scene','inspect','serve','batch','convert','native','print','ocr','redraw']
+  const commands=['rectify','scene','inspect','serve','batch','convert','native','print','ocr','redraw']
   const action=commands.includes(args[0])?args.shift():'convert'
   if(action==='serve'){
     const {serve}=await import('./scripts/companion.mjs')
@@ -73,6 +74,11 @@ async function execute(args){
       check(!options.template,'Choose a template or a rules file')
       options.rules=JSON.parse(read(rules,1))
     }
+  }
+  if(action==='rectify'){
+    options.page=Number(take(args,'--page')??1)
+    const corners=take(args,'--corners')
+    if(corners)options.corners=JSON.parse(read(corners,1))
   }
   const input=args.shift()
   check(input,'Missing input')

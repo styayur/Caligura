@@ -5,7 +5,7 @@ import {basename,dirname,join,extname,resolve} from 'node:path'
 import {createHash,randomUUID} from 'node:crypto'
 import {version,inspect,scene,convert,redraw,loadPack,templates,preflight} from './src/core.mjs'
 import {check,bounds} from './src/safety.mjs'
-import {native,fixed,capabilities} from './scripts/adapters.mjs'
+import {native,fixed,capabilities,rectify} from './scripts/adapters.mjs'
 
 export * from './src/core.mjs'
 export {native,fixed,capabilities}
@@ -44,6 +44,8 @@ async function perform({bytes,action='convert',format='pdf',options={}}) {
       coverage=preflight(inspect(bytes),config.pack,policy)
     }
     job=convert(bytes,config)
+  }else if(action==='rectify'){
+    job=rectify(bytes,format,options)
   }else if(action==='redraw'){
     check(review?.type===format,'Review type mismatch')
     job=await redraw(bytes,review,font)

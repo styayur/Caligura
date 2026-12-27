@@ -5,12 +5,34 @@ import {join} from 'node:path'
 import {fileURLToPath,pathToFileURL} from 'node:url'
 import m from 'mupdf'
 import {check,openPDF,bounds} from '../src/safety.mjs'
+import {scanDocument} from '../src/scan.mjs'
 import {convert,inspect} from '../src/core.mjs'
 
 export const capabilities=Object.freeze({
   docx:'office',pptx:'office',xlsx:'office',odt:'office',odp:'office',ods:'office',
   epub:'flow',html:'flow',svg:'office',md:'literal',txt:'literal'
 })
+
+export function rectify(bytes,format,{corners,page=1}={}){
+  const source=scanDocument(bytes,format)
+  try{
+    check(Number.isInteger(page)&&page>=1&&page<=source.countPages(),'Invalid scan page')
+    const p=source.loadPage(page-1)
+    const [, ,w,h]=p.getBounds()
+    check(w*h<=bounds.pixels&&Math.max(w,h)<=10000,'Scan pixel budget')
+    const pix=p.toPixmap(m.Matrix.identity,m.ColorSpace.DeviceRGB,false,false)
+    const input=pix.asPNG().slice()
+    pix.destroy()
+    p.destroy()
+    const arg=JSON.stringify(corners??null)
+    check(arg.length<512,'Invalid corner selection')
+    const adapter=fileURLToPath(new URL('rectify.py',import.meta.url))
+    const r=spawnSync(process.env.CALIGURA_PYTHON||'python',['-I',adapter,arg],{
+      input,timeout:30000,maxBuffer:bounds.bytes,windowsHide:true})
+    check(r.status===0,r.error?.message||r.stderr?.toString().trim().slice(-300)||'Install numpy and opencv-python-headless')
+    return {extension:'png',bytes:r.stdout,report:{page,...JSON.parse(r.stderr.toString())}}
+  }finally{source.destroy()}
+}
 
 export function native(bytes,format,family) {
   check(Object.hasOwn(capabilities,format)&&bytes.length<=bounds.bytes,'Unsupported or oversized document')

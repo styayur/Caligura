@@ -6,14 +6,19 @@ import {fileURLToPath} from 'node:url'
 import {recognize} from '../src/scan.mjs'
 
 export function localOcr(png,lang='en-US') {
-  if(!/^[a-z]{2,3}(-[a-zA-Z]{2,4}){0,2}$/.test(lang))throw Error('Invalid language')
+  const tess=lang.startsWith('tess:')
+  if(tess){
+    if(!process.env.CALIGURA_TESSDATA)throw Error('Set CALIGURA_TESSDATA to a local traineddata directory')
+    lang=lang.slice(5)
+    if(!/^[a-z_]{3,16}(\+[a-z_]{3,16}){0,3}$/.test(lang))throw Error('Invalid Tesseract language')
+  }else if(!/^[a-z]{2,3}(-[a-zA-Z]{2,4}){0,2}$/.test(lang))throw Error('Invalid language')
   const directory=mkdtempSync(join(tmpdir(),'caligura-'))
   try{
     const path=join(directory,'page.png')
     writeFileSync(path,png,{flag:'wx'})
-    const ocr=spawnSync(process.env.CALIGURA_PYTHON||'python',['-I',fileURLToPath(new URL('windows_ocr.py',import.meta.url)),path,lang],
+    const ocr=spawnSync(process.env.CALIGURA_PYTHON||'python',['-I',fileURLToPath(new URL(tess?'tesseract_ocr.py':'windows_ocr.py',import.meta.url)),path,lang,...(tess?[process.env.CALIGURA_TESSDATA]:[])],
       {encoding:'utf8',timeout:40000,maxBuffer:2e6,windowsHide:true})
-    if(ocr.status!==0)throw Error('Local OCR unavailable. Check Windows language and Python requirements. '+(ocr.stderr||ocr.error?.message||'').slice(-250))
+    if(ocr.status!==0)throw Error('Local OCR unavailable. Check local engine, language and Python requirements. '+(ocr.stderr||ocr.error?.message||'').slice(-250))
     return JSON.parse(ocr.stdout)
   }finally{rmSync(directory,{recursive:true,force:true})}
 }
