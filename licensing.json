@@ -1,0 +1,59 @@
+{
+  "baseline": "01df074dbc8d552b0387c702b057170265b252b1",
+  "spdxExpression": "AGPL-3.0-only OR GPL-3.0-or-later",
+  "scope": "Original application code exclusively owned by styayur in the listed Git blobs only",
+  "excluded": "SDK, MuPDF, Node, font files, historical scans, test PDFs and sample inputs",
+  "files": [
+    {
+      "path": "cli.mjs",
+      "blob": "b2917ad902e52248f31acd5012898a747dbcbc48",
+      "history": [
+        "59d1ebb91abe97a1b15412382ec5bc1d4458b102",
+        "9e89af828de739a6a570e983abc150e6814a23dc",
+        "2dfbbfde345601ff22c1621293363f374c17a1e6",
+        "36085f968635fdde3ea7232eb55927077bf99b67",
+        "c685dca9fae64b5554a35a15361258b456d481f5",
+        "85e3c85e0a7014d75f26bbdac3e234d84b137598",
+        "8fe507ce8efafa33b6fcf1933d8723995ff56346",
+        "779e3adbf24985e0452d9d5239e0d7019e474810",
+        "f5bac2d5e5c6994c9ed19ec379136fca6d760894",
+        "8458d5190aa392e175123508976f945884baf225",
+        "3630f1fc3f075f36ff3703bd6c5260e18172c497",
+        "78eb3895ee5141ddb2f1ee45bddc0e86ab00459d"
+      ]
+    },
+    {
+      "path": "web/work.css",
+      "blob": "051802fa2a166fa8f07cd817ae38bf07da019013",
+      "history": [
+        "21962706932ca67d6971f97e85ac7ce43cf30cae",
+        "78eb3895ee5141ddb2f1ee45bddc0e86ab00459d"
+      ]
+    },
+    {
+      "path": "web/work.mjs",
+      "blob": "7155421ad4558b88d348a5273caeca84b4fab03a",
+      "history": [
+        "59d1ebb91abe97a1b15412382ec5bc1d4458b102",
+        "21962706932ca67d6971f97e85ac7ce43cf30cae",
+        "85e3c85e0a7014d75f26bbdac3e234d84b137598",
+        "8fe507ce8efafa33b6fcf1933d8723995ff56346",
+        "8458d5190aa392e175123508976f945884baf225",
+        "3630f1fc3f075f36ff3703bd6c5260e18172c497",
+        "78eb3895ee5141ddb2f1ee45bddc0e86ab00459d"
+      ]
+    },
+    {
+      "path": "web/worker.mjs",
+      "blob": "9f471472c096734d62b2a19d686ff6e9de224b11",
+      "history": [
+        "21962706932ca67d6971f97e85ac7ce43cf30cae",
+        "85e3c85e0a7014d75f26bbdac3e234d84b137598",
+        "8fe507ce8efafa33b6fcf1933d8723995ff56346",
+        "8458d5190aa392e175123508976f945884baf225",
+        "3630f1fc3f075f36ff3703bd6c5260e18172c497",
+        "78eb3895ee5141ddb2f1ee45bddc0e86ab00459d"
+      ]
+    }
+  ]
+}
