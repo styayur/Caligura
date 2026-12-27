@@ -7,6 +7,7 @@ if (isMainThread) {
   if (!args.length || args.includes('--help')) {
     console.log('caligura INPUT.pdf OUTPUT.pdf [FONT.ttf|FONT.otf] [--mode strict|adaptive|recompose] [--pack data.json --rights-confirmed]')
     console.log('caligura ocr INPUT DRAFT.json [language]\ncaligura redraw INPUT REVIEW.json NEW.pdf [FONT]')
+    console.log('caligura native INPUT OUTPUT FAMILY\ncaligura print INPUT OUTPUT.pdf FAMILY [FONT]')
   } else {
     const worker = new Worker(new URL(import.meta.url), {workerData:args, resourceLimits:{maxOldGenerationSizeMb:512}})
     const timeout = setTimeout(() => {
@@ -23,7 +24,10 @@ if (isMainThread) {
     if (statSync(file).size > mb*1024**2) throw Error('Input too large')
     return readFileSync(file)
   }
-  if(['ocr','redraw'].includes(workerData[0])){
+  if(['native','print'].includes(workerData[0])){
+    const {adapterCli}=await import('./scripts/adapters.mjs')
+    parentPort.postMessage(adapterCli(workerData,read))
+  }else if(['ocr','redraw'].includes(workerData[0])){
     const {scanCli}=await import('./scripts/scan-cli.mjs')
     parentPort.postMessage(await scanCli(workerData,read))
   }else{

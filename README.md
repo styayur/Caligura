@@ -8,6 +8,8 @@ Local digital PDF conversion for Unicode-mapped text. Strict checks glyph origin
 
 ## Run
 
+See the [capability matrix and native commands](docs/formats.md) for office, ebook, vector and plain-text inputs. Office font family mapping requires a locally available font for accurate viewing.
+
 [Scans and local OCR](docs/scans.md) are available in the CLI and SDK. An explicit review is required before redrawing text.
 
 For historical and custom images see the [Calligra Bridge guide](docs/bridge.md) and rights notices.

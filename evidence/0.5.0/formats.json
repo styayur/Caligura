@@ -1,0 +1,123 @@
+[
+  {
+    "format": "docx",
+    "family": "Liberation Serif",
+    "accepted": true,
+    "native": "docx",
+    "changes": 632,
+    "pages": 1,
+    "extracted": "Spring census\nWest bank and east bank\nArea\nPairs\nWest\n68",
+    "targetFound": true,
+    "elapsedMs": 11568.2475
+  },
+  {
+    "format": "odt",
+    "family": "Liberation Serif",
+    "accepted": true,
+    "native": "odt",
+    "changes": 172,
+    "pages": 1,
+    "extracted": "Spring census\nWest bank and east bank\nArea\nPairs\nWest\n68",
+    "targetFound": true,
+    "elapsedMs": 10497.241100000001
+  },
+  {
+    "format": "pptx",
+    "family": "Liberation Serif",
+    "accepted": true,
+    "native": "pptx",
+    "changes": 192,
+    "pages": 1,
+    "extracted": "Spring census\nNotes from the west bank",
+    "targetFound": true,
+    "elapsedMs": 10014.82
+  },
+  {
+    "format": "odp",
+    "family": "Liberation Serif",
+    "accepted": true,
+    "native": "odp",
+    "changes": 2137,
+    "pages": 1,
+    "extracted": "Spring census\nNotes from the west bank",
+    "targetFound": true,
+    "elapsedMs": 12101.194800000001
+  },
+  {
+    "format": "xlsx",
+    "family": "Liberation Serif",
+    "accepted": true,
+    "native": "xlsx",
+    "changes": 59,
+    "pages": 1,
+    "extracted": "Spring census\nWest\nEast\nTotal\nPairs\n68\n24\n92",
+    "targetFound": true,
+    "elapsedMs": 10888.717400000001
+  },
+  {
+    "format": "ods",
+    "family": "Liberation Serif",
+    "accepted": true,
+    "native": "ods",
+    "changes": 83,
+    "pages": 1,
+    "extracted": "Spring census\nWest\nEast\nTotal\nPairs\n68\n24\n92",
+    "targetFound": true,
+    "elapsedMs": 9552.226900000001
+  },
+  {
+    "format": "html",
+    "family": "Source Serif 4",
+    "accepted": true,
+    "native": "html",
+    "changes": 2,
+    "pages": 1,
+    "extracted": "Spring census",
+    "targetFound": true,
+    "elapsedMs": 405.661500000002
+  },
+  {
+    "format": "svg",
+    "family": "Liberation Serif",
+    "accepted": true,
+    "native": "svg",
+    "changes": 2,
+    "pages": 1,
+    "extracted": "Spring census",
+    "targetFound": true,
+    "elapsedMs": 8513.657399999996
+  },
+  {
+    "format": "epub",
+    "family": "Source Serif 4",
+    "accepted": true,
+    "native": "epub",
+    "changes": 3,
+    "pages": 1,
+    "extracted": "1. Census\nSpring census",
+    "targetFound": true,
+    "elapsedMs": 372.9612999999954
+  },
+  {
+    "format": "md",
+    "family": "Source Serif 4",
+    "accepted": true,
+    "native": "html",
+    "changes": 1,
+    "pages": 1,
+    "extracted": "# Spring census",
+    "targetFound": true,
+    "elapsedMs": 354.6215999999986
+  },
+  {
+    "format": "txt",
+    "family": "Source Serif 4",
+    "accepted": true,
+    "native": "html",
+    "changes": 1,
+    "pages": 1,
+    "extracted": "Spring census",
+    "targetFound": true,
+    "elapsedMs": 364.8209999999963
+  }
+]

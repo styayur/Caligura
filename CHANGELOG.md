@@ -1,5 +1,9 @@
 # Changes
 
+## 0.5.0 · Versatility
+
+Added local structure adapters for OOXML, ODF, static EPUB, HTML and SVG, literal Markdown and text export, flow PDF rendering, optional Office printing and an explicit format matrix. Added ZIP budgets, internal path checks and XML restrictions.
+
 ## 0.4.0 · Palimpsest
 
 Added local Windows OCR, a portable review format, simple-paper repair, searchable text and outside-region comparisons. Added CDB v2. Switched PDF cleanup to preserve existing image streams after a failing scan regression exposed a library issue during object compaction.

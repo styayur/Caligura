@@ -1,5 +1,7 @@
 # Caligura distribution notices
 
+The format adapters use an external Python interpreter (PSF) and optionally LibreOffice (MPL-2.0, separately installed). Optional test generators use python-docx, python-pptx and openpyxl (MIT). Their dependencies and templates are not distributed as part of Caligura. The local rendering check uses the installed Liberation Serif family under the SIL Open Font License. No Office executable, template or Liberation font ships here.
+
 Optional Windows recognizer bindings in scripts/windows-ocr.txt use PyWinRT (MIT) and typing-extensions (PSF-2.0). The installed OS supplies Windows.Media.Ocr. No models or OS files are included. Optional test readers are pypdf (BSD-3-Clause) and pypdfium2 (Apache-2.0 or BSD-3-Clause, PDFium and bundled libraries have separate notices). They are not shipped.
 
 Caligura original code and the generated bilingual bamboo specimen are GPL-3.0-or-later. See [LICENSE](LICENSE). The source, build commands and versioned releases are at [styayur/Caligura](https://github.com/styayur/Caligura).

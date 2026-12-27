@@ -8,6 +8,8 @@ Same document. Another script.
 
 ## 操作
 
+本地多格式转换使用 `node cli.mjs native 原件.docx 新文件.docx "Liberation Serif"`。原生输出检查结构。Office 和 SVG 导出 PDF 需指定本机 LibreOffice 路径，重新分页可能与原件不同。Markdown 与 TXT 以原文形式输出带字体的 HTML。参阅[能力矩阵](docs/formats.md)。
+
 扫描 PDF、PNG、JPEG 和 TIFF 可使用[命令行与本机 OCR](docs/scans.md)。校对后才能重绘。以下工作台说明适用于数字 PDF。
 
 可从目标书体中选择「导入字形集」，使用核对过授权及释读的单个 Calligra v1 数据分片。仅精确匹配，未覆盖字符默认保留。详见[互操作说明](docs/bridge.md)。
