@@ -1,5 +1,7 @@
 # Caligura distribution notices
 
+Optional Windows recognizer bindings in scripts/windows-ocr.txt use PyWinRT (MIT) and typing-extensions (PSF-2.0). The installed OS supplies Windows.Media.Ocr. No models or OS files are included. Optional test readers are pypdf (BSD-3-Clause) and pypdfium2 (Apache-2.0 or BSD-3-Clause, PDFium and bundled libraries have separate notices). They are not shipped.
+
 Caligura original code and the generated bilingual bamboo specimen are GPL-3.0-or-later. See [LICENSE](LICENSE). The source, build commands and versioned releases are at [styayur/Caligura](https://github.com/styayur/Caligura).
 
 * MuPDF.js 1.28.6, Copyright Artifex Software, Inc., AGPL-3.0-or-later, unmodified npm JS and WebAssembly. [Exact source including linked submodules](https://github.com/ArtifexSoftware/mupdf/tree/da5f5eb890d7b3fb76903160b5f7f48ba1301492), [build instructions](https://github.com/ArtifexSoftware/mupdf/blob/da5f5eb890d7b3fb76903160b5f7f48ba1301492/platform/wasm/BUILDING.md), licence in node_modules/mupdf/LICENSE or vendor/AGPL.txt in the site. Fetch with git clone --recursive --branch 1.28.6 https://github.com/ArtifexSoftware/mupdf.git. Under GPLv3 §13 and AGPLv3 §13 the original parts retain their terms and the AGPL network requirements apply to the combination. Preserve the source links and corresponding source access when redistributing or hosting.

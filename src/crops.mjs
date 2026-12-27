@@ -34,7 +34,7 @@ export function placeCrops(bytes,pages,report) {
     }
     const old=doc.getMetaData('info:Subject')??''
     doc.setMetaData('info:Subject',old+'\nCaligura glyph credits '+JSON.stringify(report.sources))
-    const buf=doc.saveToBuffer('garbage=4,compress')
+    const buf=doc.saveToBuffer('garbage=1,compress')
     const result=buf.asUint8Array().slice()
     buf.destroy()
     const checked=openPDF(result), baseline=openPDF(bytes)

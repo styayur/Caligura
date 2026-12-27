@@ -1,0 +1,11 @@
+typing-extensions==4.16.0
+winrt-runtime==4.2.1
+winrt-windows-foundation==4!10.0.28000.3231
+winrt-windows-foundation-collections==4!10.0.28000.3231
+winrt-windows-globalization==4!10.0.28000.3231
+winrt-windows-graphics-directx==4!10.0.28000.3231
+winrt-windows-graphics-directx-direct3d11==4!10.0.28000.3231
+winrt-windows-graphics-imaging==4!10.0.28000.3231
+winrt-windows-media-ocr==4!10.0.28000.3231
+winrt-windows-storage==4!10.0.28000.3231
+winrt-windows-storage-streams==4!10.0.28000.3231

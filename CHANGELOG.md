@@ -1,5 +1,9 @@
 # Changes
 
+## 0.4.0 · Palimpsest
+
+Added local Windows OCR, a portable review format, simple-paper repair, searchable text and outside-region comparisons. Added CDB v2. Switched PDF cleanup to preserve existing image streams after a failing scan regression exposed a library issue during object compaction.
+
 ## 0.3.0 · Scriptoria
 
 Added schema-1 glyph pack import, local Calligra API v1 interoperability, custom crops, provenance checks, exact variant selection, fallback and coverage preflight. The original digital target remains the default.

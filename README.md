@@ -8,6 +8,8 @@ Local digital PDF conversion for Unicode-mapped text. Strict checks glyph origin
 
 ## Run
 
+[Scans and local OCR](docs/scans.md) are available in the CLI and SDK. An explicit review is required before redrawing text.
+
 For historical and custom images see the [Calligra Bridge guide](docs/bridge.md) and rights notices.
 
 With Node.js 22.14+ and npm, from the source directory:

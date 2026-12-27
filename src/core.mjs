@@ -6,9 +6,10 @@ import {graphics,compare} from './graphics.mjs'
 import {candidates} from './bridge.mjs'
 import {placeCrops} from './crops.mjs'
 export {calligraV1,loadPack,preflight} from './bridge.mjs'
+export {recognize,redraw} from './scan.mjs'
 export {heatmap} from './graphics.mjs'
 
-export const version = '0.3.0'
+export const version = '0.4.0'
 const forwarded = ['fillPath','strokePath','clipPath','clipStrokePath','fillImage','fillImageMask','clipImageMask','popClip']
 const unsupported = ['beginMask','beginTile','beginLayer','fillShade','clipText','clipStrokeText','strokeText']
 
@@ -165,7 +166,7 @@ export function convert(bytes, options) {
     map.destroy()
     revised.destroy()
     if (font && options.font[0] !== 0x4f) doc.subsetFonts()
-    const saved = doc.saveToBuffer('garbage=4,compress')
+    const saved = doc.saveToBuffer('garbage=1,compress')
     const pdf = saved.asUint8Array().slice()
     saved.destroy()
     const after = openPDF(pdf)

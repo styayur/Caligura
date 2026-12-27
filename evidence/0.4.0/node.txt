@@ -1,0 +1,26 @@
+✔ CODH crop only, exact text, traceable rights and selection (279.0714ms)
+✔ user-provided images stay custom and a digital fallback is distinguished (559.6191ms)
+✔ invalid permissions, checksum, pending reading, false sourcing and mismatched identity fail (6.374ms)
+✔ two-page bilingual text, font, origins and page size survive PDF round trip (777.3629ms)
+✔ OTF retains missing characters, including exact spaces (80.4558ms)
+✔ damaged, active and over-limit inputs fail closed (43.6004ms)
+✔ CLI creates a distinct file and refuses any overwrite (1441.4814ms)
+✔ columns, footnotes, formula, rules, image and annotations at 0 degrees (665.2403ms)
+✔ columns, footnotes, formula, rules, image and annotations at 90 degrees (482.1809ms)
+✔ columns, footnotes, formula, rules, image and annotations at 180 degrees (493.869ms)
+✔ columns, footnotes, formula, rules, image and annotations at 270 degrees (469.3644ms)
+✔ three distinct layouts and a localized difference image (1791.8226ms)
+✔ overflow and overlapping ink boxes are reported separately (0.3061ms)
+✔ reviewed scan retains image and exposes searchable words: png (222.8394ms)
+✔ reviewed scan retains image and exposes searchable words: jpeg (93.3684ms)
+✔ reviewed scan retains image and exposes searchable words: pdf (74.2874ms)
+✔ reviewed scan retains image and exposes searchable words: tiff (88.1471ms)
+✔ region hints distinguish a ruled area from a dense figure (11.1307ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4169.5371

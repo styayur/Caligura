@@ -1,0 +1,4 @@
+pdfium MaShanZheng-Regular.ttf exact reader text match
+pure MaShanZheng-Regular.ttf exact reader text match
+pdfium SourceSerif4-Regular.otf exact reader text match
+pure SourceSerif4-Regular.otf exact reader text match
