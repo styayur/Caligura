@@ -87,7 +87,7 @@ async function run(page=0,existing=null,reflow) {
       el('save').disabled=el('details').disabled=el('diff').disabled=el('json').disabled=false
       el('report').textContent=JSON.stringify(report,null,2)
       const flags=report.fidelity.reduce((n,p)=>n+p.overflow+p.collisions,0)
-      const caution=report.tagWarning?' · 逻辑标签未验证':report.contextual?' · 复杂字簇保留原形':report.crops?' · 请核对字源与识读':''
+      const caution=report.tagWarning?' · 逻辑标签未验证':report.contextual?' · 复杂字簇保留原形':report.crops?' · 请核对字源与识读':report.readerReview?' · 请核对旋转或竖排阅读顺序':''
       message((report.paragraphs?'局部重排 · ':'')+'转换 '+report.changed+' · 保留 '+report.kept+' · 缺字 '+report.missing.length+
         (flags?' · 请复核 '+flags+' 处重叠或越界':'')+caution)
     }

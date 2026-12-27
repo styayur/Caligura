@@ -4,9 +4,9 @@ import {readFileSync,lstatSync,realpathSync,mkdirSync,linkSync,unlinkSync,writeF
   readdirSync,existsSync} from 'node:fs'
 import {basename,dirname,join,extname,resolve} from 'node:path'
 import {createHash,randomUUID} from 'node:crypto'
-import {version,inspect,scene,convert,redraw,loadPack,templates,preflight} from './src/core.mjs'
+import {version,inspect,scene,validateScene,trace,convert,redraw,loadPack,templates,preflight} from './src/core.mjs'
 import {check,bounds} from './src/safety.mjs'
-import {native,fixed,capabilities,rectify} from './scripts/adapters.mjs'
+import {native,fixed,capabilities,rectify,semanticScene} from './scripts/adapters.mjs'
 
 export * from './src/core.mjs'
 export {native,fixed,capabilities}
@@ -23,7 +23,7 @@ export function discover(){
   const office=!!process.env.CALIGURA_OFFICE&&existsSync(process.env.CALIGURA_OFFICE)
   const formats={pdf:{actions:['scene','inspect','convert','redraw','rectify'],geometry:'verified on conversion',browser:true}}
   for(const [fmt,kind] of Object.entries(capabilities)){
-    formats[fmt]={actions:['native','print'],preservation:kind==='literal'?'text':'structure',
+    formats[fmt]={actions:['scene','native','print'],preservation:kind==='literal'?'text':'structure',
       layout:kind==='office'?'office-rendered':'flow',nativeAvailable:!!python,
       printAvailable:!!python&&(kind!=='office'||office),browser:false}
   }
@@ -36,7 +36,7 @@ async function perform({bytes,action='convert',format='pdf',options={}}) {
   const {mode='strict',template,optical=false,pack,confirmed,policy,review,family,office}=options
   check(modes.includes(mode),'Unknown mode')
   const inputSha256=hash(bytes)
-  if(action==='scene')return {report:{version,apiVersion,inputSha256,scene:scene(bytes)}}
+  if(action==='scene')return {report:{version,apiVersion,inputSha256,scene:format==='pdf'?scene(bytes):validateScene(semanticScene(bytes,format))}}
   if(action==='inspect') {
     const ir=inspect(bytes)
     return {report:{version,apiVersion,inputSha256,pages:ir.pages.length,characters:ir.pages.reduce((s,p)=>s+p.glyphs.length,0)}}
@@ -62,6 +62,10 @@ async function perform({bytes,action='convert',format='pdf',options={}}) {
       coverage=preflight(inspect(bytes),config.pack,policy)
     }
     job=convert(bytes,config)
+  }else if(action==='trace'){
+    check(bytes.length<=32*1024**2,'Glyph pack size limit')
+    const key=await loadPack(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)),{confirmed})
+    job=trace(key,options.character,options.occurrence)
   }else if(action==='rectify'){
     job=rectify(bytes,format,options)
   }else if(action==='redraw'){

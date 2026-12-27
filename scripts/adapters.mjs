@@ -35,13 +35,19 @@ export function rectify(bytes,format,{corners,page=1}={}){
 }
 
 export function native(bytes,format,family) {
+  return adapt(bytes,format,family,false)
+}
+export function semanticScene(bytes,format){
+  return JSON.parse(adapt(bytes,format,'',true).bytes.toString('utf8'))
+}
+function adapt(bytes,format,family,inspectOnly) {
   check(Object.hasOwn(capabilities,format)&&bytes.length<=bounds.bytes,'Unsupported or oversized document')
   const adapter=fileURLToPath(new URL('formats.py',import.meta.url))
-  const r=spawnSync(process.env.CALIGURA_PYTHON||'python',['-I',adapter,format,family],{
+  const r=spawnSync(process.env.CALIGURA_PYTHON||'python',['-I',adapter,format,family,...(inspectOnly?['scene']:[])],{
     input:bytes,timeout:20000,maxBuffer:bounds.bytes,windowsHide:true})
   check(r.status===0,r.error?.message||r.stderr?.toString().trim()||'Python adapter failed')
   return {bytes:r.stdout,extension:capabilities[format]==='literal'?'html':format,
-    report:{...JSON.parse(r.stderr.toString()),preservation:'structure',pageGeometryVerified:false}}
+    report:{...JSON.parse(r.stderr.toString()),preservation:capabilities[format]==='literal'?'text':'structure',pageGeometryVerified:false}}
 }
 
 function renderOffice(bytes,format,path) {

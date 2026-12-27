@@ -7,6 +7,7 @@ import {check} from './src/safety.mjs'
 const usage=`Caligura ${version}
 caligura [convert] INPUT.pdf NEW.pdf [FONT.ttf|FONT.otf]
 caligura capabilities
+caligura trace PACK.json NEW.svg CHARACTER OCCURRENCE --rights-confirmed
 caligura inspect INPUT.pdf
 caligura scene INPUT.pdf --report NEW.json
 caligura batch INPUT_DIR OUTPUT_DIR [--pack FILE --rights-confirmed --policy FILTERS.json]
@@ -37,7 +38,7 @@ function take(args,key,flag=false){
 
 async function execute(args){
   if(args[0]==='capabilities')return discover()
-  const commands=['rectify','scene','inspect','serve','batch','convert','native','print','ocr','redraw']
+  const commands=['trace','rectify','scene','inspect','serve','batch','convert','native','print','ocr','redraw']
   const action=commands.includes(args[0])?args.shift():'convert'
   if(action==='serve'){
     const {serve}=await import('./scripts/companion.mjs')
@@ -92,6 +93,11 @@ async function execute(args){
   const format=extname(input).slice(1).toLowerCase()
   if(action==='redraw')options.review=JSON.parse(read(args.shift(),8))
   const output=['scene','inspect'].includes(action)?null:args.shift()
+  if(action==='trace'){
+    options.confirmed=take(args,'--rights-confirmed',true)
+    options.character=args.shift()
+    options.occurrence=args.shift()
+  }
   if(action==='native'||action==='print'){
     options.family=args.shift()
     check(options.family && Object.hasOwn(capabilities,format),'Unknown format or missing family')

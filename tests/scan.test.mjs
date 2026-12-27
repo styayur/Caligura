@@ -26,6 +26,15 @@ for(const type of ['png','jpeg','pdf','tiff']){
     await assert.rejects(redraw(bytes.slice(0,-1),draft,font),/different source/)
   })
 }
+test('local ink repair respects reviewed masks and validates every exterior pixel',async()=>{
+  const source=scanFixture()
+  const draft=await recognize(source,'png',words)
+  draft.render='texture'
+  draft.pages[0].words.forEach(w=>w.reviewed=true)
+  const {report}=await redraw(source,draft,font)
+  assert.ok(report.repairedInkPixels>0)
+  assert.equal(report.outsideChanged,0)
+})
 test('searchable-only review keeps every source pixel',async()=>{
   const source=scanFixture()
   const draft=await recognize(source,'png',words)

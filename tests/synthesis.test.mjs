@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs'
-import {batch,run,preflight,inspect,loadPack} from 'caligura/v1'
+import {batch,run,preflight,inspect,loadPack,trace} from 'caligura/v1'
 import {specimen} from '../scripts/specimen.mjs'
 const pack=JSON.parse(readFileSync('tests/fixtures/codh-v1.json'))
 test('batch policy and source data are bound to recoverable output receipts',async t=>{
@@ -26,6 +26,15 @@ test('batch policy and source data are bound to recoverable output receipts',asy
   }
   const key=await loadPack(pack,{confirmed:true})
   assert.ok(preflight(source,key,{region:'unrecorded'}).excluded.includes('水'))
+})
+test('licensed alpha contours keep attribution without emitting active markup',async()=>{
+  const key=await loadPack(pack,{confirmed:true})
+  const id=pack.glyphs.find(g=>g.character==='水').variant.id
+  const result=trace(key,'水',id),svg=new TextDecoder().decode(result.bytes)
+  assert.match(svg,/CC-BY-SA-4.0/)
+  assert.match(svg,/fill-rule="evenodd"/)
+  assert.ok(result.report.loops>0)
+  assert.throws(()=>trace(key,'火',id))
 })
 test('cancellation stops a live worker and rejects pre-cancelled conversions',async()=>{
   const controller=new AbortController(),bytes=specimen(5)

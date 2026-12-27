@@ -18,7 +18,12 @@ const encode=s=>new TextEncoder().encode(s)
 
 // Never subset a source resource. Build the replacement subset in an isolated
 // PDF and graft only its font object with the actual input Unicode map.
-function targetFont(doc,font,mapping,cmap){
+function targetFont(doc,font,mapping,cmap,cff){
+  if(cff){
+    const ref=doc.addFont(font)
+    ref.put('ToUnicode',doc.addStream(cmap(mapping),{}))
+    return ref
+  }
   const tmp=new m.PDFDocument()
   try{
     const F=tmp.addFont(font)
@@ -64,6 +69,7 @@ export function planObjects(doc,context,report,font,regions,scan,onProgress){
         check(buf.length<=8*1024**2&&(total+=buf.length)<=bounds.bytes,'Content stream budget')
         bytes=buf.asUint8Array().slice()
       }finally{buf.destroy()}
+      const actualText=new TextDecoder('latin1').decode(bytes).includes('/ActualText')
       const objects=textObjects(bytes,res)
       const items=collect(page,context,report,font)
       const selected=regions?.filter(r=>r.page===i+1)
@@ -104,6 +110,15 @@ export function planObjects(doc,context,report,font,regions,scan,onProgress){
           }else ops.push(pos.map(decimal).join(' ')+' Tm <'+hex(g.id)+'> Tj')
           previous=g.code===32?null:pos
         }
+        if((obj.getInheritable('Rotate').asNumber()||run[0].matrix[1])&&run.length>1){
+          // PDFium can reverse isolated glyph shows on rotated pages.
+          // Preserve the complete logical run without changing its ink.
+          if(!context.tagged&&!actualText){
+            const value=run.map(g=>String.fromCodePoint(g.code)).join('').split('').map(c=>hex(c.charCodeAt(0))).join('')
+            ops.splice(1,0,'/Span <</ActualText <feff'+value+'>>> BDC')
+            ops.push('EMC')
+          }
+        }
         ops.push(group.font+' '+group.size+' Tf')
         edits.push({range:group.show,data:encode(ops.join('\n'))})
       }
@@ -115,9 +130,9 @@ export function planObjects(doc,context,report,font,regions,scan,onProgress){
   return plans
 }
 
-export function applyObjects(doc,plans,font,mapping,cmap,report){
+export function applyObjects(doc,plans,font,mapping,cmap,report,cff){
   check(mapping.size>0,'No eligible text in this document')
-  const ref=targetFont(doc,font,mapping,cmap)
+  const ref=targetFont(doc,font,mapping,cmap,cff)
   report.objects={shows:0,untouchedBytes:0}
   for(const [i,{edits,bytes,name}] of plans.entries()){
     const page=doc.loadPage(i),buf=new m.Buffer()

@@ -21,6 +21,15 @@ test('observed glyph identity survives JSON, inferred roles remain separate',asy
   const {report}=await run({action:'scene',bytes:specimen(2)})
   assert.equal(report.scene.pages[1].glyphs[0].id,'p2.g0')
 })
+test('cross-format structure never fabricates page geometry',async()=>{
+  const job=await run({action:'scene',format:'html',bytes:Buffer.from('<body><table><tr><td>水</td></tr></table></body>')})
+  const ir=validateScene(job.report.scene)
+  assert.equal(ir.geometry,null)
+  assert.deepEqual(ir.parts[0].nodes.map(n=>n.kind),['table','row','cell','characters'])
+  assert.equal(ir.parts[0].nodes.at(-1).value,'水')
+  ir.parts[0].nodes[0].parent=1
+  assert.throws(()=>validateScene(ir),/semantic node/)
+})
 test('combining marks, ideographic selectors, flags and emoji stay atomic',()=>{
   assert.deepEqual(graphemes('Á水\u{E0100}🇯🇵👩‍💻'),['Á','水\u{E0100}','🇯🇵','👩‍💻'])
 })

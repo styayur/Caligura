@@ -74,7 +74,16 @@ function classify(page) {
 export function describePage(page,number){
   page.id='p'+number
   const byOrigin=new Map()
+  const fontIndex=new Map()
+  for(const f of page.fonts){
+    const name=f.baseFont.replace(/^[A-Z]{6}\+/,'')
+    if(!fontIndex.has(name))fontIndex.set(name,[])
+    fontIndex.get(name).push(f.resource)
+  }
   for(const [i,g] of page.glyphs.entries()){
+    const candidates=fontIndex.get(g.font.replace(/^[A-Z]{6}\+/,''))??[]
+    g.resource=candidates.length===1?candidates[0]:null
+    g.fontEvidence=g.resource?'inferred':'unknown'
     const k=key(g.code,g.matrix[4],g.matrix[5])
     if(!byOrigin.has(k))byOrigin.set(k,[])
     byOrigin.get(k).push(i)
@@ -99,6 +108,17 @@ export function describePage(page,number){
 }
 
 export function validateScene(ir){
+  if(ir?.schema===2&&ir.profile==='semantic'){
+    check(ir.geometry===null&&ir.orderEvidence==='unknown'&&Array.isArray(ir.parts)&&ir.parts.length<=1500,'Invalid semantic scene')
+    for(const part of ir.parts){
+      check(typeof part.source==='string'&&Array.isArray(part.nodes),'Invalid source part')
+      for(const [i,n] of part.nodes.entries()){
+        check(typeof n.kind==='string'&&(n.parent===null||Number.isInteger(n.parent)&&n.parent>=0&&n.parent<i)&&
+          (n.kind!=='characters'||typeof n.value==='string'),'Invalid semantic node')
+      }
+    }
+    return ir
+  }
   const rect=b=>Array.isArray(b)&&b.length===4&&b.every(Number.isFinite)&&b[0]<=b[2]&&b[1]<=b[3]
   check(ir?.schema===2 && ir.units==='pt' && ir.origin==='top-left' && Array.isArray(ir.pages)
     && ir.pages.length>0 && ir.pages.length<=bounds.pages,'Invalid document scene')
@@ -125,6 +145,9 @@ export function validateScene(ir){
     for(const r of [...p.paragraphs,...p.tables,...p.columns])check(rect(r.box)&&r.lines.every(valid),'Invalid scene region')
     for(const r of [...p.images,...p.annotations,...p.links])check(rect(r.box),'Invalid scene object')
     check(p.vectors.every(rect)&&p.formulas.every(valid),'Invalid scene geometry')
+    const objects={glyph:p.glyphs,vector:p.vectors,image:p.paintedImages}
+    for(const item of p.paint)check(Object.hasOwn(objects,item.type)&&Number.isInteger(item.index)&&
+      objects[item.type][item.index]&&(item.layer===null||Number.isInteger(item.layer)&&p.layers[item.layer]),'Invalid paint reference')
   }
   return ir
 }

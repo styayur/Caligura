@@ -10,12 +10,13 @@ import {graphics,compare} from './graphics.mjs'
 import {candidates} from './bridge.mjs'
 import {placeCrops} from './crops.mjs'
 import {prepare} from './typography.mjs'
+export {trace} from './trace.mjs'
 export {templates} from './typography.mjs'
 export {calligraV1,loadPack,preflight} from './bridge.mjs'
 export {recognize,redraw} from './scan.mjs'
 export {heatmap} from './graphics.mjs'
 
-export const version = '0.15.0-dev'
+export const version = '0.15.0'
 const forwarded = ['fillPath','strokePath','clipPath','clipStrokePath','fillImage','fillImageMask','clipImageMask','popClip']
 const unsupported = ['beginMask','beginTile','beginLayer','fillShade','clipText','clipStrokeText','strokeText']
 
@@ -58,7 +59,7 @@ export function inspect(bytes) {
 
 export function scene(bytes){
   const {pages}=inspect(bytes)
-  return validateScene({schema:2,units:'pt',origin:'top-left',pages:pages.map((p,i)=>describePage(p,i+1))})
+  return validateScene({schema:2,profile:'spatial',units:'pt',origin:'top-left',pages:pages.map((p,i)=>describePage(p,i+1))})
 }
 export function scenePage(bytes,index=0){
   const doc=openPDF(bytes)
@@ -157,19 +158,21 @@ function unicodeMap(mapping) {
 
 export function convert(bytes, options) {
   check(['strict','adaptive','recompose'].includes(options.mode??'strict'), 'Unsupported conversion mode')
+  check(['auto','object','replay'].includes(options.engine??'auto'),'Unknown PDF engine')
   const context={choices:options.pack?candidates(options.pack,options.policy):null,fallback:options.fallback??'keep'}
   check(['keep','digital','error'].includes(context.fallback),'Unsupported fallback')
   const font = options.pack && context.fallback!=='digital'?null:readFont(options.font)
   const doc = openPDF(bytes)
-  Object.assign(context,prepare(options,font,doc))
+  try{Object.assign(context,prepare(options,font,doc))}
+  catch(error){doc.destroy();font?.destroy();throw error}
   const report = {version, pages:doc.countPages(), changed:0, kept:0, protected:0, missing:[], mode:options.mode??'strict', fidelity:[]}
   const overlays=[]
   const engine=options.engine??'auto'
-  check(['auto','object','replay'].includes(engine),'Unknown PDF engine')
   const root=doc.getTrailer().get('Root')
   const tagged=!root.get('StructTreeRoot').isNull()
+  context.tagged=tagged
   const layered=!root.get('OCProperties').isNull()
-  const canPlan=font&&options.font[0]!==79&&!options.pack&&!options.rules&&!options.fonts
+  const canPlan=font&&!options.pack&&!options.rules&&!options.fonts
   report.engine='replay'
   if(options.pack)Object.assign(report,{pack:options.pack,crops:0,sources:[],placements:[],fallback:context.fallback})
   const buffer = new m.Buffer()
@@ -179,7 +182,7 @@ export function convert(bytes, options) {
   try {
     if(options.reflow){
       check(report.mode==='recompose'&&canPlan&&engine!=='replay'&&!tagged&&!layered,
-        'Recompose paragraphs require a single TTF and untagged local content')
+        'Recompose paragraphs require a single static target and untagged local content')
       check(Array.isArray(options.reflow)&&options.reflow.length>0&&options.reflow.length<=64&&
         options.reflow.every(r=>Number.isInteger(r.page)&&r.page>=1&&r.page<=report.pages),'Invalid reflow selection')
       report.paragraphs=[]
@@ -200,38 +203,38 @@ export function convert(bytes, options) {
     }
     if(plans){
       report.engine='object'
-      applyObjects(doc,plans,font,context.mappings.get(font),unicodeMap,report)
+      applyObjects(doc,plans,font,context.mappings.get(font),unicodeMap,report,options.font[0]===79)
     }else{
-    check(engine!=='object','Local rewrite requires a single static TrueType target')
-    check(!layered,'Optional layers require local rewriting')
-    if(tagged)report.tagWarning='Page replay cannot verify logical structure'
-    for (let i=0; i<report.pages; i++) {
-      const page = doc.loadPage(i)
-      overlays.push([])
-      context.page=i+1
-      context.glyphIndex=-1
-      rewrite(page,writer,font,report,context,overlays[i])
-      options.onProgress?.({phase:'convert',page:i+1,total:report.pages})
-      page.destroy()
-    }
-    writer.close()
-    check(report.changed, 'No eligible text in this document')
-    const revised = new m.PDFDocument(buffer), map = doc.newGraftMap()
-    const cmaps=new Map()
-    for(const [face,map] of context.mappings)if(map.size)cmaps.set(face.getName(),doc.addStream(unicodeMap(map),{}))
-    for (let i=0; i<report.pages; i++) {
-      const p = doc.loadPage(i), q = revised.loadPage(i)
-      for (const key of ['Contents','Resources']) p.getObject().put(key, map.graftObject(q.getObject().get(key)))
-      p.getObject().get('Resources','Font').forEach(f=>{
-        const cmap=cmaps.get(f.get('BaseFont').asName())
-        if(cmap)f.put('ToUnicode',cmap)
-      })
-      p.destroy()
-      q.destroy()
-    }
-    map.destroy()
-    revised.destroy()
-    if (font && options.font[0] !== 0x4f && !context.hasCff) doc.subsetFonts()
+      check(engine!=='object','Local rewrite requires a single static font')
+      check(!layered,'Optional layers require local rewriting')
+      if(tagged)report.tagWarning='Page replay cannot verify logical structure'
+      for (let i=0; i<report.pages; i++) {
+        const page = doc.loadPage(i)
+        overlays.push([])
+        context.page=i+1
+        context.glyphIndex=-1
+        rewrite(page,writer,font,report,context,overlays[i])
+        options.onProgress?.({phase:'convert',page:i+1,total:report.pages})
+        page.destroy()
+      }
+      writer.close()
+      check(report.changed, 'No eligible text in this document')
+      const revised = new m.PDFDocument(buffer), map = doc.newGraftMap()
+      const cmaps=new Map()
+      for(const [face,map] of context.mappings)if(map.size)cmaps.set(face.getName(),doc.addStream(unicodeMap(map),{}))
+      for (let i=0; i<report.pages; i++) {
+        const p = doc.loadPage(i), q = revised.loadPage(i)
+        for (const key of ['Contents','Resources']) p.getObject().put(key, map.graftObject(q.getObject().get(key)))
+        p.getObject().get('Resources','Font').forEach(f=>{
+          const cmap=cmaps.get(f.get('BaseFont').asName())
+          if(cmap)f.put('ToUnicode',cmap)
+        })
+        p.destroy()
+        q.destroy()
+      }
+      map.destroy()
+      revised.destroy()
+      if (font && options.font[0] !== 0x4f && !context.hasCff) doc.subsetFonts()
     }
     report.typography={assigned:context.assigned,ruleMatches:Object.fromEntries(context.counts),verticalScale:Object.fromEntries(context.scales)}
     const saved = doc.saveToBuffer('garbage=1,compress')
@@ -243,24 +246,30 @@ export function convert(bytes, options) {
     for (let i=0; i<report.pages; i++) {
       const page = after.loadPage(i), source=before.loadPage(i)
       const left=scan(source), right=scan(page)
+      if(source.getObject().getInheritable('Rotate').asNumber()||left.glyphs.some(g=>g.vertical||Math.abs(g.matrix[1])>.001)){
+        report.readerReview??=[]
+        report.readerReview.push(i+1)
+      }
       const regions=report.paragraphs?.filter(p=>p.page===i+1)
       const value=regions?.length?confirmParagraphs(left,right,regions):left.value
       const offsets=compare({...left,value},right,report.mode)
       const a=graphics(source), b=graphics(page)
+      const layerMatch=JSON.stringify(left.layers)===JSON.stringify(right.layers)
+      check(layerMatch,'Changed optional layers')
       let differences=0
       for(let j=0;j<a.length;j++) if(a[j]!==b[j]) differences++
       check(!differences && a.length===b.length,'Non-text graphics changed on page '+(i+1))
       const risk=risks(right.glyphs,right.box)
       if(regions?.length)check(!risk.overflow&&risk.collisions<=risks(left.glyphs,left.box).collisions,'Paragraph introduced ink collisions')
       report.fidelity.push({page:i+1,...offsets,...risk,original:risks(left.glyphs,left.box),
-        nonTextSamples:a.length,nonTextChanged:differences,images:right.images.length,tables:right.tables.length,
+        layerMatch,nonTextSamples:a.length,nonTextChanged:differences,images:right.images.length,tables:right.tables.length,
         formulas:right.formulas.length,links:right.links.length,annotations:right.annotations.length})
       source.destroy()
       page.destroy()
       options.onProgress?.({phase:'verify',page:i+1,total:report.pages})
     }
     before.destroy()
-    report.review=!!report.crops||!!report.tagWarning||!!report.contextual||report.missing.length>0||report.fidelity.some(p=>p.overflow||p.collisions)
+    report.review=!!report.readerReview||!!report.crops||!!report.tagWarning||!!report.contextual||report.missing.length>0||report.fidelity.some(p=>p.overflow||p.collisions)
     after.destroy()
     check(!warnings.length,'PDF renderer warning: '+warnings[0])
     return {pdf:report.crops?placeCrops(pdf,overlays,report):pdf,report}

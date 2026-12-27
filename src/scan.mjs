@@ -1,4 +1,5 @@
 import m from 'mupdf'
+import {repairPatch} from './repair.mjs'
 import {openPDF,readFont,check,bounds} from './safety.mjs'
 import {digest} from './bridge.mjs'
 
@@ -132,8 +133,8 @@ export async function redraw(input,review,fontBytes) {
   check(review.schema===1 && review.source===await digest(input),'Review belongs to a different source')
   const doc=scanDocument(input,review.type), font=readFont(fontBytes), fontRef=doc.addFont(font)
   const searchable=review.render==='searchable'
-  check(review.render==null||['searchable','redraw'].includes(review.render),'Unknown scan rendering mode')
-  const report={searchableOnly:searchable,pages:doc.countPages(),words:0,changed:0,lowConfidence:0,mode:'reviewed-scan'}
+  check(review.render==null||['searchable','redraw','texture'].includes(review.render),'Unknown scan rendering mode')
+  const report={repairedInkPixels:0,searchableOnly:searchable,pages:doc.countPages(),words:0,changed:0,lowConfidence:0,mode:'reviewed-scan'}
   check(review.pages.length===report.pages,'Review page mismatch')
   const expected=[]
   for(let i=0;i<report.pages;i++){
@@ -141,6 +142,8 @@ export async function redraw(input,review,fontBytes) {
     const W=pix.getWidth(),H=pix.getHeight(),height=p.getBounds()[3]
     check(W===part.width && H===part.height && part.words.length<=5000,'Review geometry mismatch')
     const overlays=[],text=[],boxes=[]
+    const obj=p.getObject(), res=obj.getInheritable('Resources')
+    if(review.render==='texture'&&!res.get('XObject').isDictionary())res.put('XObject',doc.newDictionary())
     let value=''
     for(const word of part.words){
       check(word.reviewed===true,'Review every recognition result before export')
@@ -156,7 +159,17 @@ export async function redraw(input,review,fontBytes) {
       const advance=codes.reduce((n,id)=>n+font.advanceGlyph(id),0)
       check(advance>0,'Empty glyph sequence')
       const bottom=height-y-h
-      if(!searchable)overlays.push(repair(pix,box)+' rg '+[x,bottom,w,h].join(' ')+' re f')
+      if(review.render==='texture'){
+        const name='CGPatch'+i+'_'+boxes.length
+        check(res.get('XObject',name).isNull(),'Conflicting scan image resource')
+        const {result,filled}=repairPatch(pix,box,repair(pix,box))
+        const patch=new m.Image(result)
+        res.get('XObject').put(name,doc.addImage(patch))
+        patch.destroy()
+        result.destroy()
+        report.repairedInkPixels+=filled
+        overlays.push('q '+[w,0,0,h,x,bottom].join(' ')+' cm /'+name+' Do Q')
+      }else if(!searchable)overlays.push(repair(pix,box)+' rg '+[x,bottom,w,h].join(' ')+' re f')
       text.push('q '+x+' '+bottom+' '+w+' '+h+' re W n 0 g BT '+(searchable?'3 Tr ':'')+'/CaliguraOCR 1 Tf '+
         [(w/advance).toFixed(5),0,0,(h*0.87).toFixed(5),x,(bottom+h*.2).toFixed(5)].join(' ')+
         ' Tm <'+codes.map(id=>id.toString(16).padStart(4,'0')).join('')+'> Tj ET Q')
@@ -165,7 +178,6 @@ export async function redraw(input,review,fontBytes) {
       report.changed+=codes.length
       if(word.confidence==null || word.confidence<.9) report.lowConfidence++
     }
-    const obj=p.getObject(), res=obj.getInheritable('Resources')
     if(!res.get('Font').isDictionary())res.put('Font',doc.newDictionary())
     res.get('Font').put('CaliguraOCR',fontRef)
     const streams=new m.Buffer('q\n'), contents=obj.get('Contents')

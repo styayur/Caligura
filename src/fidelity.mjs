@@ -33,6 +33,16 @@ export function structure(page, lines, images) {
   const links = page.getLinks().map(link=>({box:link.getBounds(),uri:link.getURI()}))
   const annotations = page.getAnnotations().map(note=>({type:note.getType(),box:note.getBounds(),text:note.getContents()}))
   const formulas=[], paragraphs=[], tables=[]
+  const fonts=[]
+  const resources=page.getObject().getInheritable('Resources')
+  if(resources.isDictionary())resources.get('Font').forEach((value,key)=>{
+    const base=value.get('DescendantFonts',0)
+    const desc=(base.isDictionary()?base:value).get('FontDescriptor')
+    fonts.push({resource:key,object:value.isIndirect()?value.asIndirect():null,
+      baseFont:value.get('BaseFont').asName(),subtype:value.get('Subtype').asName(),
+      embedded:desc.isDictionary()&&['FontFile','FontFile2','FontFile3'].some(k=>desc.get(k).isStream()),
+      toUnicode:value.get('ToUnicode').isStream()})
+  })
   const paintedImages=[],vectors=[], glyphs=[],layers=[],paint=[],stack=[]
   const record=(type,index)=>{
     if(paint.length>300000)throw Error('Scene complexity limit')
@@ -76,7 +86,7 @@ export function structure(page, lines, images) {
     if(cells.length>=4 && new Set(cells.map(l=>Math.round(l.box[0]))).size>=2 &&
        !tables.some(t=>t.box.every((v,i)=>v===box[i])))tables.push({box,lines:cells.map(c=>c.order)})
   }
-  return {links,annotations,formulas,paragraphs,tables,vectors,glyphs,layers,paint,paintedImages}
+  return {links,annotations,formulas,paragraphs,tables,vectors,glyphs,layers,paint,paintedImages,fonts}
 }
 
 export function risks(glyphs,box) {
