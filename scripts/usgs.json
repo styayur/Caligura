@@ -1,0 +1,82 @@
+[
+  {
+    "id": "0001",
+    "url": "https://pubs.usgs.gov/wsp/0001/report.pdf",
+    "sha256": "67eba0c356728c2425295e370e39540bcae1cdc693ba118501b5704625b86d65",
+    "pages": 62,
+    "firstPageChars": 240,
+    "title": ""
+  },
+  {
+    "id": "0007",
+    "url": "https://pubs.usgs.gov/wsp/0007/report.pdf",
+    "sha256": "6318ac6ef140d8debd8d994f9e2a99398719787b34acc1d1b3728cdc1ef303b4",
+    "pages": 57,
+    "firstPageChars": 212,
+    "title": ""
+  },
+  {
+    "id": "0016",
+    "url": "https://pubs.usgs.gov/wsp/0016/report.pdf",
+    "sha256": "d8188b8f53ef1673d6afeb96e3566f507300896e1ef48e01c224a0befb6b8ecf",
+    "pages": 98,
+    "firstPageChars": 296,
+    "title": ""
+  },
+  {
+    "id": "0020",
+    "url": "https://pubs.usgs.gov/wsp/0020/report.pdf",
+    "sha256": "f1e77786e20a0e9036681978b1558a4f7258cbc7f92015c2678b121c43ffc358",
+    "pages": 117,
+    "firstPageChars": 158,
+    "title": ""
+  },
+  {
+    "id": "0047",
+    "url": "https://pubs.usgs.gov/wsp/0047/report.pdf",
+    "sha256": "e9641692594c218689de834403ccd05f9d4fa19348abcfb5b58edaa51252354f",
+    "pages": 95,
+    "firstPageChars": 147,
+    "title": ""
+  },
+  {
+    "id": "0050",
+    "url": "https://pubs.usgs.gov/wsp/0050/report.pdf",
+    "sha256": "4fdf5521751c52fa65432c5fcd81d51a1776c187bab03ff5eceaf95655c8d969",
+    "pages": 96,
+    "firstPageChars": 149,
+    "title": ""
+  },
+  {
+    "id": "0101",
+    "url": "https://pubs.usgs.gov/wsp/0101/report.pdf",
+    "sha256": "57845dc2815abc7a9bf3c2e799c932d894622ffbf72757554296e7fe3f45e8f5",
+    "pages": 123,
+    "firstPageChars": 381,
+    "title": ""
+  },
+  {
+    "id": "0103",
+    "url": "https://pubs.usgs.gov/wsp/0103/report.pdf",
+    "sha256": "7eb1dd2b2a34bb20c418aab4db1adeae011373bbefa82bdc7909efb5ad906536",
+    "pages": 122,
+    "firstPageChars": 351,
+    "title": ""
+  },
+  {
+    "id": "0110",
+    "url": "https://pubs.usgs.gov/wsp/0110/report.pdf",
+    "sha256": "6d500674d3f07fb561173b436e848922a721c91967e572428491ede698f7e64a",
+    "pages": 216,
+    "firstPageChars": 313,
+    "title": ""
+  },
+  {
+    "id": "0139",
+    "url": "https://pubs.usgs.gov/wsp/0139/report.pdf",
+    "sha256": "2809747e9690a88da9c0d9524e771177006aaad2cb07426ced7cf3db178836ab",
+    "pages": 117,
+    "firstPageChars": 0,
+    "title": ""
+  }
+]

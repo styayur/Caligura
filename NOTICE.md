@@ -6,6 +6,16 @@ Additional unmodified OFL 1.1 digital fonts from [Calligra's font collection](ht
 
 The format adapters use an external Python interpreter (PSF) and optionally LibreOffice (MPL-2.0, separately installed). Optional test generators use python-docx, python-pptx and openpyxl (MIT). Their dependencies and templates are not distributed as part of Caligura. The local rendering check uses the installed Liberation Serif family under the SIL Open Font License. No Office executable, template or Liberation font ships here.
 
+The [optional scan tools](docs/Metamorphosis.md) use locally installed OpenCV
+(Apache-2.0), NumPy (BSD), tesserocr (MIT) and Tesseract (Apache-2.0). Optional
+instance preparation uses fontTools (MIT). No recognition weights or additional
+typefaces are bundled. The research script uses independently installed tools
+and locally supplied [Tesseract language files](https://github.com/tesseract-ocr/tessdata_fast)
+and [PP-OCRv5 weights](https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx)
+(both marked Apache-2.0). The [USGS publication manifest](scripts/usgs.json)
+identifies USGS Water-Supply Papers by number. See the [USGS publication policy](https://pubs.usgs.gov/documentation/faq).
+No third-party archive pages are shipped.
+
 Optional Windows recognizer bindings in scripts/windows-ocr.txt use PyWinRT (MIT) and typing-extensions (PSF-2.0). The installed OS supplies Windows.Media.Ocr. No models or OS files are included. Optional test readers are pypdf (BSD-3-Clause) and pypdfium2 (Apache-2.0 or BSD-3-Clause, PDFium and bundled libraries have separate notices). They are not shipped.
 
 Caligura original code and the generated bilingual bamboo specimen are GPL-3.0-or-later. See [LICENSE](LICENSE). The source, build commands and versioned releases are at [styayur/Caligura](https://github.com/styayur/Caligura).

@@ -1,5 +1,18 @@
 # Calligra Bridge v1
 
+The batch command accepts --pack, --rights-confirmed and --policy FILE.json.
+The policy may filter exact period, region, tradition, locale, style and commercial
+permissions or contain a manual character-to-occurrence mapping. Missing metadata
+cannot satisfy a filter. Preflight separates absent entries from policy exclusions.
+The placements array uses one-based pages and zero-based source glyph indices.
+Compare each id with sources for transcription policy and licensing.
+
+The trace command exports a reviewed occurrence with an alpha ink mask to SVG.
+The threshold is 128. It walks pixel boundaries and preserves counters and
+embedded attribution. Verify the reading and retain the licence with derivatives.
+The result is a preview of a raster contour. This release does not authorize
+or generate a historical font.
+
 Select 导入字形集 in the workbench, or review the licence, occurrence labels and permissions and then run
 
 ```sh

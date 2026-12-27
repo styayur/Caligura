@@ -1,0 +1,307 @@
+{
+  "shaping": {
+    "office": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "a\u0301": [
+      0
+    ],
+    "fi": [
+      0
+    ],
+    "ffi": [
+      0
+    ]
+  },
+  "ink": {
+    "\u5c71": {
+      "boundsL1": 0.24606481481481482,
+      "sdfMAE": 12.358820915222168
+    },
+    "\u6c34": {
+      "boundsL1": 0.04370275564842626,
+      "sdfMAE": 11.709976196289062
+    },
+    "\u7af9": {
+      "boundsL1": 0.13892,
+      "sdfMAE": 12.161033630371094
+    },
+    "\u6797": {
+      "boundsL1": 0.06877289377289389,
+      "sdfMAE": 10.692340850830078
+    }
+  },
+  "inkSeconds": 2.834290199971292,
+  "spacing": {
+    "original": {
+      "origins": [
+        0.0,
+        9.0,
+        17.0,
+        23.0,
+        31.0,
+        40.0
+      ],
+      "squaredShift": 0.0,
+      "violations": 1
+    },
+    "cassowary": {
+      "origins": [
+        0.0,
+        9.0,
+        15.0,
+        24.0,
+        32.0,
+        40.0
+      ],
+      "squaredShift": 6.0,
+      "violations": 0
+    },
+    "quadratic": {
+      "origins": [
+        0.0,
+        9.0,
+        15.0,
+        24.0,
+        32.0,
+        40.0
+      ],
+      "squaredShift": 6.0,
+      "violations": 0
+    }
+  },
+  "paper": {
+    "median": 7.021203997075311,
+    "telea": 1.7384840360711675,
+    "navierStokes": 1.69631976602486
+  },
+  "deskew": {
+    "width": 651,
+    "height": 254,
+    "sourceToCopy": [
+      [
+        0.9986295347545738,
+        0.052335956242943835,
+        -2.0314594451065204e-07
+      ],
+      [
+        -0.052335956242943835,
+        0.9986295347545738,
+        33.49501124883558
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "copyToSource": [
+      [
+        0.9986295347545738,
+        -0.052335956242943835,
+        1.7529936459435103
+      ],
+      [
+        0.052335956242943835,
+        0.9986295347545739,
+        -33.449107489392055
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "angle": 3.0,
+    "projectionGain": 0.2855,
+    "perspective": false,
+    "reviewRequired": true
+  },
+  "perspective": {
+    "width": 640,
+    "height": 220,
+    "sourceToCopy": [
+      [
+        1.031404671959381,
+        0.02421137727604181,
+        -10.43510360597402
+      ],
+      [
+        0.008375831666602501,
+        1.0436286256586689,
+        -5.301901444959369
+      ],
+      [
+        8.514621593065013e-06,
+        6.790026803064496e-05,
+        1.0
+      ]
+    ],
+    "copyToSource": [
+      [
+        0.96965699404553,
+        -0.02314563359337799,
+        9.995755326929208
+      ],
+      [
+        -0.007821404794154328,
+        0.9580515378430977,
+        4.997877663464603
+      ],
+      [
+        -7.725186897467332e-06,
+        -6.485487989513859e-05,
+        0.9995755326929208
+      ]
+    ],
+    "angle": 0.0,
+    "projectionGain": null,
+    "perspective": true,
+    "reviewRequired": true
+  },
+  "models": {
+    "chi_sim.traineddata": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
+    "eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "inference.onnx": "da72dc72ca4dc220df0dfde68c1dedc31c58d3e76a25871122e5056227d50092",
+    "inference.yml": "5dfeb2777f6d0db8177d8128a8acfcf6e6276dc4ac73ea3bf0dc06d6a5e85d8e"
+  },
+  "lines": [
+    {
+      "engine": "Tesseract",
+      "truth": "Spring rain",
+      "observed": "Spring rain",
+      "cer": 0.0,
+      "seconds": 0.013084299978800118
+    },
+    {
+      "engine": "PP-OCRv5",
+      "truth": "Spring rain",
+      "observed": "Spring rain",
+      "cer": 0.0,
+      "seconds": 0.029686100024264306
+    },
+    {
+      "engine": "Tesseract",
+      "truth": "\u7af9\u6797\u5c0f\u8bb0",
+      "observed": "\u7af9\u6797 \u5c0f \u8bb0",
+      "cer": 0.5,
+      "seconds": 0.02442869998048991
+    },
+    {
+      "engine": "PP-OCRv5",
+      "truth": "\u7af9\u6797\u5c0f\u8bb0",
+      "observed": "Yt\u5c0f\u8bb0",
+      "cer": 0.5,
+      "seconds": 0.019156700000166893
+    },
+    {
+      "engine": "Tesseract",
+      "truth": "After the rain",
+      "observed": "After the rain",
+      "cer": 0.0,
+      "seconds": 0.011693399981595576
+    },
+    {
+      "engine": "PP-OCRv5",
+      "truth": "After the rain",
+      "observed": "After the rain",
+      "cer": 0.0,
+      "seconds": 0.019199300033506006
+    }
+  ],
+  "archive": [
+    {
+      "id": "0001",
+      "page": 1,
+      "angle": 0.0,
+      "draftCharacters": 251,
+      "reviewed": false,
+      "cer": null,
+      "seconds": 0.8106820000102744
+    },
+    {
+      "id": "0007",
+      "page": 1,
+      "angle": 0.0,
+      "draftCharacters": 192,
+      "reviewed": false,
+      "cer": null,
+      "seconds": 0.43253299995558336
+    },
+    {
+      "id": "0016",
+      "page": 1,
+      "angle": 0.0,
+      "draftCharacters": 287,
+      "reviewed": false,
+      "cer": null,
+      "seconds": 0.9621451999992132
+    },
+    {
+      "id": "0020",
+      "page": 1,
+      "angle": 0.0,
+      "draftCharacters": 177,
+      "reviewed": false,
+      "cer": null,
+      "seconds": 0.5085007999441586
+    },
+    {
+      "id": "0047",
+      "page": 1,
+      "angle": 0.0,
+      "draftCharacters": 158,
+      "reviewed": false,
+      "cer": null,
+      "seconds": 0.6164558999589644
+    },
+    {
+      "id": "0050",
+      "page": 1,
+      "angle": 0.0,
+      "draftCharacters": 136,
+      "reviewed": false,
+      "cer": null,
+      "seconds": 0.658790500019677
+    },
+    {
+      "id": "0101",
+      "page": 1,
+      "angle": 0.0,
+      "draftCharacters": 375,
+      "reviewed": false,
+      "cer": null,
+      "seconds": 0.8696750000235625
+    },
+    {
+      "id": "0103",
+      "page": 1,
+      "angle": 0.0,
+      "draftCharacters": 309,
+      "reviewed": false,
+      "cer": null,
+      "seconds": 0.6113143999828026
+    },
+    {
+      "id": "0110",
+      "page": 1,
+      "angle": 0.0,
+      "draftCharacters": 349,
+      "reviewed": false,
+      "cer": null,
+      "seconds": 1.4487979999976233
+    },
+    {
+      "id": "0139",
+      "page": 1,
+      "angle": 0.5,
+      "draftCharacters": 0,
+      "reviewed": false,
+      "cer": null,
+      "seconds": 0.2231074000010267
+    }
+  ]
+}

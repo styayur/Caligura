@@ -1,5 +1,8 @@
 # Typography and CDB v3
 
+For explicit multi-line regions see the [Metamorphosis guide](Metamorphosis.md).
+The v3 measurements below describe conversions without explicit regions.
+
 ```sh
 node cli.mjs dist/example.pdf study.pdf --optical --template headings
 node cli.mjs evidence/0.6.0/performance/mixed-vertical.pdf columns.pdf --template mixed --optical

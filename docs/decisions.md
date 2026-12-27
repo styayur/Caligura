@@ -1,4 +1,6 @@
-# Metamorphosis development checkpoint
+# Metamorphosis design record
+
+[Trials and decisions](ocr-experiments.md) · [CDB v4](CDB4.md)
 
 Start from 85e3c85 (v0.7.0). Keep main, Latest and Pages on that release during development.
 The original measurements and fixtures live in evidence/0.7.0. Repeat in a separate

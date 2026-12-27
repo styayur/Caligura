@@ -1,0 +1,884 @@
+[
+  {
+    "id": "table0",
+    "group": "table",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "table1",
+    "group": "table",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "table2",
+    "group": "table",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "table3",
+    "group": "table",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "table4",
+    "group": "table",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "table5",
+    "group": "table",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "table6",
+    "group": "table",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "table7",
+    "group": "table",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "table8",
+    "group": "table",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "table9",
+    "group": "table",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "table10",
+    "group": "table",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "table11",
+    "group": "table",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "columns0",
+    "group": "columns",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "columns1",
+    "group": "columns",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "columns2",
+    "group": "columns",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "columns3",
+    "group": "columns",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "columns4",
+    "group": "columns",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "columns5",
+    "group": "columns",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "columns6",
+    "group": "columns",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "columns7",
+    "group": "columns",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "columns8",
+    "group": "columns",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "columns9",
+    "group": "columns",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "columns10",
+    "group": "columns",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "columns11",
+    "group": "columns",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "equations0",
+    "group": "equations",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "equations1",
+    "group": "equations",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "equations2",
+    "group": "equations",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "equations3",
+    "group": "equations",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "equations4",
+    "group": "equations",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "equations5",
+    "group": "equations",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "equations6",
+    "group": "equations",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "equations7",
+    "group": "equations",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "equations8",
+    "group": "equations",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "equations9",
+    "group": "equations",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "equations10",
+    "group": "equations",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "equations11",
+    "group": "equations",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "graphics0",
+    "group": "graphics",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "graphics1",
+    "group": "graphics",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "graphics2",
+    "group": "graphics",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": false
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "graphics3",
+    "group": "graphics",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": false
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "graphics4",
+    "group": "graphics",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "graphics5",
+    "group": "graphics",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "graphics6",
+    "group": "graphics",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": false
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "graphics7",
+    "group": "graphics",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": false
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "graphics8",
+    "group": "graphics",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "graphics9",
+    "group": "graphics",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "graphics10",
+    "group": "graphics",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": false
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "graphics11",
+    "group": "graphics",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": false
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "paper0",
+    "group": "research",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "bamboo0",
+    "group": "multilingual",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "paper90",
+    "group": "research",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": false
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "bamboo90",
+    "group": "multilingual",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": false
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "paper180",
+    "group": "research",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": false
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "bamboo180",
+    "group": "multilingual",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": false
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "paper270",
+    "group": "research",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": false
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "bamboo270",
+    "group": "multilingual",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "mixedtrue",
+    "group": "multilingual",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": false,
+      "nonWhitespace": false
+    },
+    "pypdf": {
+      "exact": false,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "mixedfalse",
+    "group": "multilingual",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "book2",
+    "group": "long",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "book5",
+    "group": "long",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "book12",
+    "group": "long",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "book32",
+    "group": "long",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  },
+  {
+    "id": "manual",
+    "group": "browser-print",
+    "sizes": true,
+    "firstRenderSize": true,
+    "pdfium": {
+      "exact": true,
+      "nonWhitespace": true
+    },
+    "pypdf": {
+      "exact": true,
+      "nonWhitespace": true
+    }
+  }
+]
