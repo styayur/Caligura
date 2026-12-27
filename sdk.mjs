@@ -30,7 +30,7 @@ async function perform({bytes,action='convert',format='pdf',options={}}) {
   check(!(template&&options.rules),'Choose a template or a rules file')
   check(!pack || options.fallback==='digital' || !(options.font||options.rules||template),
     'Using a second font with a pack requires digital fallback')
-  const config={mode,font,optical,policy,fallback:options.fallback}
+  const config={mode,font,engine:options.engine,optical,policy,fallback:options.fallback}
   if(template || options.rules){
     if(template)check(Object.hasOwn(templates,template),'Unknown template')
     config.rules=options.rules??templates[template]
@@ -53,7 +53,7 @@ async function perform({bytes,action='convert',format='pdf',options={}}) {
     job=fixed(bytes,format,{font,family,office})
   }else throw Error('Unknown operation')
   const output=job.pdf??new Uint8Array(job.bytes)
-  const settings=action==='convert'?{mode,optical,template, rules:config.rules,policy,
+  const settings=action==='convert'?{mode,engine:options.engine,optical,template, rules:config.rules,policy,
     fonts:config.fonts && Object.fromEntries(Object.entries(config.fonts).map(([k,v])=>[k,hash(v)])),
     packSha256:pack?hash(JSON.stringify(pack)):undefined}:undefined
   return {bytes:output,extension:job.extension??'pdf',report:{...job.report,version,apiVersion,action,format,

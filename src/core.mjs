@@ -1,4 +1,5 @@
 import m from 'mupdf'
+import {planObjects,applyObjects} from './objects.mjs'
 import {describePage,validateScene} from './scene.mjs'
 export {graphemes,validateScene} from './scene.mjs'
 import { bounds, check, openPDF, readFont } from './safety.mjs'
@@ -159,12 +160,40 @@ export function convert(bytes, options) {
   Object.assign(context,prepare(options,font,doc))
   const report = {version, pages:doc.countPages(), changed:0, kept:0, protected:0, missing:[], mode:options.mode??'strict', fidelity:[]}
   const overlays=[]
+  const engine=options.engine??'auto'
+  check(['auto','object','replay'].includes(engine),'Unknown PDF engine')
+  const root=doc.getTrailer().get('Root')
+  const tagged=!root.get('StructTreeRoot').isNull()
+  const layered=!root.get('OCProperties').isNull()
+  const canPlan=font&&options.font[0]!==79&&!options.pack&&!options.rules&&!options.fonts
+  report.engine='replay'
   if(options.pack)Object.assign(report,{pack:options.pack,crops:0,sources:[],fallback:context.fallback})
   const buffer = new m.Buffer()
   const writer = new m.DocumentWriter(buffer, 'pdf', 'compress')
   const warnings = []
   m.setLog(message=>{if (warnings.length<10) warnings.push(message)})
   try {
+    let plans
+    if(engine!=='replay'&&canPlan){
+      try{
+        plans=planObjects(doc,context,report,font)
+      }catch(error){
+        if(engine==='object'||layered)throw error
+        report.fallbackReason=error.message
+        report.changed=report.kept=report.protected=0
+        report.missing=[]
+        delete report.contextual
+        context.mappings.get(font).clear()
+        context.assigned.default=0
+      }
+    }
+    if(plans){
+      report.engine='object'
+      applyObjects(doc,plans,font,context.mappings.get(font),unicodeMap,report)
+    }else{
+    check(engine!=='object','Local rewrite requires a single static TrueType target')
+    check(!layered,'Optional layers require local rewriting')
+    if(tagged)report.tagWarning='Page replay cannot verify logical structure'
     for (let i=0; i<report.pages; i++) {
       const page = doc.loadPage(i)
       overlays.push([])
@@ -177,7 +206,6 @@ export function convert(bytes, options) {
     const revised = new m.PDFDocument(buffer), map = doc.newGraftMap()
     const cmaps=new Map()
     for(const [face,map] of context.mappings)if(map.size)cmaps.set(face.getName(),doc.addStream(unicodeMap(map),{}))
-    report.typography={assigned:context.assigned,ruleMatches:Object.fromEntries(context.counts),verticalScale:Object.fromEntries(context.scales)}
     for (let i=0; i<report.pages; i++) {
       const p = doc.loadPage(i), q = revised.loadPage(i)
       for (const key of ['Contents','Resources']) p.getObject().put(key, map.graftObject(q.getObject().get(key)))
@@ -191,6 +219,8 @@ export function convert(bytes, options) {
     map.destroy()
     revised.destroy()
     if (font && options.font[0] !== 0x4f && !context.hasCff) doc.subsetFonts()
+    }
+    report.typography={assigned:context.assigned,ruleMatches:Object.fromEntries(context.counts),verticalScale:Object.fromEntries(context.scales)}
     const saved = doc.saveToBuffer('garbage=1,compress')
     const pdf = saved.asUint8Array().slice()
     saved.destroy()
@@ -213,7 +243,7 @@ export function convert(bytes, options) {
       page.destroy()
     }
     before.destroy()
-    report.review=!!report.contextual||report.missing.length>0||report.fidelity.some(p=>p.overflow||p.collisions)
+    report.review=!!report.tagWarning||!!report.contextual||report.missing.length>0||report.fidelity.some(p=>p.overflow||p.collisions)
     after.destroy()
     check(!warnings.length,'PDF renderer warning: '+warnings[0])
     return {pdf:report.crops?placeCrops(pdf,overlays,report):pdf,report}
