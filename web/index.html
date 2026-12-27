@@ -16,7 +16,7 @@
   <input type="file" id="file" accept=".pdf" hidden multiple>
   <label>目标书体 <select id="face"><option value="ma">马善政楷书</option><option value="serif">Source Serif 4</option><option value="import">导入 TTF / OTF…</option></select></label>
   <input type="file" id="custom" accept=".ttf,.otf" hidden>
-  <label>模式 <select id="mode"><option value="strict">Strict · 原位</option></select></label>
+  <label>模式 <select id="mode"><option value="strict">Strict · 原位</option><option value="adaptive">Adaptive · 微调</option><option value="recompose">Recompose · 行内重排</option></select></label>
   <button id="save" disabled>导出 PDF ↓</button>
 </header>
 <main>
@@ -24,10 +24,11 @@
     <select id="queue" aria-label="文档"></select>
     <button id="prev" aria-label="上一页">‹</button><span id="pages"></span><button id="next" aria-label="下一页">›</button>
     <button id="less" aria-label="缩小">−</button><button id="zoom">100%</button><button id="more" aria-label="放大">＋</button>
+    <button id="diff" aria-pressed="false" disabled>差异</button>
   </nav>
   <section>
     <article><h2>原文</h2><div><img alt="原始页" id="before" hidden></div></article>
-    <article><h2>转换后</h2><div><img alt="转换页" id="after" hidden></div></article>
+    <article><h2 id="label">转换后</h2><div><img alt="转换页" id="after" hidden></div></article>
   </section>
   <footer><span role="status" id="status">准备示例…</span><button id="details" disabled>查看记录</button></footer>
 </main>
@@ -37,6 +38,7 @@
 <p>将 PDF 拖到这里即可在本机转换。可一次导入多份文档，切换文档后分别导出。输入文件不会上传。放大后可同步滚动。示例由程序生成。</p>
 <p>只使用有权嵌入的字体。请在导出前检查版式、缺字和阅读顺序。此版本处理原生数字 PDF，无法验证的内容会被拒绝。</p>
 <p><a href="example.pdf" download>下载原始示例</a> · <a href="https://github.com/styayur/Caligura/tree/v@VERSION@">项目源码 GPLv3+</a> · <a href="NOTICE.md">许可与来源</a> · <a href="https://github.com/ArtifexSoftware/mupdf/tree/da5f5eb890d7b3fb76903160b5f7f48ba1301492">MuPDF 源码 AGPLv3+</a></p>
+<p>严格模式逐字校验原点。微调模式在行内有限移动，行内重排则按目标字宽重新分配空间。差异图中红色越深，像素变化越大。墨迹框重叠提示可能的碰撞，请放大复核。</p>
 <pre id="report"></pre>
 </dialog></body></html>
 

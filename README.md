@@ -4,7 +4,7 @@ Same document. Another script.
 
 [中文](README.zh-CN.md) · [Workbench](https://styayur.github.io/Caligura/) · [Releases](https://github.com/styayur/Caligura/releases) · [Design record](docs/research.md)
 
-Local digital PDF conversion for horizontal, Unicode-mapped text. The initial positional mode adjusts glyph advance along the original writing axis. Pages remain vector PDF with real text. Check the result visually. This baseline does not certify strict reconstruction.
+Local digital PDF conversion for Unicode-mapped text. Strict checks glyph origins and graphic layers. Adaptive bounds local shifts. Recompose optimizes natural spacing within lines. Pages remain vector PDF with searchable text. Check the difference heatmap, warnings and [CDB scope](docs/CDB.md).
 
 ## Run
 
@@ -15,6 +15,8 @@ npm ci --ignore-scripts
 npm run build
 node cli.mjs dist/example.pdf converted.pdf
 node cli.mjs dist/example.pdf serif.pdf assets/SourceSerif4-Regular.otf
+node cli.mjs dist/example.pdf local.pdf --mode adaptive
+node scripts/cdb.mjs
 npm test
 ```
 

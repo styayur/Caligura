@@ -1,0 +1,18 @@
+✔ two-page bilingual text, font, origins and page size survive PDF round trip (738.124ms)
+✔ OTF retains missing characters, including exact spaces (87.011ms)
+✔ damaged, active and over-limit inputs fail closed (41.0081ms)
+✔ CLI creates a distinct file and refuses any overwrite (1448.1297ms)
+✔ columns, footnotes, formula, rules, image and annotations at 0 degrees (624.8455ms)
+✔ columns, footnotes, formula, rules, image and annotations at 90 degrees (515.9531ms)
+✔ columns, footnotes, formula, rules, image and annotations at 180 degrees (493.3329ms)
+✔ columns, footnotes, formula, rules, image and annotations at 270 degrees (497.4816ms)
+✔ three distinct layouts and a localized difference image (2014.9058ms)
+✔ overflow and overlapping ink boxes are reported separately (0.5406ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4496.0463

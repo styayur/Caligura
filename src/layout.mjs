@@ -1,13 +1,68 @@
-export function solve(font, original, matrix, gid, code, vertical, report) {
-  const id = font.encodeCharacter(code)
-  const width = original.advanceGlyph(gid)
-  const target = id && font.advanceGlyph(id)
-  if (vertical || !target || width <= 0 || code === 0xfffd || code < 32) {
-    report.kept++
-    if (!id && !report.missing.includes(code)) report.missing.push(code)
-    return [original, matrix, gid]
+import {check,bounds} from './safety.mjs'
+
+// Segment by baseline, transform and a discontinuity in advance (e.g. a new column).
+function sameRun(a,b){
+  const x=a.matrix,y=b.matrix
+  if(x[1] || x[2] || x[0]<=0 || a.vertical || b.vertical || a.original!==b.original) return false
+  const width=x[0]*a.width
+  return y[0]===x[0] && y[3]===x[3] && y[1]===x[1] && y[2]===x[2] &&
+    Math.abs(y[5]-x[5])<0.001 && y[4]>x[4] && Math.abs(y[4]-x[4]-width)<x[0]*0.18
+}
+
+function solveRun(run, font, report) {
+  const value=run.map(g=>String.fromCodePoint(g.code)).join('')
+  const protect=/[=∫∑√±≤≥≈×÷∂∞∇]|\p{Sm}/u.test(value) || /math|symbol|cmsy|cmmi|mono|courier|consolas/i.test(run[0].original.getName())
+  let natural=0, eligible=true
+  for(const item of run){
+    const {original,matrix,gid,code,vertical,width}=item
+    const id=font.encodeCharacter(code)
+    const target=id && font.advanceGlyph(id)
+    if (protect || vertical || !target || width<=0 || code<32){
+      eligible=false
+      if(protect)report.protected++
+      else if(!id && !report.missing.includes(code))report.missing.push(code)
+      report.kept++
+      Object.assign(item,{face:original,position:matrix,id:gid})
+      continue
+    }
+    report.changed++
+    natural+=target
+    const scale=width/target
+    const position=[matrix[0]*scale,matrix[1]*scale,...matrix.slice(2)]
+    Object.assign(item,{face:font,position,id,target})
   }
-  report.changed++
-  const scale = width / target
-  return [font, [matrix[0]*scale, matrix[1]*scale, ...matrix.slice(2)], id]
+  if (!eligible || report.mode==='strict' || run.length<2) return
+  const first=run[0].matrix,last=run.at(-1)
+  const extent=last.matrix[4]-first[4]+last.width*last.matrix[0]
+  const factor=extent/natural
+  // Recompose redistributes the entire line using proportional target advances.
+  // Adaptive bounds every displacement and blends with the original positions.
+  let x=first[4]
+  for (let i=0;i<run.length;i++) {
+    const item=run[i]
+    const shift=x-item.matrix[4]
+    const delta=report.mode==='adaptive'?Math.max(-first[0]*0.12,Math.min(first[0]*0.12,shift*0.4)):shift
+    item.position[4]+=delta
+    x+=factor*item.target
+  }
+  for (const [i,item] of run.entries()) {
+    const end=run[i+1]?.position[4]??first[4]+extent
+    check(end>item.position[4],'Text has no available advance')
+    item.position[0]=(end-item.position[4])/item.target
+  }
+}
+
+export function solve(text,font,report) {
+  const items=[]
+  text.walk({showGlyph(original,matrix,gid,code,vertical){
+    check(report.changed+report.kept+items.length<bounds.glyphs,'Glyph limit exceeded')
+    check(gid>=0 && code>=0 && code!==0xfffd,'Ambiguous Unicode mapping')
+    items.push({original,matrix,gid,code,vertical,width:original.advanceGlyph(gid)})
+  }})
+  for(let i=0,j;i<items.length;i=j){
+    j=i+1
+    while(j<items.length && sameRun(items[j-1],items[j]))j++
+    solveRun(items.slice(i,j),font,report)
+  }
+  return items
 }
