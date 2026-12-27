@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   codeql:
     name: CodeQL (${{ matrix.language }})
@@ -63,7 +66,7 @@ jobs:
           path: dist
   pages:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: test
+    needs: [test, codeql]
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
