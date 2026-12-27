@@ -57,6 +57,7 @@ function rewrite(page, writer, font, report, mapping) {
   callbacks.ignoreText = () => { throw new Error('Hidden text layer needs review') }
   callbacks.fillText = (text, ctm, ...paint) => {
     const result = new m.Text()
+    let prev
     text.walk({showGlyph(original, matrix, gid, code, vertical) {
       check(report.changed + report.kept < bounds.glyphs, 'Glyph limit exceeded')
       check(gid >= 0 && code >= 0 && code !== 0xfffd, 'Ambiguous Unicode mapping')
@@ -65,6 +66,13 @@ function rewrite(page, writer, font, report, mapping) {
         check(!mapping.has(id) || mapping.get(id)===code,'Ambiguous target character mapping')
         mapping.set(id,code)
       }
+      // PDFium may elide a space isolated in its own text operator.
+      // Keep a single space with the preceding run without accumulating TJ rounding.
+      if (code===32 && face===font && prev && prev[5]===position[5] &&
+          !prev[1] && !prev[2] && prev[3]===position[3]) {
+        position.splice(0,4,...prev.slice(0,4))
+      }
+      prev = code!==32 && face===font ? position : null
       result.showGlyph(face,position,id,code,vertical)
     }})
     dest.fillText(result, ctm, ...paint)
@@ -166,4 +174,5 @@ export function preview(bytes, index = 0, scale = 1.75) {
   doc.destroy()
   return png
 }
+
 

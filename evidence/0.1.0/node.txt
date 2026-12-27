@@ -1,7 +1,7 @@
-✔ two-page bilingual text, font, origins and page size survive PDF round trip (568.8582ms)
-✔ OTF retains missing characters, including exact spaces (36.7021ms)
-✔ damaged, active and over-limit inputs fail closed (45.9988ms)
-✔ CLI creates a distinct file and refuses any overwrite (1331.7419ms)
+✔ two-page bilingual text, font, origins and page size survive PDF round trip (683.843ms)
+✔ OTF retains missing characters, including exact spaces (43.7004ms)
+✔ damaged, active and over-limit inputs fail closed (52.5729ms)
+✔ CLI creates a distinct file and refuses any overwrite (1495.4239ms)
 ℹ tests 4
 ℹ suites 0
 ℹ pass 4
@@ -9,4 +9,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2119.1184
+ℹ duration_ms 2417.1648
