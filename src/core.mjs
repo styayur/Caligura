@@ -1,4 +1,5 @@
 import m from 'mupdf'
+import {confirmParagraphs} from './paragraph.mjs'
 import {planObjects,applyObjects} from './objects.mjs'
 import {describePage,validateScene} from './scene.mjs'
 export {graphemes,validateScene} from './scene.mjs'
@@ -173,12 +174,19 @@ export function convert(bytes, options) {
   const warnings = []
   m.setLog(message=>{if (warnings.length<10) warnings.push(message)})
   try {
+    if(options.reflow){
+      check(report.mode==='recompose'&&canPlan&&engine!=='replay'&&!tagged&&!layered,
+        'Recompose paragraphs require a single TTF and untagged local content')
+      check(Array.isArray(options.reflow)&&options.reflow.length>0&&options.reflow.length<=64&&
+        options.reflow.every(r=>Number.isInteger(r.page)&&r.page>=1&&r.page<=report.pages),'Invalid reflow selection')
+      report.paragraphs=[]
+    }
     let plans
     if(engine!=='replay'&&canPlan){
       try{
-        plans=planObjects(doc,context,report,font)
+        plans=planObjects(doc,context,report,font,options.reflow,scan)
       }catch(error){
-        if(engine==='object'||layered)throw error
+        if(engine==='object'||layered||options.reflow)throw error
         report.fallbackReason=error.message
         report.changed=report.kept=report.protected=0
         report.missing=[]
@@ -230,12 +238,15 @@ export function convert(bytes, options) {
     for (let i=0; i<report.pages; i++) {
       const page = after.loadPage(i), source=before.loadPage(i)
       const left=scan(source), right=scan(page)
-      const offsets=compare(left,right,report.mode)
+      const regions=report.paragraphs?.filter(p=>p.page===i+1)
+      const value=regions?.length?confirmParagraphs(left,right,regions):left.value
+      const offsets=compare({...left,value},right,report.mode)
       const a=graphics(source), b=graphics(page)
       let differences=0
       for(let j=0;j<a.length;j++) if(a[j]!==b[j]) differences++
       check(!differences && a.length===b.length,'Non-text graphics changed on page '+(i+1))
       const risk=risks(right.glyphs,right.box)
+      if(regions?.length)check(!risk.overflow&&risk.collisions<=risks(left.glyphs,left.box).collisions,'Paragraph introduced ink collisions')
       report.fidelity.push({page:i+1,...offsets,...risk,original:risks(left.glyphs,left.box),
         nonTextSamples:a.length,nonTextChanged:differences,images:right.images.length,tables:right.tables.length,
         formulas:right.formulas.length,links:right.links.length,annotations:right.annotations.length})

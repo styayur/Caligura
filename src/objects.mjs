@@ -1,4 +1,5 @@
 import m from 'mupdf'
+import {reflow} from './paragraph.mjs'
 import {check,bounds} from './safety.mjs'
 import {solve} from './layout.mjs'
 import {textObjects} from './operators.mjs'
@@ -47,7 +48,7 @@ function collect(page,context,report,font){
   return items
 }
 
-export function planObjects(doc,context,report,font){
+export function planObjects(doc,context,report,font,regions,scan){
   const plans=[]
   let total=0
   for(let i=0;i<report.pages;i++){
@@ -65,6 +66,18 @@ export function planObjects(doc,context,report,font){
       }finally{buf.destroy()}
       const objects=textObjects(bytes,res)
       const items=collect(page,context,report,font)
+      const selected=regions?.filter(r=>r.page===i+1)
+      if(selected?.length)reflow(page,items,selected,report,scan)
+      if(regions){
+        // Explicit composition changes only the selected text objects.
+        for(const g of items)if(g.target&&!g.inRegion){
+          g.face=g.original
+          report.changed--
+          report.kept++
+          context.assigned.default--
+        }
+        report.missing=[]
+      }
       let offset=0,index=0
       while(!res.get('Font','Caligura'+index).isNull())index++
       const name='Caligura'+index,edits=[]

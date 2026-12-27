@@ -16,7 +16,7 @@ caligura redraw SCAN REVIEW.json NEW.pdf [FONT]
 caligura serve [PORT]
 caligura-mcp WORKSPACE
 PDF options: --mode strict|adaptive|recompose --template mixed|headings --optical
-Single PDF: --rules RULES.json --pack PACK.json --rights-confirmed
+Single PDF: --engine auto|object|replay --reflow REGIONS.json --rules RULES.json --pack PACK.json --rights-confirmed
 Output: --report NEW.json (all operations also print JSON)`
 
 function read(path,mb){
@@ -61,6 +61,9 @@ async function execute(args){
     return batch(args[0],args[1],options)
   }
   if(action==='convert'){
+    options.engine=take(args,'--engine')
+    const regions=take(args,'--reflow')
+    if(regions)options.reflow=JSON.parse(read(regions,1))
     const pack=take(args,'--pack'),rules=take(args,'--rules')
     if(pack){
       options.confirmed=take(args,'--rights-confirmed',true)
