@@ -1,9 +1,11 @@
 import m from 'mupdf'
 import { bounds, check, openPDF, readFont } from './safety.mjs'
 import { solve } from './layout.mjs'
+import {structure,risks} from './fidelity.mjs'
+import {graphics,compare} from './graphics.mjs'
+export {heatmap} from './graphics.mjs'
 
-export const version = '0.1.0'
-const identity = m.Matrix.identity
+export const version = '0.2.0'
 const forwarded = ['fillPath','strokePath','clipPath','clipStrokePath','fillImage','fillImageMask','clipImageMask','popClip']
 const unsupported = ['beginMask','beginTile','beginLayer','fillShade','clipText','clipStrokeText','strokeText']
 
@@ -25,7 +27,7 @@ function scan(page) {
   })
   const value = lines.map(line=>line.chars.map(char=>char.value).join('')).join('\n')
   text.destroy()
-  return {box:boxOf(page), lines, images, value}
+  return {box:boxOf(page), lines, images, value, ...structure(page,lines,images)}
 }
 
 export function inspect(bytes) {
@@ -58,10 +60,7 @@ function rewrite(page, writer, font, report, mapping) {
   callbacks.fillText = (text, ctm, ...paint) => {
     const result = new m.Text()
     let prev
-    text.walk({showGlyph(original, matrix, gid, code, vertical) {
-      check(report.changed + report.kept < bounds.glyphs, 'Glyph limit exceeded')
-      check(gid >= 0 && code >= 0 && code !== 0xfffd, 'Ambiguous Unicode mapping')
-      const [face,position,id] = solve(font, original, matrix, gid, code, vertical, report)
+    for(const {face,position,id,code,vertical} of solve(text,font,report)) {
       if (face === font) {
         check(!mapping.has(id) || mapping.get(id)===code,'Ambiguous target character mapping')
         mapping.set(id,code)
@@ -74,7 +73,7 @@ function rewrite(page, writer, font, report, mapping) {
       }
       prev = code!==32 && face===font ? position : null
       result.showGlyph(face,position,id,code,vertical)
-    }})
+    }
     dest.fillText(result, ctm, ...paint)
     result.destroy()
   }
@@ -108,19 +107,17 @@ function unicodeMap(mapping) {
 }
 
 export function convert(bytes, options) {
-  check(!options.mode || options.mode === 'strict', 'Unsupported conversion mode')
+  check(['strict','adaptive','recompose'].includes(options.mode??'strict'), 'Unsupported conversion mode')
   const font = readFont(options.font)
   const doc = openPDF(bytes)
-  const report = {version, pages:doc.countPages(), changed:0, kept:0, missing:[], mode:'strict'}
+  const report = {version, pages:doc.countPages(), changed:0, kept:0, protected:0, missing:[], mode:options.mode??'strict', fidelity:[]}
   const buffer = new m.Buffer()
   const writer = new m.DocumentWriter(buffer, 'pdf', 'compress')
-  const expected = []
   const mapping = new Map(), warnings = []
   m.setLog(message=>{if (warnings.length<10) warnings.push(message)})
   try {
     for (let i=0; i<report.pages; i++) {
       const page = doc.loadPage(i)
-      expected.push(scan(page).value)
       rewrite(page,writer,font,report,mapping)
       page.destroy()
     }
@@ -144,12 +141,25 @@ export function convert(bytes, options) {
     const pdf = saved.asUint8Array().slice()
     saved.destroy()
     const after = openPDF(pdf)
+    const before = openPDF(bytes)
     check(after.countPages() === report.pages, 'Page count changed')
     for (let i=0; i<report.pages; i++) {
-      const page = after.loadPage(i)
-      check(scan(page).value === expected[i], 'Extracted text changed on page ' + (i+1))
+      const page = after.loadPage(i), source=before.loadPage(i)
+      const left=scan(source), right=scan(page)
+      const offsets=compare(left,right,report.mode)
+      const a=graphics(source), b=graphics(page)
+      let differences=0
+      for(let j=0;j<a.length;j++) if(a[j]!==b[j]) differences++
+      check(!differences && a.length===b.length,'Non-text graphics changed on page '+(i+1))
+      const risk=risks(right.glyphs,right.box)
+      report.fidelity.push({page:i+1,...offsets,...risk,original:risks(left.glyphs,left.box),
+        nonTextSamples:a.length,nonTextChanged:differences,images:right.images.length,tables:right.tables.length,
+        formulas:right.formulas.length,links:right.links.length,annotations:right.annotations.length})
+      source.destroy()
       page.destroy()
     }
+    before.destroy()
+    report.review=report.missing.length>0||report.fidelity.some(p=>p.overflow||p.collisions)
     after.destroy()
     check(!warnings.length,'PDF renderer warning: '+warnings[0])
     return {pdf,report}

@@ -4,7 +4,7 @@ Same document. Another script.
 
 [English](README.md) · [打开工作台](https://styayur.github.io/Caligura/) · [发行记录](https://github.com/styayur/Caligura/releases)
 
-在设备上转换带有 Unicode 文本的数字 PDF。初版沿原书写方向调整字宽，重绘文字和矢量内容，导出前检查提取文本和页数。原位模式尚未通过完整的严格保版验收。
+在设备上转换带有 Unicode 文本的数字 PDF。Strict 检查字形原点、文本和图形层，Adaptive 允许有限位移，Recompose 在原行内按目标字宽重新分配空间。可放大查看差异热力图。请复核提示的碰撞和越界候选。详见 [CDB 验收范围](docs/CDB.md)。
 
 ## 操作
 
@@ -17,6 +17,8 @@ npm ci --ignore-scripts
 npm run build
 node cli.mjs dist/example.pdf converted.pdf
 node cli.mjs dist/example.pdf serif.pdf assets/SourceSerif4-Regular.otf
+node cli.mjs dist/example.pdf local.pdf --mode adaptive
+node scripts/cdb.mjs
 npm test
 python -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```

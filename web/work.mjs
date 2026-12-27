@@ -23,7 +23,9 @@ function cancel() {
     URL.revokeObjectURL(img.src)
     img.hidden=true
   }
-  for(const id of ['save','details','prev','next']) el(id).disabled=true
+  for(const id of ['save','details','prev','next','diff']) el(id).disabled=true
+  el('diff').setAttribute('aria-pressed','false')
+  el('label').textContent='转换后'
   el('report').textContent=''
   el('pages').textContent='–'
 }
@@ -46,7 +48,7 @@ async function run(page=0,existing=null) {
       clearTimeout(timer)
       if(data.error) return message('未导出 · '+data.error)
       const {pdf,report,before,after}=data
-      result={pdf,report}
+      result={pdf,report,after,diff:data.diff}
       index=page
       for(const [id,png] of Object.entries({before,after})) {
         el(id).src=url(png,'image/png')
@@ -55,9 +57,11 @@ async function run(page=0,existing=null) {
       el('pages').textContent=(index+1)+' / '+report.pages
       el('prev').disabled=!index
       el('next').disabled=index+1>=report.pages
-      el('save').disabled=el('details').disabled=false
+      el('save').disabled=el('details').disabled=el('diff').disabled=false
       el('report').textContent=JSON.stringify(report,null,2)
-      message('已转换 '+report.changed+' 个字符 · 保留 '+report.kept+' · 缺字 '+report.missing.length)
+      const flags=report.fidelity.reduce((n,p)=>n+p.overflow+p.collisions,0)
+      message('转换 '+report.changed+' · 保留 '+report.kept+' · 缺字 '+report.missing.length+
+        (flags?' · 请复核 '+flags+' 处重叠或越界':''))
     }
     worker.postMessage({bytes,font,mode:el('mode').value,index:page,existing},[bytes.buffer,font.buffer])
   } catch(error){if(token===generation) message(error.message)}
@@ -99,8 +103,15 @@ el('face').onchange=e=>{
 }
 el('custom').oncancel=()=>run()
 el('queue').onchange=el('mode').onchange=()=>run()
-el('prev').onclick=()=>run(index-1,result)
-el('next').onclick=()=>run(index+1,result)
+el('prev').onclick=()=>run(index-1,{pdf:result.pdf,report:result.report})
+el('next').onclick=()=>run(index+1,{pdf:result.pdf,report:result.report})
+el('diff').onclick=()=>{
+  const show=el('diff').getAttribute('aria-pressed')!=='true'
+  el('diff').setAttribute('aria-pressed',String(show))
+  el('label').textContent=show?'差异热力图':'转换后'
+  URL.revokeObjectURL(el('after').src)
+  el('after').src=url(show?result.diff:result.after,'image/png')
+}
 el('more').onclick=()=>setZoom(zoom+25)
 el('less').onclick=()=>setZoom(zoom-25)
 el('zoom').onclick=()=>setZoom(100)

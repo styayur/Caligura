@@ -48,6 +48,7 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: npm test
+      - run: node scripts/cdb.mjs
       - run: npm run build
       - if: runner.os == 'Linux'
         run: npx playwright install --with-deps chromium
