@@ -184,7 +184,7 @@ export function convert(bytes, options) {
     let plans
     if(engine!=='replay'&&canPlan){
       try{
-        plans=planObjects(doc,context,report,font,options.reflow,scan)
+        plans=planObjects(doc,context,report,font,options.reflow,scan,options.onProgress)
       }catch(error){
         if(engine==='object'||layered||options.reflow)throw error
         report.fallbackReason=error.message
@@ -207,6 +207,7 @@ export function convert(bytes, options) {
       overlays.push([])
       context.page=i+1
       rewrite(page,writer,font,report,context,overlays[i])
+      options.onProgress?.({phase:'convert',page:i+1,total:report.pages})
       page.destroy()
     }
     writer.close()
@@ -252,6 +253,7 @@ export function convert(bytes, options) {
         formulas:right.formulas.length,links:right.links.length,annotations:right.annotations.length})
       source.destroy()
       page.destroy()
+      options.onProgress?.({phase:'verify',page:i+1,total:report.pages})
     }
     before.destroy()
     report.review=!!report.tagWarning||!!report.contextual||report.missing.length>0||report.fidelity.some(p=>p.overflow||p.collisions)

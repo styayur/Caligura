@@ -48,7 +48,7 @@ function collect(page,context,report,font){
   return items
 }
 
-export function planObjects(doc,context,report,font,regions,scan){
+export function planObjects(doc,context,report,font,regions,scan,onProgress){
   const plans=[]
   let total=0
   for(let i=0;i<report.pages;i++){
@@ -109,6 +109,7 @@ export function planObjects(doc,context,report,font,regions,scan){
       }
       check(offset===items.length,'Unmapped PDF text')
       plans.push({edits,bytes,name})
+      onProgress?.({phase:'convert',page:i+1,total:report.pages})
     }finally{page.destroy()}
   }
   return plans
