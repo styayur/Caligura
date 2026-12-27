@@ -1,0 +1,28 @@
+# Caligura
+
+Same document. Another script.
+
+[English](README.md) · [打开工作台](https://styayur.github.io/Caligura/) · [发行记录](https://github.com/styayur/Caligura/releases)
+
+在设备上转换带有 Unicode 文本的数字 PDF。初版沿原书写方向调整字宽，重绘文字和矢量内容，导出前检查提取文本和页数。原位模式尚未通过完整的严格保版验收。
+
+## 操作
+
+工作台会实际转换中英示例《竹林小记》。可拖入多份 PDF，选择文档和书体，或导入有嵌入授权的静态 TTF、OTF。两侧同步缩放和滚动，逐份导出。查看记录可检查保留数与缺字码位（十进制）。请复核标点、图表、公式和阅读顺序。
+
+本地需要 Node.js 22.14 或更新版本。运行以下命令后，可用浏览器打开 http://127.0.0.1:8080/ 。
+
+```sh
+npm ci --ignore-scripts
+npm run build
+node cli.mjs dist/example.pdf converted.pdf
+node cli.mjs dist/example.pdf serif.pdf assets/SourceSerif4-Regular.otf
+npm test
+python -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+## 边界
+
+初版主要支持横排。遇到字形缺失会尝试保留原字，遇到语义冲突、渲染警告或无法可靠处理的图形会拒绝导出。部分 CID 与 CFF 字体不兼容。不要用此版本处理签名文档、表单、扫描件或需要保留完整无障碍标签的文件。文档和输出各限 48 MiB，字体 24 MiB，每份至多 500 页、30 万个字形，单图 1600 万像素。工作台与命令行每次转换限时 90 秒。
+
+项目代码采用 GPL-3.0-or-later。组合应用包含 AGPLv3+ 的 MuPDF 和两款 OFL 数字字体。[许可与源码](NOTICE.md) · [设计调研](docs/research.md) · [变更记录](CHANGELOG.md)

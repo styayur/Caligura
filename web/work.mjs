@@ -1,0 +1,115 @@
+const el = id => document.getElementById(id)
+let files = [], custom, active, timer, result, index=0, zoom=100, generation=0
+const panes = [...document.querySelectorAll('article div')]
+const defaultFont = fetch('assets/MaShanZheng-Regular.ttf').then(response => response.arrayBuffer())
+const message = text => el('status').textContent = text
+const url = (bytes,type) => URL.createObjectURL(new Blob([bytes],{type}))
+
+function setZoom(value) {
+  zoom=Math.min(350,Math.max(50,value))
+  el('zoom').textContent=zoom+'%'
+  for(const img of document.images) img.style.width=zoom+'%'
+}
+for(const [i,pane] of panes.entries()) pane.onscroll=()=>{
+  const other=panes[1-i]
+  other.scrollTop=pane.scrollTop
+  other.scrollLeft=pane.scrollLeft
+}
+function cancel() {
+  generation++
+  active?.terminate()
+  clearTimeout(timer)
+  for(const img of document.images) {
+    URL.revokeObjectURL(img.src)
+    img.hidden=true
+  }
+  for(const id of ['save','details','prev','next']) el(id).disabled=true
+  el('report').textContent=''
+  el('pages').textContent='–'
+}
+async function run(page=0,existing=null) {
+  cancel()
+  result=null
+  const token=generation, file=files[el('queue').selectedIndex]
+  message('正在本机处理…')
+  try {
+    if (!file || file.size>48*1024**2) throw Error('文件大小上限 48 MiB')
+    const bytes=new Uint8Array(await file.arrayBuffer())
+    const font=new Uint8Array(el('face').value==='custom'?await custom.arrayBuffer():el('face').value==='serif'?await (await fetch('assets/SourceSerif4-Regular.otf')).arrayBuffer():await defaultFont).slice()
+    if(token!==generation) return
+    const worker=active=new Worker('./worker.mjs',{type:'module'})
+    timer=setTimeout(()=>{cancel();message('任务已超时')},90000)
+    worker.onerror=()=>{cancel();message('无法启动转换，请检查本地资源')}
+    worker.onmessage=({data})=>{
+      if(token!==generation) return
+      worker.terminate()
+      clearTimeout(timer)
+      if(data.error) return message('未导出 · '+data.error)
+      const {pdf,report,before,after}=data
+      result={pdf,report}
+      index=page
+      for(const [id,png] of Object.entries({before,after})) {
+        el(id).src=url(png,'image/png')
+        el(id).hidden=false
+      }
+      el('pages').textContent=(index+1)+' / '+report.pages
+      el('prev').disabled=!index
+      el('next').disabled=index+1>=report.pages
+      el('save').disabled=el('details').disabled=false
+      el('report').textContent=JSON.stringify(report,null,2)
+      message('已转换 '+report.changed+' 个字符 · 保留 '+report.kept+' · 缺字 '+report.missing.length)
+    }
+    worker.postMessage({bytes,font,mode:el('mode').value,index:page,existing},[bytes.buffer,font.buffer])
+  } catch(error){if(token===generation) message(error.message)}
+}
+function load(list) {
+  if(!list.length) return
+  files=[...list]
+  el('queue').replaceChildren(...files.map((file,i)=>new Option(file.name,i)))
+  run()
+}
+el('save').onclick=()=>{
+  if(!result)return
+  const link=document.createElement('a')
+  link.href=url(result.pdf,'application/pdf')
+  link.download=files[el('queue').selectedIndex].name.replace(/\.pdf$/i,'')+'.caligura.pdf'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+}
+el('info').onclick=el('details').onclick=()=>el('panel').showModal()
+el('file').onchange=e=>{load(e.target.files);e.target.value=''}
+el('open').onclick=()=>el('file').click()
+el('custom').onchange=e=>{
+  const file=e.target.files[0]
+  e.target.value=''
+  if(!file)return
+  if(file.size>24*1024**2)return message('字体大小上限 24 MiB')
+  custom=file
+  el('face').querySelector('[value=custom]')?.remove()
+  el('face').add(new Option(file.name,'custom',true,true),1)
+  run()
+}
+el('face').onchange=e=>{
+  if(e.target.value==='import'){
+    e.target.value=custom?'custom':'ma'
+    cancel()
+    el('custom').click()
+    message('请选择字体文件')
+  }else run()
+}
+el('custom').oncancel=()=>run()
+el('queue').onchange=el('mode').onchange=()=>run()
+el('prev').onclick=()=>run(index-1,result)
+el('next').onclick=()=>run(index+1,result)
+el('more').onclick=()=>setZoom(zoom+25)
+el('less').onclick=()=>setZoom(zoom-25)
+el('zoom').onclick=()=>setZoom(100)
+window.ondragover=e=>{e.preventDefault();document.body.classList.add('drag')}
+window.ondragleave=()=>document.body.classList.remove('drag')
+window.ondrop=e=>{e.preventDefault();document.body.classList.remove('drag');load(e.dataTransfer.files)}
+try {
+  const response=await fetch('example.pdf')
+  if(!files.length)load([new File([await response.blob()],'示例 · 竹林小记.pdf')])
+} catch {message('示例不可用，请导入文档')}
+
+

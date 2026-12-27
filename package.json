@@ -1,0 +1,13 @@
+{
+  "name": "caligura",
+  "version": "0.1.0",
+  "description": "Same document. Another script.",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "engines": {"node": ">=22.14"},
+  "bin": {"caligura": "./cli.mjs"},
+  "exports": "./src/core.mjs",
+  "scripts": {"test": "node --test tests/*.test.mjs", "build": "node scripts/build.mjs", "e2e":"node tests/browser.mjs"},
+  "dependencies": {"mupdf": "1.28.6"},
+  "devDependencies": {"playwright": "1.61.1"}
+}

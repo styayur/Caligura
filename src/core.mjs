@@ -1,0 +1,169 @@
+import m from 'mupdf'
+import { bounds, check, openPDF, readFont } from './safety.mjs'
+import { solve } from './layout.mjs'
+
+export const version = '0.1.0'
+const identity = m.Matrix.identity
+const forwarded = ['fillPath','strokePath','clipPath','clipStrokePath','fillImage','fillImageMask','clipImageMask','popClip']
+const unsupported = ['beginMask','beginTile','beginLayer','fillShade','clipText','clipStrokeText','strokeText']
+
+function boxOf(page) {
+  const b = page.getBounds()
+  check(b.every(Number.isFinite) && b[2] > 0 && b[3] > 0 && Math.max(...b) <= 14400, 'Invalid page size')
+  return b
+}
+
+function scan(page) {
+  const text = page.toStructuredText('preserve-whitespace,preserve-ligatures,preserve-images')
+  const lines = [], images = []
+  text.walk({
+    beginLine(box, vertical, direction) { lines.push({box,vertical,direction,chars:[]}) },
+    onChar(value, origin, face, size, quad, color) {
+      lines.at(-1).chars.push({value, origin, font:face.getName(), size, quad, color})
+    },
+    onImageBlock(box, transform) { images.push({box,transform}) }
+  })
+  const value = lines.map(line=>line.chars.map(char=>char.value).join('')).join('\n')
+  text.destroy()
+  return {box:boxOf(page), lines, images, value}
+}
+
+export function inspect(bytes) {
+  const doc = openPDF(bytes), pages = []
+  let count = 0
+  try {
+    for (let i=0; i<doc.countPages(); i++) {
+      const page = doc.loadPage(i)
+      const ir = scan(page)
+      count += ir.value.length
+      check(count < bounds.glyphs, 'Text budget exceeded')
+      pages.push(ir)
+      page.destroy()
+    }
+    return {schema:1, pages}
+  } finally { doc.destroy() }
+}
+
+// Render only page contents. Links, annotations and page dictionaries stay in the source document.
+function rewrite(page, writer, font, report, mapping) {
+  const box = boxOf(page)
+  const dest = writer.beginPage(box)
+  const callbacks = {}
+  for (const key of forwarded) callbacks[key] = (...args) => dest[key](...args)
+  for (const key of unsupported) callbacks[key] = () => { throw new Error('Unsupported drawing operation: ' + key) }
+  callbacks.beginGroup = (area,space,isolated,knockout,blend,alpha) => {
+    check(blend === 'Normal' && alpha === 1 && !knockout, 'Unsupported transparency')
+  }
+  callbacks.ignoreText = () => { throw new Error('Hidden text layer needs review') }
+  callbacks.fillText = (text, ctm, ...paint) => {
+    const result = new m.Text()
+    text.walk({showGlyph(original, matrix, gid, code, vertical) {
+      check(report.changed + report.kept < bounds.glyphs, 'Glyph limit exceeded')
+      check(gid >= 0 && code >= 0 && code !== 0xfffd, 'Ambiguous Unicode mapping')
+      const [face,position,id] = solve(font, original, matrix, gid, code, vertical, report)
+      if (face === font) {
+        check(!mapping.has(id) || mapping.get(id)===code,'Ambiguous target character mapping')
+        mapping.set(id,code)
+      }
+      result.showGlyph(face,position,id,code,vertical)
+    }})
+    dest.fillText(result, ctm, ...paint)
+    result.destroy()
+  }
+  const device = new m.Device(callbacks)
+  try {
+    // Cancel page rotation/crop, then cancel the PDF writer's downward Y axis.
+    const map = m.Matrix.concat(m.Matrix.invert(page.getTransform()), [1,0,0,-1,0,box[3]])
+    page.runPageContents(device, map)
+    device.close()
+    writer.endPage()
+  } finally { device.destroy(); dest.destroy() }
+}
+
+// Several Unicode values can point at the same glyph (e.g. space and NBSP).
+// Map each used glyph to the actual input character, never a reverse-cmap guess.
+function unicodeMap(mapping) {
+  const hex = value => value.toString(16).padStart(4,'0')
+  const entries = Array.from(mapping,([id,cp])=>{
+    const units = String.fromCodePoint(cp).split('').map(c=>hex(c.charCodeAt(0))).join('')
+    return '<'+hex(id)+'> <'+units+'>'
+  })
+  const parts = ['/CIDInit /ProcSet findresource begin 12 dict begin begincmap',
+    '/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def',
+    '/CMapName /Caligura-UCS def /CMapType 2 def',
+    '1 begincodespacerange <0000> <ffff> endcodespacerange']
+  for(let i=0;i<entries.length;i+=100){
+    const block=entries.slice(i,i+100)
+    parts.push(block.length+' beginbfchar',...block,'endbfchar')
+  }
+  return parts.concat('endcmap CMapName currentdict /CMap defineresource pop end end').join('\n')
+}
+
+export function convert(bytes, options) {
+  check(!options.mode || options.mode === 'strict', 'Unsupported conversion mode')
+  const font = readFont(options.font)
+  const doc = openPDF(bytes)
+  const report = {version, pages:doc.countPages(), changed:0, kept:0, missing:[], mode:'strict'}
+  const buffer = new m.Buffer()
+  const writer = new m.DocumentWriter(buffer, 'pdf', 'compress')
+  const expected = []
+  const mapping = new Map(), warnings = []
+  m.setLog(message=>{if (warnings.length<10) warnings.push(message)})
+  try {
+    for (let i=0; i<report.pages; i++) {
+      const page = doc.loadPage(i)
+      expected.push(scan(page).value)
+      rewrite(page,writer,font,report,mapping)
+      page.destroy()
+    }
+    writer.close()
+    check(report.changed, 'No eligible text in this document')
+    const revised = new m.PDFDocument(buffer), map = doc.newGraftMap()
+    const cmap = doc.addStream(unicodeMap(mapping),{})
+    for (let i=0; i<report.pages; i++) {
+      const p = doc.loadPage(i), q = revised.loadPage(i)
+      for (const key of ['Contents','Resources']) p.getObject().put(key, map.graftObject(q.getObject().get(key)))
+      p.getObject().get('Resources','Font').forEach(f=>{
+        if(f.get('BaseFont').asName()==='Caligura')f.put('ToUnicode',cmap)
+      })
+      p.destroy()
+      q.destroy()
+    }
+    map.destroy()
+    revised.destroy()
+    if (options.font[0] !== 0x4f) doc.subsetFonts()
+    const saved = doc.saveToBuffer('garbage=4,compress')
+    const pdf = saved.asUint8Array().slice()
+    saved.destroy()
+    const after = openPDF(pdf)
+    check(after.countPages() === report.pages, 'Page count changed')
+    for (let i=0; i<report.pages; i++) {
+      const page = after.loadPage(i)
+      check(scan(page).value === expected[i], 'Extracted text changed on page ' + (i+1))
+      page.destroy()
+    }
+    after.destroy()
+    check(!warnings.length,'PDF renderer warning: '+warnings[0])
+    return {pdf,report}
+  } finally {
+    m.setLog(null)
+    writer.destroy()
+    buffer.destroy()
+    doc.destroy()
+    font.destroy()
+  }
+}
+
+export function preview(bytes, index = 0, scale = 1.75) {
+  const doc = openPDF(bytes)
+  const page = doc.loadPage(index)
+  const [, ,w,h] = boxOf(page)
+  const ratio = Math.min(scale, 2400/Math.max(w,h))
+  const image = page.toPixmap(m.Matrix.scale(ratio,ratio),m.ColorSpace.DeviceRGB,false,true)
+  const png = image.asPNG().slice()
+  image.destroy()
+  page.destroy()
+  doc.destroy()
+  return png
+}
+
