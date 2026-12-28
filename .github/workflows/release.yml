@@ -52,7 +52,7 @@ jobs:
         run: |
           python3 scripts/package.py
           cd out && sha256sum -c SHA256SUMS
-      - uses: styayur/portfolio-governance/actions/distribution-inventory@c9e9f69d5788d28ff6d07eeb538ad55d70adb04f
+      - uses: styayur/portfolio-governance/actions/distribution-inventory@78607e42d125af76dce2f88b5925d9794cb28e0a
         with:
           packages: |
             out/caligura-*-source.zip
@@ -68,6 +68,13 @@ jobs:
           sha256sum *.cdx.json build.json >> SHA256SUMS
           sha256sum -c SHA256SUMS
           test "$(find . -type f | wc -l)" -eq 8
+      - uses: styayur/portfolio-governance/actions/build-receipt@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          directory: out
+          inputs: |
+            package-lock.json
+            NOTICE.md
+            LICENSE
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         id: upload
         with:
@@ -134,6 +141,14 @@ jobs:
                 'any(.[].verificationResult.statement; .predicate.runDetails.metadata.invocationId == $run and
                   any(.subject[]; .name == $file and .digest.sha256 == $digest))'
           done
+      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          phase: preflight
+          directory: out
+          checksums: SHA256SUMS
+          workflow: release.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
