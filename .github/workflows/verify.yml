@@ -60,6 +60,11 @@ jobs:
         run: npx playwright install --with-deps chromium
       - if: runner.os == 'Linux'
         run: npm run e2e
+      - name: Link the staged site to this source revision
+        if: runner.os == 'Linux' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: styayur/portfolio-governance/actions/pages@7ee9c3edb9829c1c8d81e135580f819583f7d179
+        with:
+          directory: dist
       - if: runner.os == 'Linux' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
