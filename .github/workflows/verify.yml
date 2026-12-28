@@ -55,6 +55,7 @@ jobs:
       - run: node scripts/cdb.mjs
       - run: node scripts/cdb-lesson.mjs
       - run: node scripts/cdb-performance.mjs
+      - run: node scripts/verify-scan-history.mjs
       - run: node scripts/cdb-scans.mjs
       - if: runner.os == 'Linux'
         run: npx playwright install --with-deps chromium
