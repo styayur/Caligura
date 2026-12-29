@@ -1,6 +1,6 @@
 import {chromium} from 'playwright'
 import {createServer} from 'node:http'
-import {readFileSync, mkdirSync} from 'node:fs'
+import {readFileSync, mkdirSync, existsSync} from 'node:fs'
 import {extname} from 'node:path'
 import {once} from 'node:events'
 import assert from 'node:assert/strict'
@@ -107,6 +107,13 @@ try{
   await page.reload()
   await ready()
   assert.equal((await report()).version,version)
+  if(!remote && existsSync('dist/source-info.json')){
+    const receipt=JSON.parse(readFileSync('dist/source-info.json','utf8'))
+    const link=page.locator('a[href="./source-info.html"]')
+    assert.equal(await link.evaluate(node=>getComputedStyle(node).position),'fixed')
+    await link.click()
+    assert.equal(await page.locator('code').innerText(),receipt.commit)
+  }
   await page.context().setOffline(false)
   assert.deepEqual(violations,[])
   console.log(JSON.stringify({site:remote||'loopback',version,browser:browser.version(),pages:output.pages.length,export:'verified',
