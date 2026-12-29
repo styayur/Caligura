@@ -40,3 +40,5 @@ node cli.mjs serve
 数字 PDF 支持横排与逐字定位的直立竖排，竖排标点沿用原形。缺字时尽量保留原字，语义冲突、渲染警告或无法可靠处理的图形会导致拒绝导出。部分 CID、CFF 和 Type 3 字体不兼容。签名文档、表单和必须完整保留无障碍标签的文件不适用。扫描件走独立校对流程。文档和输出各限 48 MiB，字体 24 MiB，每份至多 500 页、30 万个字形，单图 1600 万像素。工作台与命令行单次转换限时 90 秒。
 
 项目代码采用 GPL-3.0-or-later。组合应用包含 AGPLv3+ 的 MuPDF 和四款 OFL 数字字体。[许可与源码](NOTICE.md) · [设计调研](docs/research.md) · [变更记录](CHANGELOG.md)
+
+[指定应用文件的 AGPL 许可选项](APPLICATION-LICENSE.md)
