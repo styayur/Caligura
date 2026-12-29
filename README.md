@@ -4,7 +4,7 @@ Same document. Another script.
 
 [中文](README.zh-CN.md) · [Workbench](https://styayur.github.io/Caligura/) · [Releases](https://github.com/styayur/Caligura/releases) · [Design record](docs/research.md)
 
-Local digital PDF conversion for Unicode-mapped text. Strict checks glyph origins and graphic layers. Adaptive bounds local shifts. Recompose can move complete graphemes between selected baselines. Open 结构 for the reading order and paragraph selector. Pages remain vector PDF with searchable text. Check the difference heatmap, warnings and [CDB scope](docs/CDB.md).
+Open a digital PDF with Unicode-mapped text. Choose **结构** to review the reading order and select paragraphs. Start with **Strict** to check glyph positions and graphics. **Adaptive** allows small local shifts. **Recompose** can move whole graphemes between selected lines. Compare the difference heatmap and warnings before using the searchable vector PDF. See [what CDB measures](docs/CDB.md).
 
 ## Run
 

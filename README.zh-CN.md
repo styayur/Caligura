@@ -4,7 +4,7 @@ Same document. Another script.
 
 [English](README.md) · [打开工作台](https://styayur.github.io/Caligura/) · [发行记录](https://github.com/styayur/Caligura/releases)
 
-在设备上转换带有 Unicode 文本的数字 PDF。Strict 检查字形原点、文本和图形层，Adaptive 允许有限位移，Recompose 可在明确选中的段落内跨行排版。点「结构」查看推断顺序与备选段落。可放大查看差异热力图。请复核提示的碰撞和越界候选。详见 [CDB 验收范围](docs/CDB.md)。
+打开带有 Unicode 文本映射的数字 PDF。点「结构」核对阅读顺序并选择段落。先用 **Strict** 检查字形原点、文本和图形层。**Adaptive** 允许小范围移动，**Recompose** 可在选中段落内跨行排版。使用转换后的 PDF 前，放大差异热力图，复核可能重叠或越界的位置。详见 [CDB 验收范围](docs/CDB.md)。
 
 ## 操作
 
