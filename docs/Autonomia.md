@@ -2,6 +2,8 @@
 
 [中文](Autonomia.zh-CN.md) · [Workbench](https://styayur.github.io/Caligura/) · [Download](https://github.com/styayur/Caligura/releases/tag/v0.7.0)
 
+These instructions describe v0.7.0. The hosted workbench follows the current branch. For the newer SDK options and MCP tools, see [Metamorphosis](Metamorphosis.md).
+
 ## Workbench and installation
 
 Drop one or more digital PDFs, choose a target and compare the linked panes. Strict holds glyph origins. Adaptive makes limited shifts. Recompose redistributes advances within source lines. Zoom into the heatmap, open the report and review retained characters, possible overlaps and overflow before exporting each copy. In the information dialog, choose 准备离线使用 and wait for confirmation. Only static application resources and the public specimen are cached. Clear site data to remove the cache.
@@ -34,7 +36,7 @@ node cli.mjs print paper.docx printed.pdf "Liberation Serif"
 
 Use dedicated directories. The queue processes 1–1000 PDFs in filename order without recursion. Each report is named by its digest. caligura.jsonl records started, prepared, done and failed work. Repeat the command to resume. Input, version, settings, output and report digests determine whether a job can be skipped. Existing unverified files cause failures. Choose a fresh directory for a different configuration. Results are JSON. A failed operation or a queue with failures exits with code 1. Review flagged files even after a successful exit.
 
-Use [the format matrix](formats.md) for Python and CALIGURA_OFFICE requirements, [scans](scans.md) for human review, [typography](typography.md) for region rules, and [Bridge v1](bridge.md) for historical sources, manual selection and rights. Output Office pagination depends on locally installed fonts and software.
+For the v0.7.0 command set, use [the format matrix](https://github.com/styayur/Caligura/blob/v0.7.0/docs/formats.md) for Python and CALIGURA_OFFICE requirements, [scans](https://github.com/styayur/Caligura/blob/v0.7.0/docs/scans.md) for human review, [typography](https://github.com/styayur/Caligura/blob/v0.7.0/docs/typography.md) for region rules, and [Bridge v1](https://github.com/styayur/Caligura/blob/v0.7.0/docs/bridge.md) for historical sources, manual selection and rights. Output Office pagination depends on locally installed fonts and software.
 
 ## SDK v1
 

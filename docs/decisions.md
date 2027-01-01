@@ -2,10 +2,7 @@
 
 [Trials and decisions](ocr-experiments.md) · [CDB v4](CDB4.md)
 
-Start from 85e3c85 (v0.7.0). Keep main, Latest and Pages on that release during development.
-The original measurements and fixtures live in evidence/0.7.0. Repeat in a separate
-checkout with docs/reproduce.md. The browser screenshot, new timings and final
-comparison go in out/metamorphosis. Never package local user files.
+Metamorphosis started from commit `85e3c85` (v0.7.0). The plan called for main, Latest and Pages to stay on that release during development. The table records the evidence required at the time. Compare the [v0.7.0 baseline](../evidence/0.7.0) with the [v0.15.0 results](../evidence/0.15.0/comparison). Follow the [reproduction guide](reproduce.md) in a separate checkout and keep private files out of release archives.
 
 | Work | Evidence required |
 |---|---|

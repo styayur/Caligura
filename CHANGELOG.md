@@ -11,7 +11,7 @@ for the reader differences and unsupported inputs.
 
 ## 0.7.0 · Autonomia
 
-Published the v1 Node interface and bounded workers, stdio MCP tools, resumable PDF directory jobs, JSON receipts, an opt-in offline workbench and a loopback Companion. Added a Windows x64 portable build, independent printed-document checks and bilingual guides. Type 3 text can be rejected. Spreadsheet PDFs can have reader-dependent whitespace. See the acceptance report.
+Published the v1 Node interface and bounded workers, stdio MCP tools, resumable PDF directory jobs, JSON receipts, an opt-in offline workbench and a loopback Companion. Added a Windows x64 portable build, independent printed-document checks and bilingual guides. Type 3 text can be rejected. Spreadsheet PDFs can have reader-dependent whitespace. See the [v0.7.0 acceptance report](docs/FINAL.zh-CN.md) (Chinese).
 
 ## 0.6.0 · Harmonization
 

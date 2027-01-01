@@ -47,11 +47,12 @@ Review flagged pages before relying on copy order or search.
 
 Use a clean checkout, the [original setup](reproduce.md) and the same Node,
 MuPDF and Python versions. Prepare Office files and run scripts/books.py.
-Keep a second checkout of v0.7.0 with its own npm dependencies at BASE.
-Run both variants from this checkout. Results go into out/metamorphosis.
+Run the commands below from the v0.15.0 checkout. The first two setup commands put the v0.7.0 SDK and its dependencies in a separate directory. The harness writes to `out/metamorphosis` and `.work/cdb4`.
 
 ```sh
-node scripts/cdb4.mjs BASE
+git clone --depth 1 --branch v0.7.0 https://github.com/styayur/Caligura.git ../Caligura-0.7.0
+npm ci --ignore-scripts --prefix ../Caligura-0.7.0
+node scripts/cdb4.mjs ../Caligura-0.7.0
 node scripts/cdb4.mjs
 python scripts/cdb4-readers.py 0.7.0 0.15.0
 node scripts/compare-engines.mjs

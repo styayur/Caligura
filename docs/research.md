@@ -1,6 +1,6 @@
 # Design record · Genesis
 
-The reference checkout of [Calligra main](https://github.com/styayur/calligra/tree/4476bc1abf283c0f65a2494f8936622cff0730f4) was verified against remote HEAD. The local working branch was one commit behind. Reviewed the main versions of docs/EXTENSIONS.md, docs/CORPUS.md, apps/api/app/providers/pack_v1.py and the shipped font manifest. No edits to Calligra. Its GPLv3+ program licence does not grant rights to all data.
+The reference checkout of [Calligra main](https://github.com/styayur/calligra/tree/4476bc1abf283c0f65a2494f8936622cff0730f4) was the basis for the Genesis review of `docs/EXTENSIONS.md`, `docs/CORPUS.md`, `apps/api/app/providers/pack_v1.py` and the shipped font manifest. The review used the verified remote revision because the local branch was one commit behind. No changes were made to Calligra. Its GPLv3+ program licence does not grant rights to all data.
 
 The first shared asset is the verified OFL digital font. Bridge consumers should preserve exact graphemes, occurrence IDs, page and crop coordinates, checksum, licence, derivative and redistribution permissions, review status and source role. API v1 search can include pending readings. A source image does not validate its transcription. CODH material has attribution and share-alike duties, so no historical sample is silently incorporated into the default document. Optional packs must keep their own receipts.
 
