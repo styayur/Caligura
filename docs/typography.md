@@ -1,7 +1,7 @@
 # Typography and CDB v3
 
 For explicit multi-line regions see the [Metamorphosis guide](Metamorphosis.md).
-The v3 measurements below describe conversions without explicit regions.
+The v3 measurements below describe conversions without explicit regions. Run the benchmark in a separate checkout because it replaces the performance evidence for the current version.
 
 ```sh
 node cli.mjs dist/example.pdf study.pdf --optical --template headings

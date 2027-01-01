@@ -2,6 +2,8 @@
 
 [English](Autonomia.md) · [工作台](https://styayur.github.io/Caligura/) · [下载](https://github.com/styayur/Caligura/releases/tag/v0.7.0) · [验收报告](FINAL.zh-CN.md)
 
+本文对应 v0.7.0。在线工作台随主线更新。较新版本的 SDK 选项和 MCP 工具见 [Metamorphosis 指南](Metamorphosis.zh-CN.md)。
+
 ## 第一次转换
 
 在工作台导入带文字层的 PDF。选择书体，默认 Strict 保持字形原点。Adaptive 允许行内微调，Recompose 按新字宽重新分配行内空间。放大一侧并滚动可同时对照另一侧。打开「差异」查看局部像素变化。「查看记录」可下载 JSON。先核对缺字、重叠和越界提示，再导出副本。多份 PDF 可从下拉框逐一处理。目录全自动处理请用 batch。
@@ -34,7 +36,7 @@ node cli.mjs native paper.docx revised.docx "Liberation Serif"
 node cli.mjs print revised.docx proof.pdf "Source Serif 4"
 ```
 
-最后两条需要 Python。Office 和 SVG 打印还要求 `CALIGURA_OFFICE` 指向可信的本地 soffice 可执行文件，目标字体需在本机安装。原生格式验证结构，打印可能改变分页。详见[能力矩阵](formats.md)。扫描件的 OCR、校对框与重绘见[扫描指南](scans.md)。历史字形与自定义字形使用[经授权的 v1 数据](bridge.md)。数字字体须有嵌入许可。
+最后两条需要 Python。Office 和 SVG 打印还要求 `CALIGURA_OFFICE` 指向可信的本地 soffice 可执行文件，目标字体需在本机安装。原生格式验证结构，打印可能改变分页。详见[能力矩阵](https://github.com/styayur/Caligura/blob/v0.7.0/docs/formats.md)。扫描件的 OCR、校对框与重绘见[扫描指南](https://github.com/styayur/Caligura/blob/v0.7.0/docs/scans.md)。历史字形与自定义字形使用[经授权的 v1 数据](https://github.com/styayur/Caligura/blob/v0.7.0/docs/bridge.md)。数字字体须有嵌入许可。
 
 batch 按名称排序处理单层目录中的 1 至 1000 份 PDF，逐份执行，失败后继续。请独占输入和输出目录。`caligura.jsonl` 记录开始、预备、完成及失败状态。每份成功结果带有按内容摘要命名的独立 JSON。中断后使用原命令恢复，按输入、版本、配置、输出和报告摘要核验。已存在但无法验证的文件会报错，请另选目录。CLI 输出 JSON，命令失败或队列有失败时退出码为 1。单次成功仅表示通过程序检查，`review` 为真时需人工复核。
 
@@ -64,7 +66,7 @@ publish('mixed.pdf',job.bytes)
 | report | 版本、输入与输出摘要，以及适用的字体摘要、设置、来源与逐页保真度。位移单位为 pt，missing 是十进制 Unicode 码位 |
 | calligraV1(character, {port}) | 仅查询回环服务，选择条目再调用 read(id)。不会向服务发送文档 |
 
-同步底层 API 供受信环境使用，异步 run 将任务放入限时工作线程。配置与决策可复现，PDF 内部字体子集编号等可能使输出字节不同。规则详见[排版指南](typography.md)。
+同步底层 API 供受信环境使用，异步 run 将任务放入限时工作线程。配置与决策可复现，PDF 内部字体子集编号等可能使输出字节不同。规则详见[排版指南](https://github.com/styayur/Caligura/blob/v0.7.0/docs/typography.md)。
 
 ## MCP 与开发
 

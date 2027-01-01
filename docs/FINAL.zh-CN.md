@@ -1,6 +1,8 @@
-# Caligura v0.7.0 · Autonomia 施工与验收报告
+# Caligura v0.7.0 · Autonomia 验收报告
 
-[生产工作台](https://styayur.github.io/Caligura/) · [生产版本](https://styayur.github.io/Caligura/version.json) · [正式发行](https://github.com/styayur/Caligura/releases/tag/v0.7.0) · [源代码](https://github.com/styayur/Caligura/tree/v0.7.0) · [能力矩阵](https://github.com/styayur/Caligura/blob/v0.7.0/docs/formats.md)
+[当前工作台](https://styayur.github.io/Caligura/) · [当前线上版本](https://styayur.github.io/Caligura/version.json) · [正式发行](https://github.com/styayur/Caligura/releases/tag/v0.7.0) · [源代码](https://github.com/styayur/Caligura/tree/v0.7.0) · [能力矩阵](https://github.com/styayur/Caligura/blob/v0.7.0/docs/formats.md)
+
+以下记录对应 v0.7.0。线上工作台会更新，复核本次测量请使用上方链接中的正式发行和源代码。
 
 Caligura 的稳定使用范围是带可靠字符映射的数字 PDF、受限的静态原生格式和经人工校对的扫描页。默认 Strict，通过页面与文字回读检查后才提供 PDF。对于密集表格、历史字形、混排文字和扫描稿，仍需用户按检查记录复核。仓库内的本报告记录本地结果。发行页上的独立报告与证据包补充构建提交、三平台任务、便携包及上线浏览器实测。
 
