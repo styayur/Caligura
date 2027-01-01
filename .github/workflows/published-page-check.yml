@@ -1,0 +1,31 @@
+name: Published PDF and offline check
+on:
+  push:
+    branches: [verify/offline-45a09db68]
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.repository_id == '1513516684' && github.actor_id == '324560549' && github.event.created
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      CALIGURA_SITE: https://styayur.github.io/Caligura/
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 45a09db6839095b65f4eb9eedbaa277f785bead8
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - name: Check production receipt and HTML
+        run: |
+          set -eu
+          curl -fsS "$CALIGURA_SITE" -o "$RUNNER_TEMP/index.html"
+          curl -fsS "${CALIGURA_SITE}version.json" | jq -e '.commit == "45a09db6839095b65f4eb9eedbaa277f785bead8" and .version == "0.15.0"'
+          curl -fsS "${CALIGURA_SITE}source-info.json" | jq -e --arg digest "$(sha256sum "$RUNNER_TEMP/index.html" | cut -d' ' -f1)" '.commit == "45a09db6839095b65f4eb9eedbaa277f785bead8" and .indexSha256 == $digest'
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
